@@ -34,9 +34,21 @@ Select **DeBERTa** for its decisions or **Dual review** to require both models t
 
 **Optional cloud second opinion.** Copy `.env.example` to `.env` beside `run.py` and fill in just one of `GEMINI_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`. The model names are configurable. Keep .env private and run the app on localhost. Select a provider and consent to each check. The app sends claim text and matching excerpts, including text extracted from an image, to that provider. Up to three claims can incur charges per run. A provider can withhold a decision but cannot reverse it or supply a new source. It must cite an existing passage ID and return an exact quote. Provider responses were tested with simulated API calls only.
 
+## Offline model comparison
+
+We replayed [500 AVeriTeC development records](evaluation/offline.csv) with annotated passages. The table separates the 427 claims with clear labels from the 73 ambiguous cases. Accuracy counts only the decisions in the first group.
+
+| Model policy | Correct / decided | Decision accuracy | Coverage | Verdicts on ambiguous records |
+| --- | ---: | ---: | ---: | ---: |
+| MiniLM | 24 / 29 | 82.76% | 6.79% | 2 |
+| DeBERTa | 49 / 58 | 84.48% | 13.58% | 8 |
+| Dual review | 21 / 24 | 87.50% | 5.62% | 2 |
+
+The two classifiers agreed on three wrong answers. DeBERTa returned the most correct answers, but it also returned nine incorrect verdicts. The policies use different thresholds. These figures do not predict performance on breaking news. See [the intervals](figures/offline_review.png) and [the audit procedure](publication/README.md).
+
 ## Publication companion
 
-The six-page conference draft in paper/ClaimTrace.pdf compares six policies using the same retained passages for each input. The 20-page technical guide in docs/Guide.pdf covers operation, evaluation and replay. See publication/README.md for checks that use only the saved rows. The manuscript uses the IEEEtran conference template. Its preparation involved AI assistance. Read publication/AUTHOR-CHECKLIST.md before any submission.
+The seven-page conference draft in paper/ClaimTrace.pdf compares six policies using the same retained passages for each input. The 22-page technical guide in docs/Guide.pdf covers operation, evaluation and replay. See publication/README.md for checks that use only the saved rows. The manuscript uses the IEEEtran conference template. Its preparation involved AI assistance. Read publication/AUTHOR-CHECKLIST.md before any submission.
 
 The new analysis uses 427 binary AVeriTeC labels and 171 binary CLIMATE-FEVER labels. It separately counts decisions on the 73 and 129 ambiguous records. The earlier climate results below use all 300 records. The difference in denominator explains why both 19/20 and 19/25 describe the same 3.0 outputs.
 
@@ -94,7 +106,7 @@ Set CHROMIUM_PATH for an existing Chromium binary or CLAIMTRACE_TEST_URL for ano
 
 LIAR binary test accuracy was 62.43% on 1,283 statements, with half-true mapped to the upper group. SNLI sentence-pair accuracy was 90.67% on 9,824 labeled pairs. Neither measures end-to-end real-world fact checking. In 30 authored development examples the app matched all expected outcomes, including 10 abstentions. The 300-claim CLIMATE-FEVER evaluation better illustrates the limits. With five supplied evidence sentences per claim, the app abstained 275 times, made 19 correct decisions and made 6 wrong ones. Version 2.0 made 20 correct and 6 wrong decisions on the same sample. The comparison does not establish a general accuracy improvement.
 
-### What's new in 3.0
+### Features introduced in 3.0
 
 - Text files, English OCR on PNG, JPEG and WebP, URL headline or description selection, and image-to-image distance in the Images tab. Uploading the same image twice demonstrates an identical-file check. Image differences cannot establish manipulation.
 - Find sources online + offline is opt-in. It sends keywords from up to three statements to English Wikipedia. It reads recent public feeds from Alt News, Full Fact and FactCheck.org. Article introductions can contribute evidence. Related fact checks are links for human review only. Inspect Source lookup for failed requests and the queries actually used. No external API key is required.

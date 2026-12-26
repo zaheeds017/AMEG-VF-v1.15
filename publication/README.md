@@ -17,7 +17,7 @@ For a GitHub checkout, run `python model_setup.py` from the project root before 
 
 ## Compile editable sources
 
-The review package and full project use paper/ClaimTrace.tex and docs/Guide.tex with sibling folders. In each folder run pdflatex twice on the named file. The separate Overleaf ZIP is an independent paper project, with main.tex, IEEEtran.cls and four vector figures. Upload that ZIP directly to a new Overleaf project or run pdflatex main.tex twice in its root.
+The review package and full project use paper/ClaimTrace.tex and docs/Guide.tex with sibling folders. In each folder run pdflatex twice on the named file. The separate Overleaf ZIP is an independent paper project, with main.tex, IEEEtran.cls and five vector figures. Upload that ZIP directly to a new Overleaf project or run pdflatex main.tex twice in its root.
 
 ## Source and data trail
 
@@ -26,3 +26,14 @@ The review package and full project use paper/ClaimTrace.tex and docs/Guide.tex 
 - scripts/fetch_data.py records the three additional dataset inputs and their SHA-256 values. scripts/field_eval.py identifies the AVeriTeC input and checksum.
 - The climate replay uses the stored ID list. scripts/climate_eval.py documents the original seeded sampling procedure.
 - components.json reconciles the climate subsets and the text screening and inference component evaluations. Model checks do not validate the truth of individual source passages.
+
+## Offline extension in version 3.1
+
+Follow the setup in the main README, then download the original AVeriTeC development JSON as described in [the field study](../evaluation/field/README.md). Run these commands from the repository root.
+
+    python model_setup.py --extended
+    python -m scripts.compare_offline datasets/dev.json --out check.csv
+
+Compare check.csv with [the stored predictions](../evaluation/offline.csv) by dev_id. The script validates the dataset checksum, reuses the same retrieved pairs, and writes check.json alongside the CSV. To regenerate the figure from the archived JSON, install the research requirements and run `python -m scripts.offline_figure`.
+
+All 500 MiniLM outcomes matched the earlier adaptive policy. The three local policies share the same evidence. Agreement is a decision rule, not two independent news sources. Case 182 is an example where withholding judgment avoided a false refutation. The comparison is exploratory and measures no cloud model. The reviewer protocol tests in tests/test_review.py use simulated responses.

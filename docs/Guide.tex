@@ -3,10 +3,10 @@
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx,graphicx,booktabs,tabularx,array,xcolor,fancyhdr,enumitem,microtype,hyperref}
 \renewcommand{\ttdefault}{lmtt}
-\hypersetup{hidelinks,pdftitle={AI Explainable Fake News Detection and Verification System Using Multimodal Analysis},pdfsubject={ClaimTrace 3.0 technical documentation and evaluation}}
+\hypersetup{hidelinks,pdftitle={AI Explainable Fake News Detection and Verification System Using Multimodal Analysis},pdfsubject={ClaimTrace 3.1 technical documentation and evaluation}}
 \pdfstringdefDisableCommands{\def\quad{ }}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\bfseries ClaimTrace 3.0}
+\fancyhead[L]{\small\bfseries ClaimTrace 3.1}
 \fancyhead[R]{\small\itshape Project documentation}
 \fancyfoot[L]{\small Vemu Institute of Technology}
 \fancyfoot[R]{\small\bfseries\thepage}
@@ -38,7 +38,7 @@ AI Explainable Fake News Detection and\\
 Verification System Using Multimodal Analysis\par}
 \vspace{4pt}
 {\centering\large\bfseries S. Zaheed \quad T. S. Rakshitha \quad P. Harika\par}
-{\centering\itshape ClaimTrace 3.0 \enspace\textperiodcentered\enspace Technical documentation and evaluation\par}
+{\centering\itshape ClaimTrace 3.1 \enspace\textperiodcentered\enspace Technical documentation and evaluation\par}
 \vspace{9pt}\hrule height .45pt\vspace{6pt}
 \sub{Project overview}
 Did India's imports from China rise by 27\% between April and August 2020? One claim in our study said they did. The source reported a \emph{decline} of 27.63\%. A search for the countries, dates and numbers could easily bring up both accounts. The direction of the change settles the question.
@@ -53,7 +53,7 @@ We tested the system on 500 claims from the AVeriTeC development set. Of the 427
 {\large\bfseries Contents\par}
 \smallskip\hrule height .45pt\medskip
 \begin{minipage}[t]{.475\linewidth}
-\small\setlength{\parskip}{5pt}
+\small\setlength{\parskip}{3pt}
 \entry{2}{Installation and first run}
 \entry{3}{Text, images and URLs}
 \entry{4}{Reading a verdict}
@@ -66,7 +66,7 @@ We tested the system on 500 claims from the AVeriTeC development set. Of the 427
 \entry{11}{Climate claims}
 \end{minipage}\hfill
 \begin{minipage}[t]{.475\linewidth}
-\small\setlength{\parskip}{5pt}
+\small\setlength{\parskip}{3pt}
 \entry{12}{Research questions}
 \entry{13}{Model implementation}
 \entry{14}{Requests and responses}
@@ -76,6 +76,8 @@ We tested the system on 500 claims from the AVeriTeC development set. Of the 427
 \entry{18}{The cost of abstaining}
 \entry{19}{Reproducing the paper}
 \entry{20}{Data files and reuse}
+\entry{21}{Offline and API review}
+\entry{22}{Offline comparison}
 \end{minipage}
 \vspace{10pt}\hrule height .7pt
 
@@ -84,7 +86,7 @@ We tested the system on 500 claims from the AVeriTeC development set. Of the 427
 \sub{What you need}
 We tested ClaimTrace on Linux with 64-bit Python 3.12.14 and an x86-64 processor. The supplied models use AVX2 instructions. Allow about 2 GB of free disk space and 8 GB of RAM as a starting point. These are estimates.
 
-\textbf{Choose a download.} The full archive includes both transformer models. The small edition downloads them on first launch and checks their file hashes. Both editions need internet access to install Python packages. Once setup finishes, the local library works offline without an API key.
+\textbf{Choose a download.} The GitHub edition fetches the two baseline models at first launch and verifies their hashes. See page 21 for the optional third model. Installation requires internet access. Once setup finishes, the local library works offline without an API key.
 \sub{Windows}
 \begin{enumerate}
 \item Extract the entire ZIP to a short path such as \verb|C:\Projects\ClaimTrace|. Keep all subfolders together.
@@ -126,16 +128,16 @@ The importer reads headlines and descriptions from selected publishers. If a pag
 Offline library & Search 35 reference excerpts and 177 country-capital summaries.\\
 Saved source URL & Limit retrieval to one archived page. A miss does not trigger network access.\\
 Paste evidence & Supply one to six independent excerpts, one per line, each up to 1,000 characters. An optional HTTPS citation is displayed without being fetched.\\
-Wikipedia URL & Send the article title to Wikipedia and use up to six introductory sentences. The claim text is not sent.\\
+Wikipedia URL & Send the article title to Wikipedia and use up to six introductory sentences. This lookup omits the claim text.\\
 \bottomrule
 \end{tabularx}\par\endgroup
 \tip{\textbf{Check the date.} A report about the same election, flood or sporting event in another year can look like a close match. Check the date of the event as well as the date of publication.}
 \newpage
 \topic{04 \quad WORKED EXAMPLE}{Three claims, three outcomes}
-\begin{minipage}[t]{.61\linewidth}\vspace{0pt}
+\begin{minipage}[t]{.57\linewidth}\vspace{0pt}
 \includegraphics[width=\linewidth]{../outputs/graph.png}
 \end{minipage}\hfill
-\begin{minipage}[t]{.35\linewidth}\vspace{0pt}
+\begin{minipage}[t]{.40\linewidth}\vspace{0pt}
 \textbf{1. Supported}
 
 Mars has two moons. The NASA excerpt identifies both by name, Phobos and Deimos. The count and the subject agree.
@@ -154,9 +156,9 @@ Expand the graph to see the passage ID, scores and cutoff. The separate text cla
 \end{minipage}
 \par\medskip
 \sub{Try a small change}
-Replace \emph{two} with \emph{three} in the first claim and run the check again. The topic has stayed the same. Open the explanation and look for the count that the passage actually gives. This is a useful way to see why a close match in wording can still lead to a refutation.
+Replace \emph{two} with \emph{three} in the first claim and run the check again. Inspect the count in the passage and see how a single word changes the result.
 \sub{Save a review}
-\textbf{Save JSON} downloads the complete response. The file includes submitted statements, excerpts, URLs, model outputs, graph nodes, edges, and elapsed time. \textbf{Print} opens the browser print dialog. Expand the details you want visible. Select Save as PDF in the print dialog when available.
+\textbf{Save JSON} downloads the complete response. It includes the submitted text and all evidence. \textbf{Print} opens the browser print dialog. Expand the details you want visible. Select Save as PDF in the print dialog when available.
 
 \textbf{Sources} lists the saved pages and passages. Search for Mars, click \textbf{Use saved page} and enter a fresh claim. An imported page cannot be selected as its own evidence. Select Clear before starting a new unrelated input.
 \tip{\textbf{Before sharing a verdict.} Read the full source and look for corrections. A passage may support a statement even if the publisher later withdrew it.}
@@ -229,7 +231,7 @@ python -m unittest discover -v
 python -m scripts.demo_eval
 \end{verbatim}
 \endgroup
-The release passed 45 tests on Linux with Tesseract present. Two image checks are skipped when Tesseract is missing. A deprecation warning in the HTTP test client is recorded. The browser smoke script is optional. It requires Playwright, Chromium and a running local server. See the README for installation and commands.
+Version 3.1 passed 54 tests on Linux with Tesseract and the extended model. Without them, three optional tests are skipped. A deprecation warning in the HTTP test client is recorded. The browser smoke script is optional. It requires Playwright, Chromium and a running local server. See the README for installation and commands.
 \sub{Repeat training and evaluation}
 The research setup needs extra disk space and internet access. In the small edition, launch the application once to download both models before running the evaluation scripts. Use the public datasets only under their licenses. LIAR is restricted to research use. No raw benchmark corpus is redistributed in this package.
 \begingroup\small\begin{verbatim}
@@ -264,9 +266,9 @@ Score looks wrong & Check transcription, label grouping, entity, number and date
 \bottomrule
 \end{tabularx}\par\endgroup
 \sub{Privacy and ethical use}
-The local server does not create a persistent claim history. Downloaded JSON and printed reports may contain personal content and URLs. Protect these files. Live imports contact the named website, and clicking a publisher link opens it in the browser. Tesseract processes screenshots locally. Discovery sends query terms to Wikipedia. Avoid sensitive data in public demonstrations.
+The local server does not create a persistent claim history. Downloaded JSON and printed reports may contain personal content and URLs. Protect these files. Live imports contact the named website, and clicking a publisher link opens it in the browser. Tesseract processes screenshots locally. Discovery sends query terms to Wikipedia. Cloud review shares claims and excerpts with consent (page 21).
 \sub{Academic submission}
-The six-page manuscript uses the IEEEtran conference class. It has not been peer reviewed. Check the author list, sources and disclosure requirements before submitting it. The file \verb|publication/AUTHOR-CHECKLIST.md| lists the decisions the research team still needs to make.
+The seven-page manuscript uses the IEEEtran conference class. It has not been peer reviewed. Check the author list, sources and disclosure requirements before submitting it. The file \verb|publication/AUTHOR-CHECKLIST.md| lists the decisions the research team still needs to make.
 
 Use the graph to explain why evidence supports or refutes a specific statement. For a fair presentation, show an abstention and the corrected numerical example alongside the successful examples. Do not present the SNLI score as overall fake news accuracy.
 \tip{\textbf{When reporting results.} Give both counts. For example, the app answered 29 of 427 claims with clear labels and answered 24 of those correctly. The remaining 398 still needed review.}
@@ -536,4 +538,44 @@ AVeriTeC is distributed under CC BY-NC 4.0. LIAR limits use to research. Review 
 \sub{Next study}
 Freeze the release and decision rule before sampling a later time window. Group paraphrases of the same event before splitting records. Have independent reviewers assess source independence, time alignment and passage relevance and resolve disagreements under a written rubric. Report evidence availability, coverage, errors, abstentions and review time. Evaluate OCR on full posts and noisy phone photographs separately.
 \tip{\textbf{Preparation and review.} OpenAI ChatGPT with Codex assisted with implementation, analysis, figures and writing. The authors should confirm their contributions, verify the results and check the venue's disclosure and data policies before submission.}
+\newpage
+\topic{21 \quad MODEL SETTINGS}{Offline checks and optional API review}
+\sub{Select a local policy}
+The default MiniLM option reproduces the original development experiment. To add DeBERTa, activate the virtual environment, then run the following command from the repository root. It fetches approximately 253 MB beyond the baseline installation and checks both files against fixed SHA-256 digests.
+\begin{verbatim}
+python model_setup.py --extended
+\end{verbatim}
+Refresh the application. Select \textbf{DeBERTa} for a classifier trained on MNLI, FEVER and ANLI, or \textbf{Dual review} to require both local models to clear their thresholds on the same passage. Opposing directions block dual review. Model choice does not change the library or retrieve new material. The offline modes operate on CPU after installation.
+\sub{Configure an optional provider}
+Copy \verb|.env.example| to \verb|.env| beside \verb|run.py|. Insert a key from the selected provider and verify that the configured model is available on your account. A shell environment variable takes precedence. Never enter keys in the claim box, include them in screenshots or commit them to Git.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule Provider & Key in local settings & Request interface\\\midrule
+\href{https://ai.google.dev/gemini-api/docs}{Google Gemini} & \verb|GEMINI_API_KEY| & generateContent\\
+\href{https://platform.openai.com/docs/api-reference/chat}{OpenAI} & \verb|OPENAI_API_KEY| & Chat Completions\\
+\href{https://docs.anthropic.com/en/api/messages}{Anthropic Claude} & \verb|ANTHROPIC_API_KEY| & Messages\\
+\bottomrule
+\end{tabular}\end{center}
+Select a provider under \textbf{Second opinion} and consent for that check. At most three locally decided statements can trigger separate billable requests. The provider sees the statement and matched excerpts, including any transcribed text. Images and credentials are excluded from the prompt. Keep the server bound to localhost. Do not send confidential or restricted material.
+\sub{Understand a withheld answer}
+The reviewer must agree with the local result and identify an existing passage with a verbatim quote of 8 to 400 characters. If the service times out, disagrees or supplies an invalid quote, the result becomes Uncertain. Unresolved local cases skip review. A matching quotation confirms its origin, not its interpretation. Provider tests used simulated responses.
+\tip{In \texttt{/api/verify}, set \texttt{engine} to \texttt{minilm}, \texttt{deberta} or \texttt{consensus}. Set \texttt{reviewer} to \texttt{local}, \texttt{openai}, \texttt{gemini} or \texttt{anthropic}. A cloud call requires \texttt{cloud\_consent} set to true. Inspect \texttt{local\_verdict}, \texttt{review}, \texttt{evidence\_basis} and the final verdict in the JSON export.}
+\newpage
+\topic{22 \quad OFFLINE EVALUATION}{What a second model changes}
+The replay used the 500 AVeriTeC development records and the same annotated passages as the study on page 15. Of those records, 427 had a clear reference verdict. The chart reports how many received an answer and how often those answers matched the reference.
+\begin{center}\fig{.94}{offline_review}\end{center}
+{\small Dots show the observed rates. Lines show descriptive 95\% Wilson intervals. The horizontal scales differ. Models used the same retrieved material in each comparison.}
+\sub{Choosing a policy}
+MiniLM got 24 of its 29 decisions right. DeBERTa got 49 of 58 right. Of 34 cases only DeBERTa decided, 28 were correct and six wrong. The model also withheld five MiniLM decisions, three of which were correct. Its higher number of answers reflects both a different model and a fixed 0.80 threshold.
+ 
+Dual review returned 21 correct verdicts and three errors at 5.62\% coverage. The two models shared all three errors. The estimate of 87.50\% describes just 24 decisions. Among the 73 ambiguous records, the three policies issued two, eight and two verdicts, respectively.
+\sub{Check the sources}
+For stronger corroboration choose \textbf{Compare multiple sources} and require two cited domains. The app groups hostnames with a bundled Public Suffix List and screens for repeated wording. It excludes a second excerpt from the count if its token sequence is at least 90\% similar to an already counted one. Inspect the article dates and trace each excerpt to its original publisher. Two sites may repeat the same report.
+\sub{Repeat the comparison}
+Install the extended model and download the original development JSON as described on page 19. To write a separate audit file, run
+{\small\begin{verbatim}
+python -m scripts.compare_offline datasets/dev.json --out check.csv
+\end{verbatim}
+}
+Compare against \verb|evaluation/offline.csv| by record number. The corresponding JSON records coverage, accuracy and ambiguous calls. Run \verb|python -m scripts.offline_figure| to plot the archived counts.
 \end{document}
