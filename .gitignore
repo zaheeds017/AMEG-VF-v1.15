@@ -36,3 +36,5 @@ Thumbs.db
 /models/*.onnx
 /models/tmp*/
 /models/fever-tokenizer.json
+/models/packs/
+/photos/

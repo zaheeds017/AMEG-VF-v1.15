@@ -27,3 +27,10 @@ The DeBERTa option downloads an [ONNX conversion by Xenova](https://huggingface.
 The publicsuffixlist Python package uses a bundled copy of the [Public Suffix List](https://publicsuffix.org/) to group hosts without a network lookup. Domain grouping is a heuristic. Services under a single parent can be independent and different sites can share editorial control.
 
 Optional cloud reviews are subject to the selected provider's account, data and pricing terms. Users supply their own API credentials privately. No API access is bundled.
+
+## Multilingual and visual inputs in 3.2
+
+- [Meta NLLB-200 distilled 600M](https://huggingface.co/facebook/nllb-200-distilled-600M), NLLB Team. The model is distributed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for noncommercial use. The app downloads the [JustFrederik CTranslate2 int8 conversion](https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8), uses SentencePiece and translates short inputs into English. The label catalog uses NLLB language tokens and English names derived from the Debian [iso-codes](https://salsa.debian.org/iso-codes-team/iso-codes) ISO 639-3 data, with selected display names and scripts clarified.
+- [OpenAI CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32), using the [Xenova ONNX quantization](https://huggingface.co/Xenova/clip-vit-base-patch32). Consult the original and converted model cards before redistribution. CLIP similarity can reflect biases in its training material.
+- [Tesseract fast language data](https://github.com/tesseract-ocr/tessdata_fast) under Apache 2.0. Install Tesseract separately. All model and OCR downloads use fixed revisions and SHA-256 digests in data/packs.json.
+- Visual examples reference the [scikit-image v0.24.0 data collection](https://github.com/scikit-image/scikit-image/tree/v0.24.0/skimage/data) by filename and checksum. The astronaut, coffee and Chelsea photos are fetched separately by the researcher. See the source collection for credits and terms.

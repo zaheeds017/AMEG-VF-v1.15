@@ -1,0 +1,810 @@
+{
+  "ace_Arab": {
+    "name": "Achinese (Arabic)",
+    "ocr": null
+  },
+  "ace_Latn": {
+    "name": "Achinese (Latin)",
+    "ocr": null
+  },
+  "afr_Latn": {
+    "name": "Afrikaans",
+    "ocr": null
+  },
+  "aka_Latn": {
+    "name": "Akan",
+    "ocr": null
+  },
+  "amh_Ethi": {
+    "name": "Amharic",
+    "ocr": null
+  },
+  "arb_Arab": {
+    "name": "Arabic (Standard)",
+    "ocr": "ara"
+  },
+  "hye_Armn": {
+    "name": "Armenian",
+    "ocr": null
+  },
+  "asm_Beng": {
+    "name": "Assamese",
+    "ocr": null
+  },
+  "ast_Latn": {
+    "name": "Asturian",
+    "ocr": null
+  },
+  "awa_Deva": {
+    "name": "Awadhi",
+    "ocr": null
+  },
+  "quy_Latn": {
+    "name": "Ayacucho Quechua",
+    "ocr": null
+  },
+  "ban_Latn": {
+    "name": "Balinese",
+    "ocr": null
+  },
+  "bam_Latn": {
+    "name": "Bambara",
+    "ocr": null
+  },
+  "bjn_Arab": {
+    "name": "Banjar (Arabic)",
+    "ocr": null
+  },
+  "bjn_Latn": {
+    "name": "Banjar (Latin)",
+    "ocr": null
+  },
+  "bak_Cyrl": {
+    "name": "Bashkir",
+    "ocr": null
+  },
+  "eus_Latn": {
+    "name": "Basque",
+    "ocr": null
+  },
+  "bel_Cyrl": {
+    "name": "Belarusian",
+    "ocr": null
+  },
+  "bem_Latn": {
+    "name": "Bemba (Zambia)",
+    "ocr": null
+  },
+  "ben_Beng": {
+    "name": "Bengali",
+    "ocr": "ben"
+  },
+  "bho_Deva": {
+    "name": "Bhojpuri",
+    "ocr": null
+  },
+  "bos_Latn": {
+    "name": "Bosnian",
+    "ocr": null
+  },
+  "bug_Latn": {
+    "name": "Buginese",
+    "ocr": null
+  },
+  "bul_Cyrl": {
+    "name": "Bulgarian",
+    "ocr": null
+  },
+  "mya_Mymr": {
+    "name": "Burmese",
+    "ocr": null
+  },
+  "cat_Latn": {
+    "name": "Catalan",
+    "ocr": null
+  },
+  "ceb_Latn": {
+    "name": "Cebuano",
+    "ocr": null
+  },
+  "tzm_Tfng": {
+    "name": "Central Atlas Tamazight",
+    "ocr": null
+  },
+  "ayr_Latn": {
+    "name": "Central Aymara",
+    "ocr": null
+  },
+  "knc_Arab": {
+    "name": "Central Kanuri (Arabic)",
+    "ocr": null
+  },
+  "knc_Latn": {
+    "name": "Central Kanuri (Latin)",
+    "ocr": null
+  },
+  "ckb_Arab": {
+    "name": "Central Kurdish",
+    "ocr": null
+  },
+  "hne_Deva": {
+    "name": "Chhattisgarhi",
+    "ocr": null
+  },
+  "zho_Hans": {
+    "name": "Chinese (Simplified)",
+    "ocr": "chi_sim"
+  },
+  "zho_Hant": {
+    "name": "Chinese (Traditional)",
+    "ocr": null
+  },
+  "cjk_Latn": {
+    "name": "Chokwe",
+    "ocr": null
+  },
+  "crh_Latn": {
+    "name": "Crimean Tatar",
+    "ocr": null
+  },
+  "hrv_Latn": {
+    "name": "Croatian",
+    "ocr": null
+  },
+  "ces_Latn": {
+    "name": "Czech",
+    "ocr": null
+  },
+  "dan_Latn": {
+    "name": "Danish",
+    "ocr": null
+  },
+  "prs_Arab": {
+    "name": "Dari",
+    "ocr": null
+  },
+  "nld_Latn": {
+    "name": "Dutch",
+    "ocr": null
+  },
+  "dyu_Latn": {
+    "name": "Dyula",
+    "ocr": null
+  },
+  "dzo_Tibt": {
+    "name": "Dzongkha",
+    "ocr": null
+  },
+  "ydd_Hebr": {
+    "name": "Eastern Yiddish",
+    "ocr": null
+  },
+  "arz_Arab": {
+    "name": "Egyptian Arabic",
+    "ocr": null
+  },
+  "eng_Latn": {
+    "name": "English",
+    "ocr": "eng"
+  },
+  "epo_Latn": {
+    "name": "Esperanto",
+    "ocr": null
+  },
+  "est_Latn": {
+    "name": "Estonian",
+    "ocr": null
+  },
+  "ewe_Latn": {
+    "name": "Ewe",
+    "ocr": null
+  },
+  "fao_Latn": {
+    "name": "Faroese",
+    "ocr": null
+  },
+  "fij_Latn": {
+    "name": "Fijian",
+    "ocr": null
+  },
+  "fin_Latn": {
+    "name": "Finnish",
+    "ocr": null
+  },
+  "fon_Latn": {
+    "name": "Fon",
+    "ocr": null
+  },
+  "fra_Latn": {
+    "name": "French",
+    "ocr": "fra"
+  },
+  "fur_Latn": {
+    "name": "Friulian",
+    "ocr": null
+  },
+  "glg_Latn": {
+    "name": "Galician",
+    "ocr": null
+  },
+  "lug_Latn": {
+    "name": "Ganda",
+    "ocr": null
+  },
+  "kat_Geor": {
+    "name": "Georgian",
+    "ocr": null
+  },
+  "deu_Latn": {
+    "name": "German",
+    "ocr": "deu"
+  },
+  "grn_Latn": {
+    "name": "Guarani",
+    "ocr": null
+  },
+  "guj_Gujr": {
+    "name": "Gujarati",
+    "ocr": "guj"
+  },
+  "hat_Latn": {
+    "name": "Haitian",
+    "ocr": null
+  },
+  "khk_Cyrl": {
+    "name": "Halh Mongolian",
+    "ocr": null
+  },
+  "hau_Latn": {
+    "name": "Hausa",
+    "ocr": null
+  },
+  "heb_Hebr": {
+    "name": "Hebrew",
+    "ocr": null
+  },
+  "hin_Deva": {
+    "name": "Hindi",
+    "ocr": "hin"
+  },
+  "hun_Latn": {
+    "name": "Hungarian",
+    "ocr": null
+  },
+  "isl_Latn": {
+    "name": "Icelandic",
+    "ocr": null
+  },
+  "ibo_Latn": {
+    "name": "Igbo",
+    "ocr": null
+  },
+  "ilo_Latn": {
+    "name": "Iloko",
+    "ocr": null
+  },
+  "ind_Latn": {
+    "name": "Indonesian",
+    "ocr": null
+  },
+  "pes_Arab": {
+    "name": "Iranian Persian",
+    "ocr": null
+  },
+  "gle_Latn": {
+    "name": "Irish",
+    "ocr": null
+  },
+  "ita_Latn": {
+    "name": "Italian",
+    "ocr": null
+  },
+  "jpn_Jpan": {
+    "name": "Japanese",
+    "ocr": "jpn"
+  },
+  "jav_Latn": {
+    "name": "Javanese",
+    "ocr": null
+  },
+  "kbp_Latn": {
+    "name": "Kabiyè",
+    "ocr": null
+  },
+  "kea_Latn": {
+    "name": "Kabuverdianu",
+    "ocr": null
+  },
+  "kab_Latn": {
+    "name": "Kabyle",
+    "ocr": null
+  },
+  "kac_Latn": {
+    "name": "Kachin",
+    "ocr": null
+  },
+  "kam_Latn": {
+    "name": "Kamba (Kenya)",
+    "ocr": null
+  },
+  "kan_Knda": {
+    "name": "Kannada",
+    "ocr": "kan"
+  },
+  "kas_Arab": {
+    "name": "Kashmiri (Arabic)",
+    "ocr": null
+  },
+  "kas_Deva": {
+    "name": "Kashmiri (Devanagari)",
+    "ocr": null
+  },
+  "kaz_Cyrl": {
+    "name": "Kazakh",
+    "ocr": null
+  },
+  "khm_Khmr": {
+    "name": "Khmer",
+    "ocr": null
+  },
+  "kik_Latn": {
+    "name": "Kikuyu",
+    "ocr": null
+  },
+  "kmb_Latn": {
+    "name": "Kimbundu",
+    "ocr": null
+  },
+  "kin_Latn": {
+    "name": "Kinyarwanda",
+    "ocr": null
+  },
+  "kir_Cyrl": {
+    "name": "Kirghiz",
+    "ocr": null
+  },
+  "kon_Latn": {
+    "name": "Kongo",
+    "ocr": null
+  },
+  "kor_Hang": {
+    "name": "Korean",
+    "ocr": null
+  },
+  "lao_Laoo": {
+    "name": "Lao",
+    "ocr": null
+  },
+  "ltg_Latn": {
+    "name": "Latgalian",
+    "ocr": null
+  },
+  "lij_Latn": {
+    "name": "Ligurian",
+    "ocr": null
+  },
+  "lim_Latn": {
+    "name": "Limburgan",
+    "ocr": null
+  },
+  "lin_Latn": {
+    "name": "Lingala",
+    "ocr": null
+  },
+  "lit_Latn": {
+    "name": "Lithuanian",
+    "ocr": null
+  },
+  "lmo_Latn": {
+    "name": "Lombard",
+    "ocr": null
+  },
+  "lua_Latn": {
+    "name": "Luba-Lulua",
+    "ocr": null
+  },
+  "luo_Latn": {
+    "name": "Luo (Kenya and Tanzania)",
+    "ocr": null
+  },
+  "lus_Latn": {
+    "name": "Lushai",
+    "ocr": null
+  },
+  "ltz_Latn": {
+    "name": "Luxembourgish",
+    "ocr": null
+  },
+  "mkd_Cyrl": {
+    "name": "Macedonian",
+    "ocr": null
+  },
+  "mag_Deva": {
+    "name": "Magahi",
+    "ocr": null
+  },
+  "mai_Deva": {
+    "name": "Maithili",
+    "ocr": null
+  },
+  "mal_Mlym": {
+    "name": "Malayalam",
+    "ocr": "mal"
+  },
+  "mlt_Latn": {
+    "name": "Maltese",
+    "ocr": null
+  },
+  "mni_Beng": {
+    "name": "Manipuri",
+    "ocr": null
+  },
+  "mri_Latn": {
+    "name": "Maori",
+    "ocr": null
+  },
+  "mar_Deva": {
+    "name": "Marathi",
+    "ocr": "mar"
+  },
+  "acm_Arab": {
+    "name": "Mesopotamian Arabic",
+    "ocr": null
+  },
+  "min_Latn": {
+    "name": "Minangkabau",
+    "ocr": null
+  },
+  "ell_Grek": {
+    "name": "Modern Greek (1453-)",
+    "ocr": null
+  },
+  "ary_Arab": {
+    "name": "Moroccan Arabic",
+    "ocr": null
+  },
+  "mos_Latn": {
+    "name": "Mossi",
+    "ocr": null
+  },
+  "ars_Arab": {
+    "name": "Najdi Arabic",
+    "ocr": null
+  },
+  "npi_Deva": {
+    "name": "Nepali (individual language)",
+    "ocr": null
+  },
+  "fuv_Latn": {
+    "name": "Nigerian Fulfulde",
+    "ocr": null
+  },
+  "azj_Latn": {
+    "name": "North Azerbaijani",
+    "ocr": null
+  },
+  "apc_Arab": {
+    "name": "North Levantine Arabic",
+    "ocr": null
+  },
+  "kmr_Latn": {
+    "name": "Northern Kurdish",
+    "ocr": null
+  },
+  "uzn_Latn": {
+    "name": "Northern Uzbek",
+    "ocr": null
+  },
+  "nob_Latn": {
+    "name": "Norwegian Bokmål",
+    "ocr": null
+  },
+  "nno_Latn": {
+    "name": "Norwegian Nynorsk",
+    "ocr": null
+  },
+  "nus_Latn": {
+    "name": "Nuer",
+    "ocr": null
+  },
+  "nya_Latn": {
+    "name": "Nyanja",
+    "ocr": null
+  },
+  "oci_Latn": {
+    "name": "Occitan (post 1500)",
+    "ocr": null
+  },
+  "ory_Orya": {
+    "name": "Odia",
+    "ocr": "ori"
+  },
+  "pag_Latn": {
+    "name": "Pangasinan",
+    "ocr": null
+  },
+  "pap_Latn": {
+    "name": "Papiamento",
+    "ocr": null
+  },
+  "nso_Latn": {
+    "name": "Pedi",
+    "ocr": null
+  },
+  "plt_Latn": {
+    "name": "Plateau Malagasy",
+    "ocr": null
+  },
+  "pol_Latn": {
+    "name": "Polish",
+    "ocr": null
+  },
+  "por_Latn": {
+    "name": "Portuguese",
+    "ocr": "por"
+  },
+  "pan_Guru": {
+    "name": "Punjabi",
+    "ocr": "pan"
+  },
+  "ron_Latn": {
+    "name": "Romanian",
+    "ocr": null
+  },
+  "run_Latn": {
+    "name": "Rundi",
+    "ocr": null
+  },
+  "rus_Cyrl": {
+    "name": "Russian",
+    "ocr": "rus"
+  },
+  "smo_Latn": {
+    "name": "Samoan",
+    "ocr": null
+  },
+  "sag_Latn": {
+    "name": "Sango",
+    "ocr": null
+  },
+  "san_Deva": {
+    "name": "Sanskrit",
+    "ocr": null
+  },
+  "sat_Beng": {
+    "name": "Santali",
+    "ocr": null
+  },
+  "srd_Latn": {
+    "name": "Sardinian",
+    "ocr": null
+  },
+  "gla_Latn": {
+    "name": "Scottish Gaelic",
+    "ocr": null
+  },
+  "srp_Cyrl": {
+    "name": "Serbian",
+    "ocr": null
+  },
+  "shn_Mymr": {
+    "name": "Shan",
+    "ocr": null
+  },
+  "sna_Latn": {
+    "name": "Shona",
+    "ocr": null
+  },
+  "scn_Latn": {
+    "name": "Sicilian",
+    "ocr": null
+  },
+  "szl_Latn": {
+    "name": "Silesian",
+    "ocr": null
+  },
+  "snd_Arab": {
+    "name": "Sindhi",
+    "ocr": null
+  },
+  "sin_Sinh": {
+    "name": "Sinhala",
+    "ocr": null
+  },
+  "slk_Latn": {
+    "name": "Slovak",
+    "ocr": null
+  },
+  "slv_Latn": {
+    "name": "Slovenian",
+    "ocr": null
+  },
+  "som_Latn": {
+    "name": "Somali",
+    "ocr": null
+  },
+  "azb_Arab": {
+    "name": "South Azerbaijani",
+    "ocr": null
+  },
+  "ajp_Arab": {
+    "name": "South Levantine Arabic",
+    "ocr": null
+  },
+  "pbt_Arab": {
+    "name": "Southern Pashto",
+    "ocr": null
+  },
+  "sot_Latn": {
+    "name": "Southern Sotho",
+    "ocr": null
+  },
+  "dik_Latn": {
+    "name": "Southwestern Dinka",
+    "ocr": null
+  },
+  "spa_Latn": {
+    "name": "Spanish",
+    "ocr": "spa"
+  },
+  "lvs_Latn": {
+    "name": "Standard Latvian",
+    "ocr": null
+  },
+  "zsm_Latn": {
+    "name": "Standard Malay",
+    "ocr": null
+  },
+  "sun_Latn": {
+    "name": "Sundanese",
+    "ocr": null
+  },
+  "swh_Latn": {
+    "name": "Swahili (individual language)",
+    "ocr": null
+  },
+  "ssw_Latn": {
+    "name": "Swati",
+    "ocr": null
+  },
+  "swe_Latn": {
+    "name": "Swedish",
+    "ocr": null
+  },
+  "acq_Arab": {
+    "name": "Ta'izzi-Adeni Arabic",
+    "ocr": null
+  },
+  "tgl_Latn": {
+    "name": "Tagalog",
+    "ocr": null
+  },
+  "tgk_Cyrl": {
+    "name": "Tajik",
+    "ocr": null
+  },
+  "taq_Latn": {
+    "name": "Tamasheq (Latin)",
+    "ocr": null
+  },
+  "taq_Tfng": {
+    "name": "Tamasheq (Tifinagh)",
+    "ocr": null
+  },
+  "tam_Taml": {
+    "name": "Tamil",
+    "ocr": "tam"
+  },
+  "tat_Cyrl": {
+    "name": "Tatar",
+    "ocr": null
+  },
+  "tel_Telu": {
+    "name": "Telugu",
+    "ocr": "tel"
+  },
+  "tha_Thai": {
+    "name": "Thai",
+    "ocr": null
+  },
+  "bod_Tibt": {
+    "name": "Tibetan",
+    "ocr": null
+  },
+  "tir_Ethi": {
+    "name": "Tigrinya",
+    "ocr": null
+  },
+  "tpi_Latn": {
+    "name": "Tok Pisin",
+    "ocr": null
+  },
+  "als_Latn": {
+    "name": "Tosk Albanian",
+    "ocr": null
+  },
+  "tso_Latn": {
+    "name": "Tsonga",
+    "ocr": null
+  },
+  "tsn_Latn": {
+    "name": "Tswana",
+    "ocr": null
+  },
+  "tum_Latn": {
+    "name": "Tumbuka",
+    "ocr": null
+  },
+  "aeb_Arab": {
+    "name": "Tunisian Arabic",
+    "ocr": null
+  },
+  "tur_Latn": {
+    "name": "Turkish",
+    "ocr": null
+  },
+  "tuk_Latn": {
+    "name": "Turkmen",
+    "ocr": null
+  },
+  "twi_Latn": {
+    "name": "Twi",
+    "ocr": null
+  },
+  "uig_Arab": {
+    "name": "Uighur",
+    "ocr": null
+  },
+  "ukr_Cyrl": {
+    "name": "Ukrainian",
+    "ocr": null
+  },
+  "umb_Latn": {
+    "name": "Umbundu",
+    "ocr": null
+  },
+  "urd_Arab": {
+    "name": "Urdu",
+    "ocr": "urd"
+  },
+  "vec_Latn": {
+    "name": "Venetian",
+    "ocr": null
+  },
+  "vie_Latn": {
+    "name": "Vietnamese",
+    "ocr": null
+  },
+  "war_Latn": {
+    "name": "Waray (Philippines)",
+    "ocr": null
+  },
+  "cym_Latn": {
+    "name": "Welsh",
+    "ocr": null
+  },
+  "gaz_Latn": {
+    "name": "West Central Oromo",
+    "ocr": null
+  },
+  "wol_Latn": {
+    "name": "Wolof",
+    "ocr": null
+  },
+  "xho_Latn": {
+    "name": "Xhosa",
+    "ocr": null
+  },
+  "yor_Latn": {
+    "name": "Yoruba",
+    "ocr": null
+  },
+  "yue_Hant": {
+    "name": "Yue Chinese",
+    "ocr": null
+  },
+  "zul_Latn": {
+    "name": "Zulu",
+    "ocr": null
+  }
+}

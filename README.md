@@ -1,6 +1,6 @@
 # AI Explainable Fake News Detection and Verification System Using Multimodal Analysis
 
-**ClaimTrace 3.1** is a local research application for reviewing English news claims. Type a statement, import a headline from a supported URL or extract text from an image. Each decision links to the passages that informed it. When the evidence is missing or conflicting, the verifier can return **Uncertain**.
+**ClaimTrace 3.2** is a local research application for reviewing news claims in multiple languages. Type a statement, import a headline from a supported URL or extract text from an image. You can also compare a photo with its caption. Each decision links to the passages that informed it. When the evidence is missing or conflicting, the verifier can return **Uncertain**.
 
 [Technical guide](docs/Guide.pdf) · [IEEE-style paper](paper/ClaimTrace.pdf) · [Editable Word paper](paper/ClaimTrace.docx) · [Evaluation](evaluation/field/Field-report.pdf) · [Reproduction instructions](publication/README.md)
 
@@ -18,7 +18,19 @@ cd AMEG-VF-v1.15
 3. On the first start, allow time for two ONNX models to download from Hugging Face (about 105 MB). The setup script checks each SHA-256 digest against the version documented in [THIRD_PARTY.md](THIRD_PARTY.md). You can use the local library offline after setup.
 4. Open [ClaimTrace on your computer](http://127.0.0.1:8765) and select **Try three examples**. Keep the terminal open. Press Ctrl+C to stop. Set `CLAIMTRACE_NO_BROWSER=1` to disable browser launch or `CLAIMTRACE_PORT` to change the port.
 
-The tested configuration is Linux x86-64 with Python 3.12 and an AVX2-capable CPU. Image transcription requires [Tesseract OCR](https://tesseract-ocr.github.io/tessdoc/Installation.html) with English data.
+The tested configuration is Linux x86-64 with Python 3.12 and an AVX2-capable CPU. Image transcription requires [Tesseract OCR](https://tesseract-ocr.github.io/tessdoc/Installation.html) with the selected language data.
+
+## Add multilingual and photo review
+
+Stop the server. On Windows run **INSTALL_MULTIMODAL.bat** and then **START_WINDOWS.bat**. On Linux or macOS run **sh install_multimodal.sh** and then **sh start.sh**. The optional packs download about 831 MB once. Install Tesseract separately for OCR. NLLB is for noncommercial use under CC BY-NC 4.0.
+
+- Select from 202 language and script options covering 196 language codes. Choose each source language separately and inspect the English translations. Verification, discovery and the interface use English.
+- Read screenshots in 20 languages, including Telugu, Hindi, Tamil and Kannada. Try **Telugu** with [the sample image](samples/tel_Telu.png).
+- Compare a photograph with one or two captions using local CLIP. The score measures visual similarity. Source evidence determines the factual verdict.
+
+[Setup, examples and language coverage](docs/Multimodal.md) · [Telugu screenshot](outputs/telugu.png) · [Input checks](figures/multimodal.png)
+
+The language check used two statements in 16 languages. Of 32 results, 27 matched and five were uncertain. All three photos ranked highest with the matching caption. These small checks do not establish multilingual news accuracy. The benchmark below used English claims.
 
 ![ClaimTrace results for sample claims](outputs/results.png)
 
@@ -48,7 +60,7 @@ The two classifiers agreed on three wrong answers. DeBERTa returned the most cor
 
 ## Publication companion
 
-The seven-page conference draft in paper/ClaimTrace.pdf compares six policies using the same retained passages for each input. The 22-page technical guide in docs/Guide.pdf covers operation, evaluation and replay. See publication/README.md for checks that use only the saved rows. The manuscript uses the IEEEtran conference template. Its preparation involved AI assistance. Read publication/AUTHOR-CHECKLIST.md before any submission.
+The seven-page conference draft in paper/ClaimTrace.pdf compares six policies using the same retained passages for each input. The 24-page technical guide in docs/Guide.pdf covers operation, evaluation and replay. See publication/README.md for checks that use only the saved rows. The manuscript uses the IEEEtran conference template. Its preparation involved AI assistance. Read publication/AUTHOR-CHECKLIST.md before any submission.
 
 The new analysis uses 427 binary AVeriTeC labels and 171 binary CLIMATE-FEVER labels. It separately counts decisions on the 73 and 129 ambiguous records. The earlier climate results below use all 300 records. The difference in denominator explains why both 19/20 and 19/25 describe the same 3.0 outputs.
 
@@ -65,8 +77,8 @@ For manual setup, run from the extracted project root with a fresh activated Pyt
 
 ### Input and evidence
 
-* Text accepts up to eight short English statements. Each verdict is relative to the selected reference material.
-* **Read image** uses local Tesseract with English data. Install it separately from https://tesseract-ocr.github.io/tessdoc/Installation.html and ensure it is on PATH. Test samples/mars.png. Review the text before submitting. There is no photo manipulation or deepfake detector.
+* Text accepts up to eight short statements. Each verdict is relative to the selected reference material.
+* **Read image** uses local Tesseract with the selected language data. Install it separately from https://tesseract-ocr.github.io/tessdoc/Installation.html and ensure it is on PATH. Test samples/mars.png. Review the text before submitting. There is no photo manipulation or deepfake detector.
 * **Import URL** reads an editable headline from selected public sites, an English Wikipedia introductory sentence, or the first excerpt of a saved page. Example https://en.wikipedia.org/wiki/Mars . Direct import supports the exact hosts listed in app/collectors/sources.py. Some publishers may return generic titles or deny automated access. Paste the statement yourself in that case. The app filters matching input URLs from references.
 * For new news, select **Paste evidence** and supply an independent source passage and optional citation link. The offline library has 212 entries, covering space science, selected public documents and a country-capital directory. Wikipedia reference mode is optional and online. The app does not discover arbitrary breaking news or certify sources.
 * Select **Save JSON** to retain per-claim results and the graph. Browser print can produce a PDF. The screening model never determines the evidence verdict.
@@ -100,7 +112,7 @@ Optional browser regression requires Tesseract and the running app. It rewrites 
     python -m playwright install chromium
     python scripts/browser_smoke.py
 
-Set CHROMIUM_PATH for an existing Chromium binary or CLAIMTRACE_TEST_URL for another local address. The software tests cover 54 behaviors, including two optional Tesseract checks and an optional DeBERTa check. A test client deprecation warning is recorded.
+Set CHROMIUM_PATH for an existing Chromium binary or CLAIMTRACE_TEST_URL for another local address. The software tests cover 66 behaviors, including optional checks for Tesseract, DeBERTa, NLLB and CLIP. A test client deprecation warning is recorded.
 
 ### How to describe performance
 
@@ -108,7 +120,7 @@ LIAR binary test accuracy was 62.43% on 1,283 statements, with half-true mapped 
 
 ### Features introduced in 3.0
 
-- Text files, English OCR on PNG, JPEG and WebP, URL headline or description selection, and image-to-image distance in the Images tab. Uploading the same image twice demonstrates an identical-file check. Image differences cannot establish manipulation.
+- Text files, OCR on PNG, JPEG and WebP, URL headline or description selection, and image-to-image distance in the Images tab. Uploading the same image twice demonstrates an identical-file check. Image differences cannot establish manipulation.
 - Find sources online + offline is opt-in. It sends keywords from up to three statements to English Wikipedia. It reads recent public feeds from Alt News, Full Fact and FactCheck.org. Article introductions can contribute evidence. Related fact checks are links for human review only. Inspect Source lookup for failed requests and the queries actually used. No external API key is required.
 - Compare multiple sources accepts up to six pasted excerpts with dates and links. Two cited domains mode asks for two different matching domains. The links and dates are user-provided, not proof of authorship or publication. Duplicate text is counted once, and a URL matching an imported claim is excluded. The multi-source sample uses synthetic example.org and example.com addresses purely to demonstrate interface behavior.
 - Semantic reranking, date and subject checks, explicit count comparison and uncertainty explanations. A separate LIAR screen has no vote. Click CSV for an evidence-level export, Save JSON for the complete graph, and Print to save a formatted report.

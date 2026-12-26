@@ -9,7 +9,7 @@ with sync_playwright() as pw:
  p.wait_for_function('document.getElementById("health").textContent.includes("Local")')
  assert p.title().startswith('ClaimTrace')
  assert p.locator('.brand').inner_text().strip()=='ClaimTrace'
- assert p.locator('footer').inner_text().startswith('ClaimTrace 3.1')
+ assert p.locator('footer').inner_text().startswith('ClaimTrace 3.2')
  assert p.request.get(p.url+'openapi.json').json()['info']['title']=='ClaimTrace'
  p.screenshot(path='outputs/start.png',full_page=True)
  p.locator('#sample').click()

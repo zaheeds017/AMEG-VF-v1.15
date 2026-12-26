@@ -1,2 +1,14 @@
+Telugu OCR, translation and verification passed
+Visual comparison · CLIP ViT-B/32
+Claim · cosine 0.255
+
+A photograph of an astronaut.
+
+Alternative · cosine 0.162
+
+A cup of coffee.
+
+Higher cosine means closer visual similarity. Neither the event, date, location nor authenticity is verified by this score.
+Mobile and multilingual source check OK []
 custom: Refuted
 UI checks complete

@@ -3,10 +3,10 @@
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx,graphicx,booktabs,tabularx,array,xcolor,fancyhdr,enumitem,microtype,hyperref}
 \renewcommand{\ttdefault}{lmtt}
-\hypersetup{hidelinks,pdftitle={AI Explainable Fake News Detection and Verification System Using Multimodal Analysis},pdfsubject={ClaimTrace 3.1 technical documentation and evaluation}}
+\hypersetup{hidelinks,pdftitle={AI Explainable Fake News Detection and Verification System Using Multimodal Analysis},pdfsubject={ClaimTrace 3.2 technical documentation and evaluation}}
 \pdfstringdefDisableCommands{\def\quad{ }}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\bfseries ClaimTrace 3.1}
+\fancyhead[L]{\small\bfseries ClaimTrace 3.2}
 \fancyhead[R]{\small\itshape Project documentation}
 \fancyfoot[L]{\small Vemu Institute of Technology}
 \fancyfoot[R]{\small\bfseries\thepage}
@@ -38,22 +38,22 @@ AI Explainable Fake News Detection and\\
 Verification System Using Multimodal Analysis\par}
 \vspace{4pt}
 {\centering\large\bfseries S. Zaheed \quad T. S. Rakshitha \quad P. Harika\par}
-{\centering\itshape ClaimTrace 3.1 \enspace\textperiodcentered\enspace Technical documentation and evaluation\par}
+{\centering\itshape ClaimTrace 3.2 \enspace\textperiodcentered\enspace Technical documentation and evaluation\par}
 \vspace{9pt}\hrule height .45pt\vspace{6pt}
 \sub{Project overview}
 Did India's imports from China rise by 27\% between April and August 2020? One claim in our study said they did. The source reported a \emph{decline} of 27.63\%. A search for the countries, dates and numbers could easily bring up both accounts. The direction of the change settles the question.
 
-ClaimTrace lets a reader compare a claim with the passages behind a verdict. The reader can type a statement, import a headline or check the text extracted from a screenshot. When the passages disagree or leave a question open, the application flags the claim for review.
+ClaimTrace lets a reader compare a claim with the passages behind a verdict. Users can import headlines, translate claims and compare photographs with captions. Conflicting evidence calls for review.
 
 We tested the system on 500 claims from the AVeriTeC development set. Of the 427 with a clear reference verdict, ClaimTrace answered 29 when supplied with evidence. It got 24 right and five wrong. Pages 15--18 examine why so many claims went unanswered and what changed when we relaxed the decision rules.
 \vfill
 {\small\bfseries Outcomes for the 427 claims with a clear reference verdict\par}
-\begin{center}\fig{.95}{news_outcomes}\end{center}
+\begin{center}\fig{.88}{news_outcomes}\end{center}
 \vfill
 {\large\bfseries Contents\par}
 \smallskip\hrule height .45pt\medskip
 \begin{minipage}[t]{.475\linewidth}
-\small\setlength{\parskip}{3pt}
+\small\setlength{\parskip}{1pt}
 \entry{2}{Installation and first run}
 \entry{3}{Text, images and URLs}
 \entry{4}{Reading a verdict}
@@ -66,7 +66,7 @@ We tested the system on 500 claims from the AVeriTeC development set. Of the 427
 \entry{11}{Climate claims}
 \end{minipage}\hfill
 \begin{minipage}[t]{.475\linewidth}
-\small\setlength{\parskip}{3pt}
+\small\setlength{\parskip}{1pt}
 \entry{12}{Research questions}
 \entry{13}{Model implementation}
 \entry{14}{Requests and responses}
@@ -78,6 +78,8 @@ We tested the system on 500 claims from the AVeriTeC development set. Of the 427
 \entry{20}{Data files and reuse}
 \entry{21}{Offline and API review}
 \entry{22}{Offline comparison}
+\entry{23}{Languages and photos}
+\entry{24}{Input checks}
 \end{minipage}
 \vspace{10pt}\hrule height .7pt
 
@@ -112,9 +114,9 @@ Open \url{http://127.0.0.1:8765/} if the browser does not open. Click \textbf{Tr
 \newpage
 \topic{03 \quad INPUTS}{Check text, an image or a URL}
 \sub{Text and article excerpts}
-Use one English statement per line. Give the person, event and date wherever possible. For example, write \emph{India's imports from China rose in April--August 2020} instead of \emph{Imports went up}. The app accepts up to eight statements of 500 characters each and splits text at sentence endings, line breaks and semicolons.
+Use one statement per line. For other languages see page 23. Give the person, event and date wherever possible. For example, write \emph{India's imports from China rose in April--August 2020} instead of \emph{Imports went up}. The app accepts up to eight statements of 500 characters each and splits text at sentence endings, line breaks and semicolons.
 \sub{Image transcription}
-Install Tesseract OCR with English language data. Put the executable on PATH, or use the default Windows location under Program Files. Restart the app. Check that \verb|tesseract --version| and \verb|tesseract --list-langs| work and that \verb|eng| appears.
+Install Tesseract OCR with data for your language. Put the executable on PATH, or use the default Windows location under Program Files. Restart the app. Check that \verb|tesseract --version| and \verb|tesseract --list-langs| work and that \verb|eng| appears.
 
 Choose \textbf{Read image} and select \verb|samples/mars.png|. Review the transcription, especially numbers and negatives, then choose \textbf{Verify claims}. The upload limit is 5 MiB, 12 megapixels, and 8,000 pixels on either side. Use PNG, JPEG or WebP. No image authenticity or deepfake analysis is performed.
 \sub{Import a claim from a URL}
@@ -184,7 +186,7 @@ Open \url{http://127.0.0.1:8765/docs} for the interactive schema. Its optional i
 \texttt{GET /api/sources} & Saved library entries including topic, URL and excerpt.\\
 \texttt{POST /api/import} & JSON containing \texttt{url}. Returns editable text, origin and the import request count.\\
 \texttt{POST /api/compare} & Compare two still images. See page 14 for the multipart field names.\\
-\texttt{POST /api/ocr} & Multipart field \texttt{file}. Returns recognized English text and a description of the image size.\\
+\texttt{POST /api/ocr} & Multipart field \texttt{file}. Returns recognized text and a description of the image size.\\
 \texttt{POST /api/verify} & JSON containing text, mode and optional source fields. Returns one entry per claim plus the evidence graph.\\
 \bottomrule
 \end{tabularx}\par\endgroup
@@ -231,7 +233,7 @@ python -m unittest discover -v
 python -m scripts.demo_eval
 \end{verbatim}
 \endgroup
-Version 3.1 passed 54 tests on Linux with Tesseract and the extended model. Without them, three optional tests are skipped. A deprecation warning in the HTTP test client is recorded. The browser smoke script is optional. It requires Playwright, Chromium and a running local server. See the README for installation and commands.
+Version 3.2 passed 66 tests on Linux with Tesseract and all optional models. Tests requiring missing components are skipped. A deprecation warning in the HTTP test client is recorded. The browser smoke script is optional. It requires Playwright, Chromium and a running local server. See the README for installation and commands.
 \sub{Repeat training and evaluation}
 The research setup needs extra disk space and internet access. In the small edition, launch the application once to download both models before running the evaluation scripts. Use the public datasets only under their licenses. LIAR is restricted to research use. No raw benchmark corpus is redistributed in this package.
 \begingroup\small\begin{verbatim}
@@ -259,7 +261,7 @@ One test claimed that the Solar System has nine planets. The source said eight. 
 Setup fails & Use 64-bit Python 3.12, a writable extracted folder and working package-index access. Recreate the virtual environment if moved.\\
 Port is busy & Stop the previous process or set \texttt{CLAIMTRACE\_PORT} to an unused port before running the launcher.\\
 ONNX load error & Confirm the full model files are present, use compatible 64-bit hardware and check the Windows Visual C++ runtime.\\
-OCR fails & Check that English data and Tesseract are installed. Use a clear upright crop, or type the text manually.\\
+OCR fails & Check that the selected language data and Tesseract are installed. Use a clear upright crop, or type the text manually.\\
 URL cannot load & Use a permitted, final HTTPS page. Some sites block automated access or return generic headlines. Review every import.\\
 Uncertain verdict & Inspect matched passages, missing terms, conflicting sources and thresholds. Try a more relevant independent source.\\
 Score looks wrong & Check transcription, label grouping, entity, number and date. Relevance and model probabilities describe different quantities.\\
@@ -282,7 +284,7 @@ Choose \textbf{Compare multiple sources}. Paste one excerpt per box. Enter citat
 
 Turn on \textbf{Require two cited domains} to withhold directional decisions based on only one domain. A domain heuristic groups most subdomains together. Different websites may repeat one original report. Review the evidence trail for shared authorship or syndicated material. Identical normalized passages count once.
 \begin{center}
-\begin{minipage}{.48\linewidth}\includegraphics[width=\linewidth]{../outputs/sources.png}\end{minipage}\hfill
+\begin{minipage}{.43\linewidth}\includegraphics[width=\linewidth]{../outputs/sources.png}\end{minipage}\hfill
 \begin{minipage}{.47\linewidth}
 \textbf{Image comparison}\par
 \includegraphics[width=\linewidth]{../outputs/comparison.png}\par
@@ -578,4 +580,35 @@ python -m scripts.compare_offline datasets/dev.json --out check.csv
 \end{verbatim}
 }
 Compare against \verb|evaluation/offline.csv| by record number. The corresponding JSON records coverage, accuracy and ambiguous calls. Run \verb|python -m scripts.offline_figure| to plot the archived counts.
+\newpage
+\topic{23 \quad MULTILINGUAL INPUT}{Review a claim across languages}
+\sub{Install the optional models}
+Stop the local server. On Windows run \verb|INSTALL_MULTIMODAL.bat|. On Linux or macOS run \verb|sh install_multimodal.sh| from the project root. Restart the app as described on page 2. Allow about 830 MB of extra downloads for NLLB, CLIP and the text recognition data. Install the Tesseract executable separately to read screenshots. Use NLLB for noncommercial research under its model terms.
+\sub{Read a Telugu screenshot}
+\begin{enumerate}
+\item Choose \textbf{Telugu} under Claim language. Select \textbf{Read image} and open \verb|samples/tel_Telu.png|. Review the transcript against the original image.
+\item Choose \textbf{Preview English translation}. The sample names New Delhi as the capital of India. Check the place names and any negatives. If a translation changes the meaning, supply a reviewed English version and select English.
+\item Select the offline library and verify the claim. The sample returned Supported. Read the cited passage before accepting the result.
+\end{enumerate}
+\sub{Compare sources in different languages}
+In \textbf{Compare multiple sources}, choose a common language for the excerpts. Override it in any individual source. A Hindi claim can be checked against a Spanish passage and an English passage in the same request. Dates and citation links come from the user. Inspect each original and its English rendering. Save JSON for a record of both.
+
+The catalog lists 202 language and script combinations across 196 three-letter codes. Twenty have OCR packs. Language selection is manual. The interface, saved evidence, online discovery and final reasoning use English. Translations can change names, numbers and negation. The app checks for changed digit groups when the original contains digits. It cannot detect every change in meaning.
+\sub{Compare a photograph with two captions}
+Type one short claim. Expand \textbf{Check a photo against its caption}, attach a still photo and optionally supply a competing caption in the same language. The larger CLIP cosine indicates a closer visual match. A familiar landmark may match equally well in photographs taken years apart. Verify the date and location independently.
+\tip{Images stay on the local server during inference. Optional cloud review can send English text, including translated excerpts. Online discovery sends query terms. Review the data settings before checking private material.}
+\newpage
+\topic{24 \quad INPUT CHECKS}{What the new checks establish}
+We used the default local verifier to check two statements in each of 16 languages, including English. One names New Delhi as the capital of India. The other says that Mars has rings. We separately compared three scikit-image photographs with captions naming an astronaut, a cup of coffee and a cat.
+\begin{center}\fig{.99}{multimodal}\end{center}
+{\small Left, the number of expected and uncertain verdicts for each statement. Right, the scores for each photograph across three captions. Bold values mark the highest score for each image.}
+\sub{Why five cases stayed open}
+The capital statement received 15 supported verdicts. The Chinese input became a statement about headquarters. For the Mars statement, Marathi, Bengali, Urdu and Gujarati returned Uncertain. The Marathi translation referred to links and the Gujarati translation to trends. The Urdu wording referred to circles. A reviewer should inspect these changes before searching for more evidence.
+
+These are repeated versions of just two facts. They test the input path and cannot measure multilingual news accuracy. We also read short printed examples in Telugu, Hindi and Tamil. The Tamil transcript contained extra invisible characters. Handwriting, damaged text and mixed scripts need separate testing.
+\sub{What the photo scores mean}
+Each photograph scored highest with the expected caption. In the browser a Spanish caption describing the astronaut scored 0.255 after translation. An alternative describing coffee scored 0.162. The factual verdict remained Uncertain. Similarity does not establish whether a photograph is genuine, current or correctly attributed.
+\sub{Repeat the checks}
+Run \verb|python -m scripts.language_check| to repeat the language test. See the photo instructions in \verb|docs/Multimodal.md|. Both CSV files are in the evaluation folder.
+\tip{The API catalog is at \texttt{GET /api/languages}. Use \texttt{POST /api/translate} for preview, \texttt{POST /api/ocr} for a transcript and \texttt{POST /api/multimodal} for a photo with a claim. See the local interactive API page for field definitions.}
 \end{document}

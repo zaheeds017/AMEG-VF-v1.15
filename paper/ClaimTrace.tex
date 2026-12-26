@@ -27,7 +27,7 @@ Vemu Institute of Technology}
 Vemu Institute of Technology}}
 \maketitle
 \begin{abstract}
-A news verifier can avoid mistakes by withholding judgments. How many correct answers does it withhold at the same time? We study this trade-off in ClaimTrace, a CPU-based prototype that compares English claims with passages and exposes the evidence behind each verdict. We replay six decision policies on identical retrieved passages for each claim. Of the 500 AVeriTeC development claims, 427 have a supported or refuted reference label. With annotated answers supplied, the highest-scoring inference label produced 100 correct and 20 incorrect claim decisions. Adding context checks and relevance-dependent cutoffs retained 24 correct and five incorrect decisions. Coverage fell from 28.10\% to 6.79\%, while accuracy among decisions changed from 83.33\% to 82.76\%. The two policies agreed on every decision the latter retained. On 171 binary cases in a separate CLIMATE-FEVER sample, filtering raised accuracy among decisions from 62.50\% to 95.00\% while reducing coverage from 32.75\% to 11.70\%. In a separate offline replay, DeBERTa issued 58 verdicts on 427 news claims and got 49 right. Requiring both models to agree left 24 decisions, including three shared errors.
+A news verifier can avoid mistakes by withholding judgments. How many correct answers does it withhold at the same time? We study this trade-off in ClaimTrace, a CPU-based prototype that compares English claims with passages and exposes the evidence behind each verdict. We replay six decision policies on identical retrieved passages for each claim. Of the 500 AVeriTeC development claims, 427 have a supported or refuted reference label. With annotated answers supplied, the highest-scoring inference label produced 100 correct and 20 incorrect claim decisions. Adding context checks and relevance-dependent cutoffs retained 24 correct and five incorrect decisions. Coverage fell from 28.10\% to 6.79\%, while accuracy among decisions changed from 83.33\% to 82.76\%. The two policies agreed on every decision the latter retained. On 171 binary cases in a separate CLIMATE-FEVER sample, filtering raised accuracy among decisions from 62.50\% to 95.00\% while reducing coverage from 32.75\% to 11.70\%. In a separate offline replay, DeBERTa issued 58 verdicts on 427 news claims and got 49 right. Requiring both models to agree left 24 decisions, including three shared errors. We also examine translation errors and test a separate image--caption comparison on three photographs.
 \end{abstract}
 \begin{IEEEkeywords}
 automated fact-checking, selective classification, natural language inference, misinformation, evidence retrieval
@@ -38,7 +38,7 @@ A search for a trade statistic can find the right document and still lead to the
 
 Systems that compare claims with passages face two distinct failure modes. They may identify apparently relevant evidence and infer the wrong relationship. They may also withhold a conclusion when the available evidence would have allowed a correct answer. The second failure is easy to overlook if a system reports accuracy only on the claims it decides. In a review queue, every unresolved item still requires attention.
 
-We investigate this trade-off using ClaimTrace, an English-language research prototype for local use. Its text classifier provides a separate linguistic signal. The verifier assigns a stance to each eligible passage and records which sources contributed to the outcome. A user can start with typed text, a headline URL or an image transcript.
+We investigate this trade-off using ClaimTrace, a local research prototype that evaluates evidence in English. Its text classifier provides a separate linguistic signal. The verifier assigns a stance to each eligible passage and records which sources contributed to the outcome. A user can start with typed text, a headline URL or an image transcript.
 
 We address three questions. First, how many claims reach inference when a small offline library or curated evidence is available? Second, when a decision rule removes errors, how many correct decisions disappear with them? Third, does the relationship persist across collections with different evidence formats?
 
@@ -60,7 +60,7 @@ Geifman and El-Yaniv \cite{selective} examine how often a classifier can answer 
 \end{figure}
 \section{System Design}
 \subsection{Inputs and provenance}
-Figure~\ref{fig:arch} shows the data flow. A FastAPI service accepts up to eight statements, reviewed English optical character recognition (OCR) output from Tesseract, or headlines from supported public sites. Saved pages and English Wikipedia introductions have separate import paths. When provided, the application preserves input URLs and excludes matching reference URLs after host and path normalization. Syndicated copies may remain.
+Figure~\ref{fig:arch} shows the data flow. A FastAPI service accepts up to eight statements, reviewed optical character recognition (OCR) output from Tesseract, or headlines from supported public sites. Saved pages and English Wikipedia introductions have separate import paths. When provided, the application preserves input URLs and excludes matching reference URLs after host and path normalization. Syndicated copies may remain.
 
 The library contains 177 country-capital summaries \cite{geo} and 35 excerpts from 16 pages, primarily NASA science references, plus material from ISRO and the US National Archives \cite{mars,isro,archives}. Users can narrow retrieval to one saved page, paste independent excerpts or request a Wikipedia introduction. A passage can be unreliable even if it strongly supports a statement. The application makes this dependence visible by presenting the passage alongside its decision.
 
@@ -128,6 +128,11 @@ We used Python 3.12 on Linux x86-64 with quantized ONNX Runtime 1.23.2 CPU infer
 We ran a separate comparison on the same AVeriTeC passages. We kept the MiniLM sentence encoder and replaced the stance classifier with a quantized DeBERTa-v3 model trained on MNLI, FEVER and ANLI \cite{deberta}. It uses a 384-token pair limit and a fixed 0.80 cutoff with the same context and count checks. A third policy requires both models to clear their respective thresholds on the same passage. A conflicting direction from either model blocks a verdict. An exact count rule alone cannot establish agreement. We held the retrieval results fixed, so a change in outcome reflects the classifier and decision rule together.
 
 Separately, users can request a second reading from Gemini, OpenAI or Anthropic. Only locally decided claims are eligible. The response must agree with the local label, identify a matching passage and quote it verbatim. A missing, conflicting or invalid response leads to abstention. We checked the integration with simulated responses. All accuracy results in this paper use offline inference.
+
+\subsection{Multilingual and visual inputs}
+Version 3.2 translates short claims and user-supplied passages to English with a quantized, distilled NLLB-200 model \cite{nllb}. Users select the source language for each passage. They can compare the original and translated text before interpreting a verdict. We checked two statements in each of 16 languages, including an English control. The local library supports the statement that New Delhi is the capital of India and contradicts the statement that Mars has rings. We recorded the English wording and final label for each input.
+
+For photographs we compared the CLIP ViT-B/32 image embedding with the text embedding of each candidate caption \cite{clip}. We used a centered square crop resized to 224 pixels per side. We ranked three fixed captions by cosine similarity for each of three scikit-image sample photographs. This comparison has no vote in the evidence decision.
 
 \section{Results}
 \subsection{Evidence availability}
@@ -200,6 +205,11 @@ The DeBERTa policy decided 58 of the 427 binary records (13.58\%). It agreed wit
 
 Figure~\ref{fig:offline} illustrates the selection effect. Dual review had the highest observed accuracy among decisions, but correctly resolved only 21 of 427 binary cases. The intervals overlap substantially. These data cannot establish that one model is more reliable on future news.
 
+\subsection{Translation and caption checks}
+The verifier returned the expected result for 15 of the 16 capital statements and 12 of the 16 Mars statements. It withheld the other five decisions. In one Marathi example, the translation described links to Mars, losing the reference to rings. Four of the five unresolved cases involved that same fact. Rephrasing two facts across languages supplies very little independent evidence about performance on news.
+
+For the astronaut, coffee and cat photographs, the corresponding caption ranked first with cosine values of 0.250, 0.292 and 0.257, respectively. These broad categories make an easy comparison. A caption that misstates a date or location could still score highly. These checks are separate from the English benchmark results.
+
 \section{Discussion}
 \subsection{When does withholding an answer help?}
 Consider an illustrative utility that assigns one unit to a correct decision, zero to abstention and a loss of $\lambda$ units to an incorrect decision. On the binary AVeriTeC subset the adaptive rule changes total utility relative to the NLI winner by $-76+15\lambda$. Its utility exceeds the simpler policy only for $\lambda>76/15$, approximately 5.07. On the climate subset the difference is $-16+20\lambda$, with a break-even point of 0.80. These are sample-specific comparisons. They omit review costs and ambiguous cases. We have no evidence that a particular newsroom assigns these costs. A deployment decision would need a locally justified cost model and prospective validation.
@@ -220,7 +230,8 @@ The main cost of the adaptive rule on AVeriTeC was the loss of 76 correct decisi
 
 \section*{Reproducibility and Disclosure}
 The ClaimTrace technical guide shares Figs.~\ref{fig:arch}, \ref{fig:policies} and \ref{fig:matrix} with this paper. The project field report documents the same AVeriTeC and input tests. The research package provides model identifiers, data checksums, predictions, plot scripts and CPU replay instructions. AVeriTeC record numbers start at zero. Access to the source datasets is subject to their respective terms. OpenAI ChatGPT with Codex assisted with software implementation, evaluation scripts, numerical analysis, figure generation and drafting in all sections of this manuscript.
-\begin{thebibliography}{18}
+\balance
+\begin{thebibliography}{20}
 \bibitem{averitec} M. Schlichtkrull, Z. Guo, and A. Vlachos, ``AVeriTeC: A dataset for real-world claim verification with evidence from the web,'' \emph{Proc. NeurIPS, Datasets and Benchmarks Track}, 2023. \href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/cd86a30526cd1aff61d6f89f107634e4-Abstract-Datasets_and_Benchmarks.html}{[Online]. Available: NeurIPS proceedings}.
 \bibitem{survey} X. Zeng, A. S. Abumansour, and A. Zubiaga, ``Automated fact-checking: A survey,'' \emph{arXiv:2109.11427}, 2021, doi: 10.48550/arXiv.2109.11427.
 \bibitem{liar} W. Y. Wang, ``Liar, Liar Pants on Fire: A new benchmark dataset for fake news detection,'' \emph{Proc. ACL}, 2017, pp. 422--426, doi: 10.18653/v1/P17-2067.
@@ -231,7 +242,6 @@ The ClaimTrace technical guide shares Figs.~\ref{fig:arch}, \ref{fig:policies} a
 \bibitem{selective} Y. Geifman and R. El-Yaniv, ``Selective classification for deep neural networks,'' \emph{Advances in Neural Information Processing Systems}, vol. 30, 2017. \url{https://arxiv.org/abs/1705.08500}.
 \bibitem{geo} M. Ledoze and contributors, Countries database, ODbL 1.0. \url{https://github.com/mledoze/countries}.
 \bibitem{mars} NASA, Mars facts. \url{https://science.nasa.gov/mars/facts/}.
-\balance
 \bibitem{isro} Indian Space Research Organisation, Chandrayaan-3 details. \url{https://www.isro.gov.in/Chandrayaan3_Details.html}.
 \bibitem{archives} U.S. National Archives, The Constitution of the United States: A transcription. \url{https://www.archives.gov/founding-docs/constitution-transcript}.
 \bibitem{semantic} Sentence Transformers, all-MiniLM-L6-v2, model card and ONNX weights. \url{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}.
@@ -240,5 +250,7 @@ The ClaimTrace technical guide shares Figs.~\ref{fig:arch}, \ref{fig:policies} a
 \bibitem{wilson} E. B. Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{J. Amer. Stat. Assoc.}, vol. 22, no. 158, pp. 209--212, 1927, doi: 10.1080/01621459.1927.10502953.
 \bibitem{snli} S. R. Bowman, G. Angeli, C. Potts, and C. D. Manning, ``A large annotated corpus for learning natural language inference,'' \emph{Proc. EMNLP}, 2015, pp. 632--642, doi: 10.18653/v1/D15-1075.
 \bibitem{deberta} M. Laurer, DeBERTa-v3-base-mnli-fever-anli, model card and ONNX conversion by Xenova. \url{https://huggingface.co/Xenova/DeBERTa-v3-base-mnli-fever-anli}.
+\bibitem{nllb} NLLB Team, ``No Language Left Behind: Scaling Human-Centered Machine Translation,'' 2022, arXiv:2207.04672. \url{https://huggingface.co/facebook/nllb-200-distilled-600M}.
+\bibitem{clip} A. Radford \emph{et al.}, ``Learning transferable visual models from natural language supervision,'' \emph{Proc. ICML}, 2021, pp. 8748--8763. \url{https://proceedings.mlr.press/v139/radford21a.html}.
 \end{thebibliography}
 \end{document}

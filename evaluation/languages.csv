@@ -1,0 +1,33 @@
+language,input,expected,english,observed
+eng_Latn,The capital of India is New Delhi.,Supported,The capital of India is New Delhi.,Supported
+eng_Latn,Mars has rings.,Refuted,Mars has rings.,Refuted
+tel_Telu,భారతదేశ రాజధాని న్యూఢిల్లీ.,Supported,The capital of India is New Delhi.,Supported
+tel_Telu,అంగారక గ్రహానికి వలయాలు ఉన్నాయి.,Refuted,Mars has rings.,Refuted
+hin_Deva,भारत की राजधानी नई दिल्ली है।,Supported,The capital of India is New Delhi.,Supported
+hin_Deva,मंगल ग्रह के छल्ले हैं।,Refuted,There are rings of Mars.,Refuted
+tam_Taml,இந்தியாவின் தலைநகரம் புது தில்லி.,Supported,New Delhi is the capital of India.,Supported
+tam_Taml,செவ்வாய் கிரகத்திற்கு வளையங்கள் உள்ளன.,Refuted,Mars has rings.,Refuted
+kan_Knda,ಭಾರತದ ರಾಜಧಾನಿ ನವದೆಹಲಿ.,Supported,The capital of India is New Delhi.,Supported
+kan_Knda,ಮಂಗಳ ಗ್ರಹಕ್ಕೆ ಉಂಗುರಗಳಿವೆ.,Refuted,Mars has rings.,Refuted
+mal_Mlym,ഇന്ത്യയുടെ തലസ്ഥാനം ന്യൂഡൽഹിയാണ്.,Supported,The capital of India is New Delhi.,Supported
+mal_Mlym,ചൊവ്വയ്ക്ക് വളയങ്ങളുണ്ട്.,Refuted,Mars has rings.,Refuted
+mar_Deva,भारताची राजधानी नवी दिल्ली आहे.,Supported,The capital of India is New Delhi.,Supported
+mar_Deva,मंगळ ग्रहाला कडी आहेत.,Refuted,There are links to Mars.,Uncertain
+ben_Beng,ভারতের রাজধানী নয়াদিল্লি।,Supported,New Delhi is the capital city of India.,Supported
+ben_Beng,মঙ্গল গ্রহের বলয় আছে।,Refuted,There's a saying about Mars.,Uncertain
+urd_Arab,بھارت کا دارالحکومت نئی دہلی ہے۔,Supported,The capital of India is New Delhi.,Supported
+urd_Arab,مریخ کے گرد حلقے ہیں۔,Refuted,There are circles around Mars.,Uncertain
+guj_Gujr,ભારતની રાજધાની નવી દિલ્હી છે.,Supported,The capital of India is New Delhi.,Supported
+guj_Gujr,મંગળ ગ્રહને વલયો છે.,Refuted,The planet Mars has trends.,Uncertain
+fra_Latn,La capitale de l’Inde est New Delhi.,Supported,The capital of India is New Delhi.,Supported
+fra_Latn,Mars a des anneaux.,Refuted,Mars has rings.,Refuted
+deu_Latn,Die Hauptstadt Indiens ist Neu-Delhi.,Supported,The capital of India is New Delhi.,Supported
+deu_Latn,Mars hat Ringe.,Refuted,Mars has rings.,Refuted
+spa_Latn,La capital de India es Nueva Delhi.,Supported,The capital of India is New Delhi.,Supported
+spa_Latn,Marte tiene anillos.,Refuted,Mars has rings.,Refuted
+arb_Arab,عاصمة الهند هي نيودلهي.,Supported,The capital of India is New Delhi.,Supported
+arb_Arab,للمريخ حلقات.,Refuted,Mars has rings.,Refuted
+zho_Hans,印度的首都是新德里。,Supported,India's headquarters are in New Delhi.,Uncertain
+zho_Hans,火星有光环。,Refuted,Mars has a ring of light.,Refuted
+jpn_Jpan,インドの首都はニューデリーです。,Supported,India's capital is New Delhi.,Supported
+jpn_Jpan,火星には環があります。,Refuted,Mars has a ring.,Refuted

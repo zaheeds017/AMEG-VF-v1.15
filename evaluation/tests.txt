@@ -1,5 +1,19 @@
 fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
+test_blank_translation (tests.test_multimodal.Multimodal.test_blank_translation) ... ok
+test_catalog (tests.test_multimodal.Multimodal.test_catalog) ... ok
+test_clip (tests.test_multimodal.Multimodal.test_clip) ... ok
+test_image_does_not_vote (tests.test_multimodal.Multimodal.test_image_does_not_vote) ... ok
+test_no_pack (tests.test_multimodal.Multimodal.test_no_pack) ... ok
+test_numeric_preservation (tests.test_multimodal.Multimodal.test_numeric_preservation) ... ok
+test_preview_english (tests.test_multimodal.Multimodal.test_preview_english) ... ok
+test_script_ocr (tests.test_multimodal.Multimodal.test_script_ocr) ... ok
+test_split_translation (tests.test_multimodal.Multimodal.test_split_translation) ... ok
+test_telugu_and_hindi (tests.test_multimodal.Multimodal.test_telugu_and_hindi) ... <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+ok
+test_unsupported (tests.test_multimodal.Multimodal.test_unsupported) ... ok
+test_visual_constraints (tests.test_multimodal.Multimodal.test_visual_constraints) ... ok
 test_live_cpu (tests.test_offline.EvidenceChecks.test_live_cpu) ... ok
 test_missing_weights (tests.test_offline.EvidenceChecks.test_missing_weights) ... ok
 test_models_disagree (tests.test_offline.EvidenceChecks.test_models_disagree) ... ok
@@ -56,6 +70,7 @@ test_strict_source (tests.test_upgrade.Upgrade.test_strict_source) ... ok
 test_uncited_copy (tests.test_upgrade.Upgrade.test_uncited_copy) ... ok
 
 ----------------------------------------------------------------------
-Ran 54 tests in 8.475s
+Ran 66 tests in 27.600s
 
 OK
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

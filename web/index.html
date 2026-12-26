@@ -13,17 +13,30 @@
 <main class="wrap">
 <section id="work">
 <div class="intro"><div><div class="eyebrow">CLAIM VERIFICATION &nbsp; / &nbsp; 03</div>
-<h1>Check the evidence.</h1><p>Compare a statement with source passages and inspect how each verdict was reached.</p></div>
+<h1>Check the evidence.</h1><p>Check a claim against sources, review its translation or compare a photo with its caption.</p></div>
 <button id="sample" class="secondary">Try three examples</button></div>
 <div class="layout">
 <form id="verify">
 <div class="line"><h2>News or claim</h2><button type="button" id="clear">Clear</button></div>
-<label class="field" for="text">Up to 8 English statements</label>
-<textarea id="text" rows="6" maxlength="4000" required placeholder="Paste a headline or article excerpt…"></textarea>
+<label class="field" for="language">Claim language</label>
+<select id="language"><option value="eng_Latn">English</option></select>
+<p class="hint" id="langNote"></p>
+<label class="field" for="text">Up to eight claims · one per line</label>
+<textarea id="text" dir="auto" rows="4" maxlength="4000" required placeholder="Paste a headline or article excerpt…"></textarea>
 <div class="line"><label class="file" for="file">+ Read image</label><input type="file" id="file" accept=".png,.jpg,.jpeg,.webp" hidden><button type="button" id="showLink" class="file">+ Import URL</button><label for="txtFile" class="file">+ Text file</label><input type="file" id="txtFile" accept=".txt" hidden><small id="count">0 / 4000</small></div>
+<button type="button" id="previewTranslation" hidden>Preview English translation</button>
+<div class="review" id="translationPreview" role="status" hidden></div>
 <p class="hint" id="ocr">Read text from a PNG, JPEG or WebP. This does not authenticate the image.</p>
 <div id="linkPanel" hidden><input id="article" aria-label="Article URL" placeholder="https://en.wikipedia.org/wiki/Mars"><button type="button" class="secondary" id="loadLink">Load claim from URL</button>
 <p class="hint">Use a saved page or an English Wikipedia, BBC, AP, Reuters, NASA, ISRO, The Hindu or Indian Express link. Selected public headlines only. Review the text before checking.</p></div>
+<details id="photoBox"><summary>Check a photo against its caption</summary>
+<p class="hint">Use the claim above as the caption. CLIP compares the image locally. For a screenshot of text, use Read image instead.</p>
+<label for="photo" class="field">Photo · PNG, JPEG or WebP</label>
+<input type="file" id="photo" accept=".png,.jpg,.jpeg,.webp">
+<div id="photoInfo" hidden><img id="thumbnail" alt="Photo being compared"><button type="button" id="removePhoto">Remove photo</button>
+<label class="field" for="alternative">Alternative caption in the same language (optional)</label>
+<input dir="auto" id="alternative" maxlength="500" placeholder="Describe another possible scene"></div>
+<p class="hint" id="visionStatus"></p></details>
 <button type="button" id="description" hidden>Use page description instead</button><hr><h2>Reference material</h2>
 <label class="field" for="mode">Evidence source</label>
 <select id="mode">
@@ -36,7 +49,8 @@
 </select>
 <select id="page" aria-label="Saved source URL" hidden></select>
 <input id="url" type="url" placeholder="https://…" aria-label="Source link" hidden>
-<textarea id="passage" rows="5" placeholder="Paste one independent excerpt per line…" aria-label="Source excerpts" hidden></textarea>
+<textarea dir="auto" id="passage" rows="5" placeholder="Paste one independent excerpt per line…" aria-label="Source excerpts" hidden></textarea>
+<label class="field" id="evidenceField" hidden>Language of pasted evidence<select id="evidenceLanguage"></select></label>
 <p class="hint" id="scope"></p>
 <div id="bundle" hidden><div id="entries"></div><button id="addRef" type="button">+ Add another source</button></div>
 <label class="toggle"><input id="strict" type="checkbox"><span><b>Require two cited domains</b><small>Withhold a decision unless two distinct domains agree. Different domains can share a source.</small></span></label>
@@ -55,7 +69,7 @@
 <option value="anthropic">Anthropic Claude</option>
 </select>
 <p id="reviewNote" class="hint"></p>
-<label id="consentRow" class="toggle" hidden><input type="checkbox" id="consent"><span>Send claims and matched excerpts to this provider for this check. Usage fees may apply.</span></label>
+<label id="consentRow" class="toggle" hidden><input type="checkbox" id="consent"><span>Send English claims and matched excerpts (including translations) to this provider for this check. Usage fees may apply.</span></label>
 <button class="primary" id="run">Verify claims <span>&rsaquo;</span></button>
 <p id="error" role="alert" hidden></p>
 </form>
@@ -73,5 +87,5 @@
 <div role="status" id="imageStats"></div></form></section>
 <section id="catalog" hidden><div class="intro"><div><div class="eyebrow">OFFLINE COLLECTION</div><h1>Reference library</h1><p>Saved passages for reproducible checks. Follow a link to inspect the publisher’s current page.</p></div></div>
 <input type="search" id="search" placeholder="Search topic, source or phrase" aria-label="Search sources"><div id="sources"></div></section>
-<footer>ClaimTrace 3.1 &nbsp; · &nbsp; Research prototype &nbsp; / &nbsp; Verdicts describe agreement with the selected material. Check the original source before sharing.</footer>
+<footer>ClaimTrace 3.2 &nbsp; · &nbsp; Research prototype &nbsp; / &nbsp; Verdicts describe agreement with the selected material. Check the original source before sharing.</footer>
 </main><script src="/js/app.js"></script></body></html>
