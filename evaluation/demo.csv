@@ -1,0 +1,31 @@
+claim,expected,observed,ms,directional
+Mars has two moons.,Supported,Supported,2395.45,1
+Jupiter is the largest planet in the solar system.,Supported,Supported,112.46,1
+Neptune is the eighth planet in the solar system.,Supported,Supported,41.68,1
+Earth has one moon.,Supported,Supported,34.61,1
+Uranus is the seventh planet from the Sun.,Supported,Supported,122.73,1
+Mercury is the smallest planet in the solar system.,Supported,Supported,130.93,1
+Mars has no rings.,Supported,Supported,29.32,1
+The Moon is Earth's only natural satellite.,Supported,Supported,30.85,1
+The solar system has eight planets.,Supported,Supported,60.96,1
+Chandrayaan-3 is a follow-on mission to Chandrayaan-2.,Supported,Supported,113.01,1
+Mars has three moons.,Refuted,Refuted,40.19,1
+Earth has rings.,Refuted,Refuted,22.24,1
+Mars is the third planet from the Sun.,Refuted,Refuted,44.12,1
+Saturn is the largest planet in our solar system.,Refuted,Refuted,53.9,1
+Mercury has moons.,Refuted,Refuted,22.91,1
+Earth has two moons.,Refuted,Refuted,32.05,1
+Neptune is the second planet in the solar system.,Refuted,Refuted,50.92,1
+Mercury is the hottest planet in our solar system.,Refuted,Refuted,138.21,2
+Mars has rings.,Refuted,Refuted,57.7,1
+The solar system has nine planets.,Refuted,Refuted,55.23,1
+The city council approved a new metro line yesterday.,Uncertain,Uncertain,1.26,0
+An election will take place tomorrow.,Uncertain,Uncertain,1.17,0
+Mars has a football stadium.,Uncertain,Uncertain,0.23,0
+Saturn will host a science conference.,Uncertain,Uncertain,0.18,0
+The library reopened in June.,Uncertain,Uncertain,1.16,0
+All schools will close on Friday.,Uncertain,Uncertain,1.4,0
+Rainfall rose by 30 percent in Mumbai.,Uncertain,Uncertain,1.02,0
+The Apollo 11 crew ate apples.,Uncertain,Uncertain,0.47,0
+India won the match by six wickets.,Uncertain,Uncertain,1.35,0
+The budget will increase next year.,Uncertain,Uncertain,1.06,0

@@ -1,0 +1,20 @@
+digraph data_flow {
+  graph [rankdir=TB, bgcolor="white", margin=0, nodesep=".34", ranksep=".25", fontname="Helvetica", pad=".04"];
+  node [shape=box, style="rounded,filled", fillcolor="#EBF2F8", color="#7294AE", fontname="Helvetica", fontcolor="black", fontsize=12, margin=".16,.095",width=2.40];
+  edge [color="#476683", arrowsize=.68, penwidth=1.1];
+  input [label="Text, headline or OCR transcript"];
+  claims [label="Split claims and identify topics"];
+  sources [label="Local sources, supplied excerpts\nor Wikipedia introductions",fillcolor="#E2F1EF",color="#5E9B99"];
+  ranking [label="Rank and select passages"];
+  inference [label="MiniLM inference\nSupport, contradiction or neutral"];
+  rules [label="Check context and agreement"];
+  graphout [label="Verdict and evidence graph",fillcolor="#193B5A",fontcolor="white",fontname="Helvetica-Bold",color="#193B5A"];
+  screen [label="Text screening score\nShown separately",color="#CB8B64",fillcolor="#FAEEE5"];
+  {rank=same; sources; claims;}
+  {rank=same; ranking; screen;}
+  input -> claims;
+  claims -> screen [style=dashed,color="#AC4C2D"];
+  claims -> ranking;
+  sources -> ranking [color="#086E70"];
+  ranking -> inference -> rules -> graphout;
+}

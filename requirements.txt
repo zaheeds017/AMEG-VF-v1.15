@@ -1,0 +1,11 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+pydantic==2.13.4
+numpy==2.3.5
+onnxruntime==1.23.2
+tokenizers==0.22.1
+httpx==0.28.1
+python-multipart==0.0.32
+Pillow==13.0.0
+python-dotenv==1.2.2
+publicsuffixlist==1.0.2.20250301

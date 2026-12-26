@@ -1,0 +1,86 @@
+{
+  "control": {
+    "n": 171,
+    "decisions": 22,
+    "correct": 20,
+    "wrong": 2,
+    "coverage": 0.1286549707602339,
+    "accuracy": 0.9090909090909091,
+    "yield_correct": 0.11695906432748537,
+    "coverage_wilson": [
+      0.086519,
+      0.187109
+    ],
+    "accuracy_wilson": [
+      0.721851,
+      0.974705
+    ],
+    "ambiguous_called": 4,
+    "by_label": {
+      "Refuted": {
+        "Uncertain": 37,
+        "Refuted": 12,
+        "Supported": 1
+      },
+      "Supported": {
+        "Uncertain": 112,
+        "Supported": 8,
+        "Refuted": 1
+      }
+    }
+  },
+  "upgrade": {
+    "n": 171,
+    "decisions": 20,
+    "correct": 19,
+    "wrong": 1,
+    "coverage": 0.11695906432748537,
+    "accuracy": 0.95,
+    "yield_correct": 0.1111111111111111,
+    "coverage_wilson": [
+      0.077001,
+      0.173748
+    ],
+    "accuracy_wilson": [
+      0.763869,
+      0.991119
+    ],
+    "ambiguous_called": 5,
+    "by_label": {
+      "Refuted": {
+        "Uncertain": 38,
+        "Refuted": 11,
+        "Supported": 1
+      },
+      "Supported": {
+        "Uncertain": 113,
+        "Supported": 8
+      }
+    }
+  },
+  "liar_valid": {
+    "n": 1284,
+    "correct": 801,
+    "accuracy": 0.6238317757009346,
+    "macro_f1": 0.6141882127373406
+  },
+  "liar_test": {
+    "n": 1283,
+    "correct": 801,
+    "accuracy": 0.6243180046765393,
+    "macro_f1": 0.5998925983436854
+  },
+  "snli_test": {
+    "n": 9824,
+    "correct": 8907,
+    "accuracy": 0.9066571661237784,
+    "macro_f1": 0.9064629106681892
+  },
+  "retrieval": {
+    "sentences": 560,
+    "pairs": 559,
+    "zero_pair_all": 171,
+    "zero_pair_clear": 139
+  },
+  "majority_on_adaptive_subset": 19
+}

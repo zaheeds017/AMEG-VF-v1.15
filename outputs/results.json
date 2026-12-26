@@ -1,0 +1,295 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "claim": "Mars has two moons.",
+      "verdict": "Supported",
+      "reason": "At least one matched passage supports the statement and none passed the refutation threshold.",
+      "entities": [
+        "mars"
+      ],
+      "related": [],
+      "domains": [
+        "nasa.gov"
+      ],
+      "screening": {
+        "lower_score": 0.32991,
+        "features": 2,
+        "terms": [
+          [
+            "has",
+            0.367245
+          ],
+          [
+            "two",
+            0.322302
+          ]
+        ],
+        "label": "upper"
+      },
+      "evidence": [
+        {
+          "id": "mars-2",
+          "subject": "Mars",
+          "text": "Mars has two small moons, Phobos and Deimos, that may be captured asteroids.",
+          "source": "NASA",
+          "url": "https://science.nasa.gov/mars/facts/",
+          "origin": "snapshot",
+          "overlap": [
+            "mars",
+            "moon"
+          ],
+          "relevance": 0.8875,
+          "similarity": 0.7153,
+          "rank": 0.7842,
+          "scores": {
+            "refutes": 0.00113,
+            "supports": 0.992323,
+            "neutral": 0.006548
+          },
+          "threshold": 0.8,
+          "stance": "supports",
+          "raw_stance": "supports",
+          "explanation": "The inference model found agreement."
+        }
+      ],
+      "evidence_basis": "single domain",
+      "directional_count": 1,
+      "local_verdict": "Supported"
+    },
+    {
+      "id": "c2",
+      "claim": "Mars has rings.",
+      "verdict": "Refuted",
+      "reason": "At least one matched passage contradicts the statement and none passed the support threshold.",
+      "entities": [
+        "mars"
+      ],
+      "related": [],
+      "domains": [
+        "nasa.gov"
+      ],
+      "screening": {
+        "lower_score": 0.331587,
+        "features": 1,
+        "terms": [
+          [
+            "has",
+            0.681973
+          ]
+        ],
+        "label": "upper"
+      },
+      "evidence": [
+        {
+          "id": "mars-3",
+          "subject": "Mars",
+          "text": "Mars has no rings.",
+          "source": "NASA",
+          "url": "https://science.nasa.gov/mars/facts/",
+          "origin": "snapshot",
+          "overlap": [
+            "mars",
+            "ring"
+          ],
+          "relevance": 1,
+          "similarity": 0.8566,
+          "rank": 0.914,
+          "scores": {
+            "refutes": 0.996777,
+            "supports": 0.001527,
+            "neutral": 0.001696
+          },
+          "threshold": 0.8,
+          "stance": "refutes",
+          "raw_stance": "refutes",
+          "explanation": "The inference model found a contradiction."
+        }
+      ],
+      "evidence_basis": "single domain",
+      "directional_count": 1,
+      "local_verdict": "Refuted"
+    },
+    {
+      "id": "c3",
+      "claim": "The city council approved a new metro line yesterday.",
+      "verdict": "Uncertain",
+      "reason": "No passage passed the relevance filter.",
+      "entities": [],
+      "related": [],
+      "domains": [],
+      "screening": {
+        "lower_score": 0.554639,
+        "features": 10,
+        "terms": [
+          [
+            "approved",
+            -0.216737
+          ],
+          [
+            "line",
+            0.111297
+          ],
+          [
+            "city",
+            -0.086695
+          ],
+          [
+            "council",
+            -0.069445
+          ],
+          [
+            "metro",
+            0.060365
+          ]
+        ],
+        "label": "lower"
+      },
+      "evidence": [],
+      "evidence_basis": "insufficient",
+      "directional_count": 0,
+      "local_verdict": "Uncertain"
+    }
+  ],
+  "input_url": "",
+  "mode": "library",
+  "external_requests": 0,
+  "image": null,
+  "version": "3.1",
+  "engine": "minilm",
+  "reviewer": "local",
+  "summary": {
+    "Supported": 1,
+    "Refuted": 1,
+    "Uncertain": 1,
+    "coverage": 0.6667
+  },
+  "strict": false,
+  "telemetry": {
+    "requests": [],
+    "queries": []
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "input",
+        "kind": "text",
+        "label": "Input"
+      },
+      {
+        "id": "c1",
+        "kind": "claim",
+        "label": "Mars has two moons."
+      },
+      {
+        "id": "entity:mars",
+        "kind": "entity",
+        "label": "mars"
+      },
+      {
+        "id": "mars-2",
+        "kind": "passage",
+        "label": "Mars has two small moons, Phobos and Deimos, that may be captured asteroids."
+      },
+      {
+        "id": "source:https://science.nasa.gov/mars/facts/",
+        "kind": "source",
+        "label": "NASA",
+        "url": "https://science.nasa.gov/mars/facts/"
+      },
+      {
+        "id": "c1v",
+        "kind": "verdict",
+        "label": "Supported"
+      },
+      {
+        "id": "c2",
+        "kind": "claim",
+        "label": "Mars has rings."
+      },
+      {
+        "id": "mars-3",
+        "kind": "passage",
+        "label": "Mars has no rings."
+      },
+      {
+        "id": "c2v",
+        "kind": "verdict",
+        "label": "Refuted"
+      },
+      {
+        "id": "c3",
+        "kind": "claim",
+        "label": "The city council approved a new metro line yesterday."
+      },
+      {
+        "id": "c3v",
+        "kind": "verdict",
+        "label": "Uncertain"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input",
+        "target": "c1",
+        "relation": "contains"
+      },
+      {
+        "source": "c1",
+        "target": "entity:mars",
+        "relation": "mentions"
+      },
+      {
+        "source": "source:https://science.nasa.gov/mars/facts/",
+        "target": "mars-2",
+        "relation": "provides"
+      },
+      {
+        "source": "mars-2",
+        "target": "c1",
+        "relation": "supports"
+      },
+      {
+        "source": "c1",
+        "target": "c1v",
+        "relation": "result"
+      },
+      {
+        "source": "input",
+        "target": "c2",
+        "relation": "contains"
+      },
+      {
+        "source": "c2",
+        "target": "entity:mars",
+        "relation": "mentions"
+      },
+      {
+        "source": "source:https://science.nasa.gov/mars/facts/",
+        "target": "mars-3",
+        "relation": "provides"
+      },
+      {
+        "source": "mars-3",
+        "target": "c2",
+        "relation": "refutes"
+      },
+      {
+        "source": "c2",
+        "target": "c2v",
+        "relation": "result"
+      },
+      {
+        "source": "input",
+        "target": "c3",
+        "relation": "contains"
+      },
+      {
+        "source": "c3",
+        "target": "c3v",
+        "relation": "result"
+      }
+    ]
+  },
+  "elapsed_ms": 1421.91
+}

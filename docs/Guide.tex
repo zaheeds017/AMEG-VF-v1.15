@@ -1,0 +1,539 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=22mm,headheight=16pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,graphicx,booktabs,tabularx,array,xcolor,fancyhdr,enumitem,microtype,hyperref}
+\renewcommand{\ttdefault}{lmtt}
+\hypersetup{hidelinks,pdftitle={AI Explainable Fake News Detection and Verification System Using Multimodal Analysis},pdfsubject={ClaimTrace 3.0 technical documentation and evaluation}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\bfseries ClaimTrace 3.0}
+\fancyhead[R]{\small\itshape Project documentation}
+\fancyfoot[L]{\small Vemu Institute of Technology}
+\fancyfoot[R]{\small\bfseries\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6.5pt}
+\setlist{nosep,leftmargin=1.55em,itemsep=4pt}
+\renewcommand{\arraystretch}{1.26}
+\setlength{\emergencystretch}{2em}
+\newcommand{\topic}[2]{\pdfbookmark[1]{#2}{section\thepage}{\small\bfseries #1}\par\vspace{1pt}{\fontsize{23}{26}\selectfont\bfseries\raggedright #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\fontsize{14}{16}\selectfont\bfseries #1\par}\nobreak\vspace{-2pt}}
+\newcommand{\tip}[1]{\par\medskip\hrule height .45pt\smallskip{\small\noindent #1\par}}
+\newcommand{\fig}[2]{\includegraphics[width=#1\linewidth]{../figures/#2.pdf}}
+\newcommand{\entry}[2]{\hyperlink{page.#1}{#2\hfill\textbf{#1}}\par}
+\newcommand{\capline}[2]{{\small\textbf{Figure #1.} #2\par}}
+
+
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{Project overview and contents}{overview}
+\begin{center}
+{\large\bfseries Vemu Institute of Technology, P. Kothakota}\\[3pt]
+Department of Electronics and Communication Engineering
+\end{center}
+\vspace{4pt}\hrule height .7pt\vspace{13pt}
+{\centering\fontsize{23}{27}\selectfont\bfseries
+AI Explainable Fake News Detection and\\
+Verification System Using Multimodal Analysis\par}
+\vspace{4pt}
+{\centering\large\bfseries S. Zaheed \quad T. S. Rakshitha \quad P. Harika\par}
+{\centering\itshape ClaimTrace 3.0 \enspace\textperiodcentered\enspace Technical documentation and evaluation\par}
+\vspace{9pt}\hrule height .45pt\vspace{6pt}
+\sub{Project overview}
+Did India's imports from China rise by 27\% between April and August 2020? One claim in our study said they did. The source reported a \emph{decline} of 27.63\%. A search for the countries, dates and numbers could easily bring up both accounts. The direction of the change settles the question.
+
+ClaimTrace lets a reader compare a claim with the passages behind a verdict. The reader can type a statement, import a headline or check the text extracted from a screenshot. When the passages disagree or leave a question open, the application flags the claim for review.
+
+We tested the system on 500 claims from the AVeriTeC development set. Of the 427 with a clear reference verdict, ClaimTrace answered 29 when supplied with evidence. It got 24 right and five wrong. Pages 15--18 examine why so many claims went unanswered and what changed when we relaxed the decision rules.
+\vfill
+{\small\bfseries Outcomes for the 427 claims with a clear reference verdict\par}
+\begin{center}\fig{.95}{news_outcomes}\end{center}
+\vfill
+{\large\bfseries Contents\par}
+\smallskip\hrule height .45pt\medskip
+\begin{minipage}[t]{.475\linewidth}
+\small\setlength{\parskip}{5pt}
+\entry{2}{Installation and first run}
+\entry{3}{Text, images and URLs}
+\entry{4}{Reading a verdict}
+\entry{5}{Evidence and decision rules}
+\entry{6}{API and source files}
+\entry{7}{Component tests}
+\entry{8}{Reproducing the experiments}
+\entry{9}{Troubleshooting and privacy}
+\entry{10}{Sources and image comparison}
+\entry{11}{Climate claims}
+\end{minipage}\hfill
+\begin{minipage}[t]{.475\linewidth}
+\small\setlength{\parskip}{5pt}
+\entry{12}{Research questions}
+\entry{13}{Model implementation}
+\entry{14}{Requests and responses}
+\entry{15}{The 500-claim evaluation}
+\entry{16}{Publisher and OCR tests}
+\entry{17}{Six decision rules}
+\entry{18}{The cost of abstaining}
+\entry{19}{Reproducing the paper}
+\entry{20}{Data files and reuse}
+\end{minipage}
+\vspace{10pt}\hrule height .7pt
+
+\newpage
+\topic{02 \quad SETUP}{Run the application locally}
+\sub{What you need}
+We tested ClaimTrace on Linux with 64-bit Python 3.12.14 and an x86-64 processor. The supplied models use AVX2 instructions. Allow about 2 GB of free disk space and 8 GB of RAM as a starting point. These are estimates.
+
+\textbf{Choose a download.} The full archive includes both transformer models. The small edition downloads them on first launch and checks their file hashes. Both editions need internet access to install Python packages. Once setup finishes, the local library works offline without an API key.
+\sub{Windows}
+\begin{enumerate}
+\item Extract the entire ZIP to a short path such as \verb|C:\Projects\ClaimTrace|. Keep all subfolders together.
+\item Install Python 3.12 (64-bit) with the Python launcher and PATH option. Open a new terminal. Check with \verb|py -3.12 --version|.
+\item Double-click \verb|START_WINDOWS.bat|. It creates a virtual environment, installs the runtime dependencies and starts the app. Keep the terminal open.
+\end{enumerate}
+\sub{Linux and macOS}
+From a terminal in the extracted project folder, run \verb|sh start.sh|. The launcher looks for Python 3.12 first. On Debian-derived systems the matching \verb|python3-venv| package may be necessary. Windows and macOS launchers have not been tested on those systems.
+\sub{Manual setup}
+\begingroup\small\begin{verbatim}
+python -m venv .venv
+\end{verbatim}
+\endgroup
+Use \verb|.venv\Scripts\activate.bat| in Windows Command Prompt or \verb|. .venv/bin/activate| on Linux or macOS. Then run
+\begingroup\small\begin{verbatim}
+python -m pip install -r requirements.txt
+python run.py
+\end{verbatim}
+\endgroup
+\sub{Check the installation}
+Open \url{http://127.0.0.1:8765/} if the browser does not open. Click \textbf{Try three examples}. You should see Supported, Refuted and Uncertain. The first inference loads the model. Use Ctrl+C in the server terminal to stop it.
+\tip{\textbf{Local access.} The server listens on this computer. URL import and live discovery require an internet connection. For an offline demonstration, choose the saved library.}
+\newpage
+\topic{03 \quad INPUTS}{Check text, an image or a URL}
+\sub{Text and article excerpts}
+Use one English statement per line. Give the person, event and date wherever possible. For example, write \emph{India's imports from China rose in April--August 2020} instead of \emph{Imports went up}. The app accepts up to eight statements of 500 characters each and splits text at sentence endings, line breaks and semicolons.
+\sub{Image transcription}
+Install Tesseract OCR with English language data. Put the executable on PATH, or use the default Windows location under Program Files. Restart the app. Check that \verb|tesseract --version| and \verb|tesseract --list-langs| work and that \verb|eng| appears.
+
+Choose \textbf{Read image} and select \verb|samples/mars.png|. Review the transcription, especially numbers and negatives, then choose \textbf{Verify claims}. The upload limit is 5 MiB, 12 megapixels, and 8,000 pixels on either side. Use PNG, JPEG or WebP. No image authenticity or deepfake analysis is performed.
+\sub{Import a claim from a URL}
+Select \textbf{Import URL}, enter \url{https://en.wikipedia.org/wiki/Mars}, and click \textbf{Load claim from URL}. Review the imported introduction and check it against the offline library. A saved reference page imports its first excerpt without a network request. Known copies of the input URL are excluded from evidence.
+
+The importer reads headlines and descriptions from selected publishers. If a page redirects, requires a subscription or loads its title through a script, paste the exact statement yourself. When a headline describes a fact check, identify the original claim before running the comparison.
+\sub{Select independent evidence}
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}X@{}}
+\toprule
+\textbf{Mode}&\textbf{Behavior}\\\midrule
+Offline library & Search 35 reference excerpts and 177 country-capital summaries.\\
+Saved source URL & Limit retrieval to one archived page. A miss does not trigger network access.\\
+Paste evidence & Supply one to six independent excerpts, one per line, each up to 1,000 characters. An optional HTTPS citation is displayed without being fetched.\\
+Wikipedia URL & Send the article title to Wikipedia and use up to six introductory sentences. The claim text is not sent.\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\tip{\textbf{Check the date.} A report about the same election, flood or sporting event in another year can look like a close match. Check the date of the event as well as the date of publication.}
+\newpage
+\topic{04 \quad WORKED EXAMPLE}{Three claims, three outcomes}
+\begin{minipage}[t]{.61\linewidth}\vspace{0pt}
+\includegraphics[width=\linewidth]{../outputs/graph.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{.35\linewidth}\vspace{0pt}
+\textbf{1. Supported}
+
+Mars has two moons. The NASA excerpt identifies both by name, Phobos and Deimos. The count and the subject agree.
+
+\textbf{2. Refuted}
+
+The next claim says Mars has rings. A second passage on the same NASA page explicitly says that Mars has no rings.
+
+\textbf{3. Uncertain}
+
+The city council example has no matching update in the local library. There is no basis for a verdict either way.
+
+\textbf{4. Check the source}
+
+Expand the graph to see the passage ID, scores and cutoff. The separate text classifier has no vote in the verdict.
+\end{minipage}
+\par\medskip
+\sub{Try a small change}
+Replace \emph{two} with \emph{three} in the first claim and run the check again. The topic has stayed the same. Open the explanation and look for the count that the passage actually gives. This is a useful way to see why a close match in wording can still lead to a refutation.
+\sub{Save a review}
+\textbf{Save JSON} downloads the complete response. The file includes submitted statements, excerpts, URLs, model outputs, graph nodes, edges, and elapsed time. \textbf{Print} opens the browser print dialog. Expand the details you want visible. Select Save as PDF in the print dialog when available.
+
+\textbf{Sources} lists the saved pages and passages. Search for Mars, click \textbf{Use saved page} and enter a fresh claim. An imported page cannot be selected as its own evidence. Select Clear before starting a new unrelated input.
+\tip{\textbf{Before sharing a verdict.} Read the full source and look for corrections. A passage may support a statement even if the publisher later withdrew it.}
+\newpage
+\topic{05 \quad SYSTEM DESIGN}{How ClaimTrace reaches a verdict}
+\begin{center}\fig{.78}{architecture}\end{center}\capline{1}{The text classifier runs separately. Only the evidence branch contributes to the verdict.}
+\sub{Selecting passages}
+For saved topics, the first subject the app recognizes narrows the search. Let $m$ be the number of shared terms, and let $c$ and $p$ count the distinct content terms in the claim and passage. A local match needs at least two shared terms and $m/c\geq0.42$. The lexical score is $0.85m/c+0.15m/p$. The system ranks up to 14 candidates using 40\% lexical score and 60\% semantic similarity. At most six passages reach the next stage.
+\sub{Comparing a passage with a claim}
+MiniLM reads the passage first and the claim second. It scores contradiction, entailment and neutrality. To count as support or contradiction, the winning score normally needs to reach 0.80 for lexical scores of 0.65 or more, 0.92 for scores from 0.40 up to 0.65, and 0.97 below 0.40. Page 13 explains the exceptions.
+
+When only supporting passages remain, the verdict is \textbf{Supported}. Contradictions alone give \textbf{Refuted}. With conflicting evidence or no qualifying passage, the verdict is \textbf{Uncertain}. Each link in the graph records how a passage relates to a particular claim.
+\sub{Text-only screening}
+The logistic regression model uses single words and word pairs from US political statements. It groups pants-fire, false and barely-true together and puts half-true, mostly-true and true in the upper group. The interface shows which terms influenced the score. Topic and writing style can influence it too.
+\newpage
+\topic{06 \quad DEVELOPER GUIDE}{Service and file reference}
+Open \url{http://127.0.0.1:8765/docs} for the interactive schema. Its optional interface may load external assets. The main application uses local CSS and JavaScript.
+\sub{HTTP endpoints}
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}p{.32\linewidth}X@{}}
+\toprule
+\textbf{Method and path}&\textbf{Purpose}\\\midrule
+\texttt{GET /api/health} & Version, reference counts, OCR availability and model presence. Use a real check to confirm inference.\\
+\texttt{GET /api/sources} & Saved library entries including topic, URL and excerpt.\\
+\texttt{POST /api/import} & JSON containing \texttt{url}. Returns editable text, origin and the import request count.\\
+\texttt{POST /api/compare} & Compare two still images. See page 14 for the multipart field names.\\
+\texttt{POST /api/ocr} & Multipart field \texttt{file}. Returns recognized English text and a description of the image size.\\
+\texttt{POST /api/verify} & JSON containing text, mode and optional source fields. Returns one entry per claim plus the evidence graph.\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\sub{Example request in Python}
+\begingroup\small\begin{verbatim}
+import httpx
+base = "http://127.0.0.1:8765"
+r = httpx.post(base + "/api/verify", timeout=60, json={
+    "text": "Mars has two moons.", "mode": "library"
+})
+r.raise_for_status()
+print(r.json()["claims"][0]["verdict"])
+\end{verbatim}
+\endgroup
+Page 10 covers additional controls. Modes include \verb|snapshot|, \verb|passage|, \verb|wikipedia|, \verb|bundle| and \verb|discover|. Supply \verb|url| for a page, \verb|passage| for pasted text, \verb|input_url| for the original claim link and \verb|image_info| for an OCR description. Import requests and verification requests have separate network counts. A 422 response indicates an invalid request or a lookup failure, 413 an oversized image and 503 an unavailable OCR engine.
+\sub{Where to make changes}
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}lX@{}}
+\texttt{app/main.py} & API contracts, validation, image decoding and OCR.\\
+\texttt{app/collectors/sources.py} & Source modes, import list and document identity.\\
+\texttt{app/pipeline.py} & Segmentation, ranking, decisions and graph edges.\\
+\texttt{app/verification/stance.py} & Tokenizer and quantized ONNX inference.\\
+\texttt{app/screening.py} & Portable text-model inference.\\
+\texttt{web/} & Browser interface and event handling.\\
+\texttt{data/evidence.json} & Saved sources. Give each new excerpt a unique ID and restart.\\
+\end{tabularx}\par\endgroup
+\newpage
+\topic{07 \quad EXPERIMENTS}{Results by task}
+\begin{center}\fig{.44}{liar_matrix}\hfill\fig{.44}{snli_matrix}\end{center}
+\sub{Text classification}
+The LIAR model used 10,269 training statements and 14,898 features. Validation accuracy was 62.38\% on 1,284 statements. Test accuracy was 62.43\% on 1,283 statements, versus 56.66\% for always predicting the upper group. Macro-F1 was 0.5999 on test. The model missed 314 of 556 lower-group examples. Four exact text matches between train and test remained in the original splits.
+\sub{Natural language inference}
+After excluding 176 entries without consensus labels, the MiniLM model correctly classified 8,907 of 9,824 SNLI pairs, or 90.67\%, with macro-F1 of 0.9065. This is a supplied-passage task. It does not measure whether the system can find reliable evidence for a news item.
+\begin{center}\fig{.44}{demo_matrix}\hfill\fig{.49}{latency}\end{center}
+\sub{Thirty development examples}
+The app produced ten outcomes of each type, matching all 30 authored expectations. Decision coverage was 66.67\%. This suite includes demonstration examples and does not measure generalization.
+
+In a single CPU run, the first claim took 2.40 seconds. The subsequent median was 32.05 ms, including fast misses. The chart uses a logarithmic scale. Teal marks support, copper marks refutation and gold marks uncertainty. Timing includes verification and excludes URL import, OCR and browser rendering.
+\newpage
+\topic{08 \quad REPRODUCIBILITY}{Repeat the experiments}
+\sub{Run the checks}
+Work on a copy so that new runs leave the original measurements intact. Activate the virtual environment as on page 2. From the project root run
+\begingroup\small\begin{verbatim}
+python -m unittest discover -v
+python -m scripts.demo_eval
+\end{verbatim}
+\endgroup
+The release passed 45 tests on Linux with Tesseract present. Two image checks are skipped when Tesseract is missing. A deprecation warning in the HTTP test client is recorded. The browser smoke script is optional. It requires Playwright, Chromium and a running local server. See the README for installation and commands.
+\sub{Repeat training and evaluation}
+The research setup needs extra disk space and internet access. In the small edition, launch the application once to download both models before running the evaluation scripts. Use the public datasets only under their licenses. LIAR is restricted to research use. No raw benchmark corpus is redistributed in this package.
+\begingroup\small\begin{verbatim}
+python -m pip install -r requirements-research.txt
+python -m scripts.fetch_data
+python -m scripts.evaluate
+python -m scripts.figures
+\end{verbatim}
+\endgroup
+The fetch script checks all three downloads against the release hashes. Evaluation refits the text model, writes its weights, evaluates both LIAR splits, then scores the labeled SNLI pairs. This can take several minutes on CPU. Restart the application to load new weights. Use the figures command alone to rebuild charts from stored results.
+\sub{Files to inspect}
+\begin{itemize}
+\item \verb|evaluation/liar.json| and \verb|snli.json| contain counts, matrices, per-class scores and source checksums. CSV files pair reference labels with predictions.
+\item \verb|evaluation/cases.tsv| lists cases. \verb|demo.csv| lists timings. \verb|traces.jsonl| contains individual responses.
+\item \verb|figures/| contains charts and diagrams in PDF and PNG formats. \verb|outputs/| contains real interface captures and the sample JSON export.
+\end{itemize}
+\sub{A count the earlier model missed}
+One test claimed that the Solar System has nine planets. The source said eight. Version 2.0 favored the wrong answer, but its score of 0.751 fell below the 0.80 cutoff. Version 3.0 compared the counts directly and refuted the claim. A simple count check cannot settle a comparison that also depends on dates, units or a change in definition.
+\newpage
+\topic{09 \quad SUPPORT}{Troubleshooting and privacy}
+\sub{Common problems}
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\toprule
+\textbf{Symptom}&\textbf{Action}\\\midrule
+Setup fails & Use 64-bit Python 3.12, a writable extracted folder and working package-index access. Recreate the virtual environment if moved.\\
+Port is busy & Stop the previous process or set \texttt{CLAIMTRACE\_PORT} to an unused port before running the launcher.\\
+ONNX load error & Confirm the full model files are present, use compatible 64-bit hardware and check the Windows Visual C++ runtime.\\
+OCR fails & Check that English data and Tesseract are installed. Use a clear upright crop, or type the text manually.\\
+URL cannot load & Use a permitted, final HTTPS page. Some sites block automated access or return generic headlines. Review every import.\\
+Uncertain verdict & Inspect matched passages, missing terms, conflicting sources and thresholds. Try a more relevant independent source.\\
+Score looks wrong & Check transcription, label grouping, entity, number and date. Relevance and model probabilities describe different quantities.\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\sub{Privacy and ethical use}
+The local server does not create a persistent claim history. Downloaded JSON and printed reports may contain personal content and URLs. Protect these files. Live imports contact the named website, and clicking a publisher link opens it in the browser. Tesseract processes screenshots locally. Discovery sends query terms to Wikipedia. Avoid sensitive data in public demonstrations.
+\sub{Academic submission}
+The six-page manuscript uses the IEEEtran conference class. It has not been peer reviewed. Check the author list, sources and disclosure requirements before submitting it. The file \verb|publication/AUTHOR-CHECKLIST.md| lists the decisions the research team still needs to make.
+
+Use the graph to explain why evidence supports or refutes a specific statement. For a fair presentation, show an abstention and the corrected numerical example alongside the successful examples. Do not present the SNLI score as overall fake news accuracy.
+\tip{\textbf{When reporting results.} Give both counts. For example, the app answered 29 of 427 claims with clear labels and answered 24 of those correctly. The remaining 398 still needed review.}
+\newpage
+\topic{10 \quad VERSION 3.0}{Source and image review}
+\sub{Discover references}
+Select \textbf{Find sources online + offline}. For up to three statements, the app submits keywords to English Wikipedia. It reads up to two article introductions per query and searches three recent public feeds for related headlines. Press \textbf{Source lookup} to inspect request status and queries. Providers can fail independently. The offline library remains available. Feed suggestions never determine the verdict.
+
+\sub{Compare multiple sources}
+Choose \textbf{Compare multiple sources}. Paste one excerpt per box. Enter citation links and optional dates. Add up to six excerpts. A pasted address is an attribution you supplied. The app does not retrieve that page to confirm the quote. Dates on the form are displayed for review. The year and month mismatch checks operate on dates written inside the passages.
+
+Turn on \textbf{Require two cited domains} to withhold directional decisions based on only one domain. A domain heuristic groups most subdomains together. Different websites may repeat one original report. Review the evidence trail for shared authorship or syndicated material. Identical normalized passages count once.
+\begin{center}
+\begin{minipage}{.48\linewidth}\includegraphics[width=\linewidth]{../outputs/sources.png}\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}
+\textbf{Image comparison}\par
+\includegraphics[width=\linewidth]{../outputs/comparison.png}\par
+Upload a news image and its reference under \textbf{Images}. The app checks byte equality, reports dimensions and EXIF presence, and counts differences in a 256-bit horizontal grayscale signature. Near-zero distance can also occur on blank or simple images. A match does not prove a date, origin or lack of editing.\par
+\textbf{Batch input and export}\par
+Use \textbf{Text file} to load a UTF-8 text file. \textbf{CSV} creates one row per matched excerpt, including a placeholder row for a claim without evidence.
+\end{minipage}
+\end{center}
+{\small The left screenshot uses invented example domains to demonstrate the form.}
+\newpage
+\topic{11 \quad RELEASE COMPARISON}{Results on 300 climate claims}
+\sub{Independent evaluation}
+We selected 200 CLIMATE-FEVER claims for development. From the remaining rows, we drew 300 claims with a fixed independent seed. We supplied the five reference sentences packaged with each item to the same interface in each release. No live lookup was used. This measures verification with supplied evidence and does not measure open-web search quality.
+\begin{center}\fig{.49}{release_comparison}\hfill\fig{.435}{climate_matrix}\end{center}
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Metric} & \textbf{2.0} & \textbf{3.0}\\\midrule
+Claims & 300 & 300\\
+Decisions & 26 & 25\\
+Correct decisions & 20 & 19\\
+Incorrect decisions & 6 & 6\\
+Abstentions & 274 & 275\\
+Decision coverage & 8.67\% & 8.33\%\\
+Agreement among decisions & 76.92\% & 76.00\%\\
+Three-way agreement & 48.33\% & 47.67\%\\\bottomrule
+\end{tabularx}\par\endgroup
+\sub{Interpretation}
+Both releases split 12 claims and rejected one. For this comparison those cases count as abstentions. Insufficient evidence and disputed cases map to Uncertain. Always abstaining would match 129 of 300 target labels. The expanded release fixed a numerical example and introduced more tools for evidence review. It did not improve aggregate agreement on this comparison.
+
+\sub{Reproduce this table}
+Follow the research setup on page 8. From the project root run the command below as one line. The previous release predictions are in \verb|evaluation/control.csv|.
+\begingroup\small\begin{verbatim}
+python -m scripts.climate_eval datasets/climate.parquet
+    evaluation/upgrade --final
+\end{verbatim}
+\endgroup
+\tip{\textbf{Why the scores differ.} SNLI supplies a sentence pair. The climate task also asks the system to choose passages, compare them and deal with conflicts.}
+\newpage
+\topic{12 \quad RESEARCH DESIGN}{Research questions and scope}
+\sub{Problem and intended users}
+A newsreader can find several sources that mention the same event but disagree about its date, cause or outcome. A student, journalist or fact-checker needs to see what each passage actually establishes. ClaimTrace compares the exact wording with a small set of passages and retains the trace for later review. It cannot independently certify a publisher, identify a person in a photograph or determine intent.
+\sub{Research questions and acceptance checks}
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}Xp{.23\linewidth}@{}}
+\toprule
+\textbf{Question} & \textbf{Observable check} & \textbf{Where to look}\\\midrule
+Can readers correct input? & Examine imported titles and editable transcripts before verification. & Pages 3 and 16\\
+Which evidence is eligible? & Check URL exclusion, duplicate handling, relevance and source count. & Pages 5 and 13\\
+When does the verifier abstain? & Separate empty retrieval, weak evidence, conflicts and mixed statements. & Pages 14 and 15\\
+What does filtering cost? & Compare the same record IDs under each policy and count both errors and correct answers removed. & Pages 17 and 18\\
+Can a reviewer reproduce it? & Recompute counts from CSV files, then replay the models separately. & Pages 19 and 20\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\sub{Project boundaries}
+We trained the logistic regression classifier on political statements and used published weights for both transformer models. The graph records which passages influenced a decision. The system does not train on this graph.
+
+The same verifier handles all three types of input. A screenshot supplies an editable transcript, and a URL supplies a headline or introduction. If two pictures carry the same caption, the verifier sees the same words even when the pictures come from different events. Checking when and where the original photograph appeared remains a separate task.
+\sub{How we kept the comparison consistent}
+We passed the same passages and model scores to each of the six decision rules. This let us ask which claims changed when a cutoff changed. A new search for each rule would have made it difficult to tell whether a different verdict came from the rule or the sources.
+\sub{Project history}
+The original project archive supplied the folder structure. The current release contains the application, source collection, evaluation scripts and recorded predictions. The names on the cover follow the original reports. The research team should verify contributions before submission.
+\tip{\textbf{Scope of the study.} The main experiment supplies evidence in advance. A separate study would be needed to establish how reliably the app finds current evidence on the open web.}
+\newpage
+\topic{13 \quad MODEL AND DATA FLOW}{From a passage to a stance}
+\sub{Representation and inference}
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X@{}}
+\toprule
+\textbf{Component}&\textbf{Implementation}\\\midrule
+Claim splitting & The splitter preserves common abbreviations. Questions are deferred. Each sentence receives an independent result.\\
+Lexical ranking & Normalize content words, remove stop words, merge selected variants and count distinct shared terms. Empty denominators use one.\\
+Semantic ranking & all-MiniLM-L6-v2, quantized ONNX, 256-token truncation. Mean-pool token states under the attention mask and compare unit vectors.\\
+Cross-encoder & nli-MiniLM2-L6-H768, quantized ONNX, 384-token pair limit. Order the passage before the claim. Compare three softmax scores rounded to six decimal places.\\
+Text screen & TF-IDF, minimum document frequency 3, sublinear term frequencies, unigram and bigram vocabulary, L2 normalization, logistic regression with liblinear, $C=1$, seed 42 and 1,000 maximum iterations.\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\sub{Order of the decision checks}
+\begin{enumerate}
+\item Suppress a pair if explicit years or named months disagree, or if the capitalized subject heuristic detects different entities.
+\item A narrowly defined mismatch of exact counts can yield a refutation even when the inference model prefers another label.
+\item Abstain on a pair when cosine similarity is below 0.60 and lexical relevance is below 0.55. Block support for missing quantities and selected hedges.
+\item Apply the leading-label cutoff on page 5. A neutral winner contributes no direction. Suppress an unattributed restatement in pasted evidence.
+\item Withhold judgment if both directions remain or if neither remains. When strict mode is enabled, require two matching cited domains as well.
+\end{enumerate}
+\sub{Why a close match can fail}
+A passage saying that a bridge opened in 2018 shares most of its words with a claim that the bridge opened in 2021. The year check flags the mismatch. The bridge might have reopened after repairs, so a discrepancy alone does not settle which statement is true.
+\sub{Implementation map}
+The two model loaders are in \verb|app/verification/semantic.py| and \verb|stance.py|. Review the exact-count grammar in \verb|guard.py| before extending it. Image decoding and similarity live in \verb|app/media.py|. External lookup logic lives in \verb|app/collectors/discover.py|.
+\tip{Model scores are conditional on the passage and input text. Truncation can omit key qualifiers. Split long material and verify quotations against the original source.}
+\newpage
+\topic{14 \quad SERVICE CONTRACT}{Inspect an exported verification}
+\sub{Example of a multi-source request}
+Send this JSON body to \verb|POST /api/verify|. These short excerpts are illustrative. The placeholder domains demonstrate the form and supply no external validation.
+\begingroup\small\begin{verbatim}
+{
+  "text": "Mars has two moons.",
+  "mode": "bundle",
+  "strict": true,
+  "references": [
+    {"text": "Mars has two moons, Phobos and Deimos.",
+     "url": "https://example.org/a"},
+    {"text": "Mars has two moons called Phobos and Deimos.",
+     "url": "https://example.com/b"}
+  ]
+}
+\end{verbatim}
+\endgroup
+Use \verb|strict| only when citation links are available. This example returned Supported with both domains and Uncertain with only the first. The text field accepts at most 4,000 characters. A bundle permits up to six references with optional dates formatted as YYYY-MM-DD.
+\sub{Response fields}
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\toprule
+\textbf{Field}&\textbf{Meaning}\\\midrule
+\texttt{claims} & Ordered results, each with statement, verdict, reason, evidence, domains, related links and separate screening output.\\
+\texttt{evidence} & Per passage, inspect ID, URL, excerpt, overlap, lexical relevance, semantic similarity, rank, model scores, threshold and final stance.\\
+\texttt{summary} & Counts across submitted statements. Its coverage divides directional results by statements in this request. The paper instead uses eligible benchmark records.\\
+\texttt{graph} & Nodes and edges. A source provides a passage. That passage supports, refutes or remains neutral toward one claim.\\
+\texttt{telemetry} & Online queries and provider status. Missing results can reflect a request failure. Review the request list before relying on discovery.\\
+\texttt{elapsed\_ms} & Server verification time for this request, excluding any earlier URL import or OCR step.\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\sub{Image comparison API}
+Use multipart fields \verb|first| and \verb|second| at \verb|POST /api/compare|. The response includes metadata, \verb|identical_bytes|, \verb|distance|, \verb|bits| and \verb|low_detail|. A low-detail warning means the comparison has little visual information to distinguish images.
+\newpage
+\topic{15 \quad NEWS BENCHMARK}{Results on 500 news claims}
+We first checked all 500 AVeriTeC claims from 2020 against the local library. The app returned Uncertain every time. In the second run we supplied the annotated answers for each claim. We left out the reference verdict, the reviewer's justification and the questions.
+\begin{center}\fig{.81}{field_verdicts}\end{center}
+\sub{How the counts fit together}
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+\textbf{Subset or outcome}&\textbf{Count}\\\midrule
+Clear reference labels, 122 supported plus 305 refuted & 427\\
+No retained claim--passage pair among clear cases & 139\\
+At least one retained pair, but no final decision & 259\\
+Correct decisions on clear cases & 24\\
+Wrong decisions on clear cases & 5\\\midrule
+Conflicting or insufficient evidence, counted separately & 73\\
+Directional verdicts among these 73 & 2\\
+Abstentions among these 73 & 71\\\bottomrule
+\end{tabularx}\par\endgroup
+\sub{What the percentages mean}
+Of 427 binary cases, 29 received a verdict, giving 6.79\% coverage. Among those decisions 24 were correct, giving 82.76\% accuracy. Only 24 of all 427 clear cases received a correct decision, or 5.62\%. Across all labels the app abstained 469 times. A blanket Refuted label would match 305 of 427 binary cases at full coverage. 
+\sub{Audit two records}
+Index the original development JSON from zero. Record 54 describes trade with China. The supplied evidence reports a decrease where the statement asserts an increase. Record 182 describes an announcement. A passage confirms a positive test but leaves the speaker attribution unresolved. The model wrongly refuted the latter case. Compare the original claims, annotated answers and review links with the rows in \verb|evaluation/field/claims.csv|.
+\newpage
+\topic{16 \quad PUBLISHER WORKFLOWS}{Test URLs, images and discovery}
+\sub{Title extraction}
+The first four feed entries from Alt News, Full Fact and FactCheck.org provided 12 article URLs. The importer retrieved the complete normalized title from every page. Eight included an extra publisher name. This test measures whether an editable headline was available. A fact-check headline may already describe the conclusion, so it must be distinguished from the claim under review.
+\begin{center}\fig{.78}{field_ocr}\end{center}
+{\small Each bar counts exact normalized transcripts for the same 12 titles. Desktop, mobile and compressed images were controlled renders. Publisher crops came from the first visible heading in a browser with active scripts disabled.}
+\sub{A transcription error to look for}
+\begin{minipage}{.47\linewidth}
+\includegraphics[width=\linewidth]{../evaluation/field/captures/article-07.png}
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}
+Full Fact, item 7 in the feed sample. The transcript merged the words \emph{in a} into \emph{ina}. That single merge required two word edits among 148 reference words, giving a word error rate of 1.35\%. Case folding and punctuation removal can hide other errors.
+\end{minipage}
+\sub{Live discovery}
+Six paraphrases from the first two stories per feed returned the intended review as the first suggestion. Only two produced matched evidence passages. One Wikipedia search failed. All six verdicts were Uncertain. Success here means the user can inspect a related link. These targets were already in the queried feeds, so the result cannot predict general retrieval recall.
+\sub{Repeat and inspect}
+See \verb|evaluation/field/README.md| for steps. Compare \verb|articles.json| with \verb|links.csv|. Inspect \verb|web_ocr.csv| beside the 12 saved headline crops. The controlled renders are recorded in \verb|ocr.csv|. Compare query text and provider status in \verb|discovery.csv| with \verb|discovery_cases.json|. Live results will change as feed items expire.
+\newpage
+\topic{17 \quad POLICY COMPARISON}{Comparing six decision rules}
+\sub{Controlled replay}
+Each policy used the same retained pairs for a given claim. All retained the duplicate-input safeguard and the rule for conflicting passages. The NLI winner uses the largest of three model scores, including neutral. Checks only adds the contextual rules on page 13 without a minimum score. Fixed policies keep those checks and impose one score cutoff. The application uses the adaptive rule on page 5.
+\begin{center}\fig{.98}{policy_intervals}\end{center}
+{\small Each marker summarizes a policy. Lines show 95\% Wilson intervals for individual proportions. The axes differ between panels. Shared cases and repeated events prevent treating these intervals as independent tests of differences.}
+\sub{One comparison, two outcomes}
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Change from NLI winner to adaptive} & \textbf{AVeriTeC} & \textbf{Climate}\\\midrule
+Clear reference labels & 427 & 171\\
+Correct answers retained & 24 & 13\\
+Correct answers withheld & 76 & 22\\
+Previously unanswered cases now correct & 0 & 6\\
+Errors retained & 5 & 1\\
+Errors avoided through abstention & 15 & 20\\
+Abstentions under both policies & 307 & 109\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\sub{Why can a stricter rule answer a new case?}
+A claim with one supporting and one contradicting passage receives no verdict. If only the contradicting passage fails the cutoff, support remains. If both fail, the result is still Uncertain. Six climate records moved from abstention to a correct decision. The results describe a change in how the same evidence is used. No new passage was retrieved during the policy comparison.
+\newpage
+\topic{18 \quad INTERPRETATION}{The cost of withholding a verdict}
+\sub{Reading the paper alongside earlier results}
+Page 11 counts every decision on a disputed or insufficiently documented claim as a mistake. The paper sets those 129 records aside and examines the other 171 separately. This explains why the same 19 correct answers appear as 19 out of 25 in one table and 19 out of 20 in another.\par
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Climate subset} & \textbf{Version 2.0} & \textbf{Version 3.0}\\\midrule
+Decisions among 171 binary cases &22&20\\
+Correct / wrong on those decisions &20 / 2&19 / 1\\
+Decisions on 129 ambiguous cases &4&5\\
+Correct share of all directional decisions &76.92\%&76.00\%\\
+Correct share of binary-case decisions &90.91\%&95.00\%\\\bottomrule
+\end{tabularx}\par\endgroup
+\sub{Worked decision-cost example}
+Count a correct answer as one point, an error as a loss of two points and an abstention as zero. For AVeriTeC, the simplest rule earns $100-2(20)=60$ points and the adaptive rule earns $24-2(5)=14$. On the climate sample the same scoring method favors the adaptive rule.
+\begin{center}\fig{.87}{review_cost}\end{center}
+\capline{2}{Compare the two rules within each sample. The samples differ in size.}
+\sub{Reviewing a disputed verdict}
+\begin{enumerate}
+\item Check the speaker, date, place, unit and any missing negation.
+\item Read the full source for qualifications missing from the excerpt.
+\item Trace the error to the transcript, the selected sources or the model's reading of the passage.
+\item Log the claim and passage IDs, both verdicts and the reason for any correction. Keep the original record intact.
+\end{enumerate}
+\tip{This example leaves out the time a reviewer spends on unresolved claims. A newsroom would also have to weigh the harm a false accusation could cause.}
+\newpage
+\topic{19 \quad REPLICATION}{Rebuild the paper results}
+From the project root, run the following checks in a working copy. The default commands use saved predictions. They need Python 3.12 and its standard library only. Leave Python assertions enabled.
+\begingroup\small\begin{verbatim}
+python -m scripts.field_audit
+python -m scripts.policy_study
+python -m scripts.policy_climate
+python -m scripts.publication_results --check-only
+\end{verbatim}
+\endgroup
+\sub{What the checks establish}
+The first command checks the publisher and news results. The next two compare the archived verdicts with the policy files and recalculate the statistics. The last command recomputes LIAR and SNLI scores, the climate breakdown and matched pair counts. To regenerate the interval graph, install the research dependencies and run the last command without \verb|--check-only|.
+\sub{Replay inference with original data}
+Use a working copy for model runs. In the small edition run \verb|python model_setup.py| first. Follow page 8 for the research setup and dataset downloads. Download the \href{https://raw.githubusercontent.com/MichSchli/AVeriTeC/main/data/dev.json}{AVeriTeC development JSON} to \verb|datasets/dev.json| without editing it. The code checks source hashes before inference. Run each command below on one line, including any wrapped arguments.
+{\small\begingroup\small\begin{verbatim}
+python -m scripts.policy_study --dev datasets/dev.json
+python -m scripts.policy_climate --dataset datasets/climate.parquet
+python -m scripts.publication_results
+python -m scripts.field_figures
+\end{verbatim}
+\endgroup}
+To recheck library-only predictions and supplied answers independently of the six-policy replay, run
+{\small\begingroup\small\begin{verbatim}
+python -m scripts.field_eval datasets/dev.json --out replay
+\end{verbatim}
+\endgroup}
+Our replay matched all 500 news outcomes and all 300 climate outcomes under the adaptive rule. A mismatch warrants checking input hashes, tokenizer versions, CPU inference and record alignment before comparing counts.
+\sub{Build the documents}
+Install a TeX distribution with IEEEtran dependencies, Times (mathptmx), Latin Modern, microtype, booktabs, balance, enumitem, fancyhdr and hyperref. From \verb|paper/| run \verb|pdflatex ClaimTrace.tex| twice. From \verb|docs/| run \verb|pdflatex Guide.tex| twice. Keep sibling directories in place for figures, screenshots and the example crop.
+\tip{The row audit verifies stored results. A model replay repeats inference. Neither operation independently validates the reference labels.}
+\newpage
+\topic{20 \quad RESEARCH RECORD}{Data files, permissions and further work}
+\sub{Data dictionary}
+The \verb|publication/| folder contains the paper analysis. File names below are relative to that folder.
+\par\begingroup\small\begin{tabularx}{\linewidth}{@{}p{.37\linewidth}X@{}}
+\toprule
+\textbf{File} & \textbf{How to use it}\\\midrule
+\texttt{policies.csv} & Join the zero-based \texttt{dev\_id} to the AVeriTeC JSON and field study. The parts and pairs columns count extracted statements and retained comparisons.\\
+\texttt{climate\_policies.csv} & Join by \texttt{claim\_id} to the archived climate rows. Status distinguishes an accepted input, multiple statements and a rejected input.\\
+\texttt{statistics.json} and \texttt{climate\_statistics.json} & Counts by policy, Wilson intervals, conditional accuracy, coverage and transitions to the adaptive policy. Proportions range from zero to one.\\
+\texttt{components.json} & Recomputed component results and the original two-release climate comparison on clear labels.\\
+\bottomrule
+\end{tabularx}\par\endgroup\par
+Policy columns in order are \verb|raw|, \verb|guards|, \verb|fixed80|, \verb|fixed92|, \verb|fixed97| and \verb|adaptive|. The latter is the actual application rule. A value of Uncertain means the policy did not assign either direction.
+\sub{Regenerating the illustrations}
+Run \verb|python -m scripts.guide_figures| from the project folder after the commands on page 19. This recreates the overview and decision-cost charts from the saved results. The Graphviz diagrams have editable \verb|.dot| files in \verb|figures/|.
+\sub{Data governance}
+AVeriTeC is distributed under CC BY-NC 4.0. LIAR limits use to research. Review the terms of CLIMATE-FEVER before redistribution. For SNLI derivatives retain the required attribution and share-alike terms. Publisher titles and screenshots remain attributable to the sites listed in the field records. Review \verb|THIRD_PARTY.md| before sharing any package. Do not post the complete working archive to a public repository without checking reuse rights.
+\sub{Next study}
+Freeze the release and decision rule before sampling a later time window. Group paraphrases of the same event before splitting records. Have independent reviewers assess source independence, time alignment and passage relevance and resolve disagreements under a written rubric. Report evidence availability, coverage, errors, abstentions and review time. Evaluate OCR on full posts and noisy phone photographs separately.
+\tip{\textbf{Preparation and review.} OpenAI ChatGPT with Codex assisted with implementation, analysis, figures and writing. The authors should confirm their contributions, verify the results and check the venue's disclosure and data policies before submission.}
+\end{document}

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "mars-1",
+    "subject": "Mars",
+    "text": "Mars — the fourth planet from the Sun — is a dusty, cold, desert world with a very thin atmosphere.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mars/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "mars-2",
+    "subject": "Mars",
+    "text": "Mars has two small moons, Phobos and Deimos, that may be captured asteroids.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mars/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "mars-3",
+    "subject": "Mars",
+    "text": "Mars has no rings.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mars/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "mars-4",
+    "subject": "Mars",
+    "text": "Mars is home to the largest volcano in the solar system, Olympus Mons.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mars/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "earth-1",
+    "subject": "Earth",
+    "text": "Earth – our home planet – is the third planet from the Sun, and the fifth largest planet.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/earth/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "earth-2",
+    "subject": "Earth",
+    "text": "Earth is the only planet in our solar system with only one moon.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/earth/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "earth-3",
+    "subject": "Earth",
+    "text": "Earth has no rings.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/earth/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "venus-1",
+    "subject": "Venus",
+    "text": "Venus is the second planet from the Sun, and our closest planetary neighbor. It's the hottest planet in our solar system, and is sometimes called Earth's twin.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/venus/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "venus-2",
+    "subject": "Venus",
+    "text": "Venus is one of only two planets in our solar system that doesn't have a moon, but it does have a quasi-satellite that has officially been named Zoozve.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/venus/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "mercury-1",
+    "subject": "Mercury",
+    "text": "Mercury is the smallest planet in our solar system and nearest to the Sun.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mercury/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "mercury-2",
+    "subject": "Mercury",
+    "text": "Despite its proximity to the Sun, Mercury is not the hottest planet in our solar system – that title belongs to nearby Venus, thanks to its dense atmosphere.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mercury/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "mercury-3",
+    "subject": "Mercury",
+    "text": "Mercury doesn't have moons.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mercury/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "mercury-4",
+    "subject": "Mercury",
+    "text": "Mercury doesn't have rings.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mercury/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "jupiter-1",
+    "subject": "Jupiter",
+    "text": "Jupiter is a world of extremes. It's the largest planet in our solar system – if it were a hollow shell, 1,000 Earths could fit inside.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/jupiter/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "jupiter-2",
+    "subject": "Jupiter",
+    "text": "Jupiter's signature stripes and swirls are actually cold, windy clouds of ammonia and water, floating in an atmosphere of hydrogen and helium.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/jupiter/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "saturn-1",
+    "subject": "Saturn",
+    "text": "Saturn is the sixth planet from the Sun, and the second-largest planet in our solar system.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/saturn/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "saturn-2",
+    "subject": "Saturn",
+    "text": "Like fellow gas giant Jupiter, Saturn is a massive ball made mostly of hydrogen and helium. Saturn is not the only planet to have rings, but none are as spectacular or as complex as Saturn's.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/saturn/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "uranus-1",
+    "subject": "Uranus",
+    "text": "Uranus is the seventh planet from the Sun, and it has the third largest diameter of planets in our solar system. Uranus appears to spin sideways.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/uranus/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "uranus-2",
+    "subject": "Uranus",
+    "text": "Uranus was the first planet found with the aid of a telescope. It was discovered in 1781 by astronomer William Herschel, although he originally thought it was either a comet or a star.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/uranus/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "neptune-1",
+    "subject": "Neptune",
+    "text": "Neptune is the eighth and most distant planet in our solar system.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/neptune/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "neptune-2",
+    "subject": "Neptune",
+    "text": "In 2011 Neptune completed its first 165-year orbit since its discovery in 1846.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/neptune/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "sun-1",
+    "subject": "Sun",
+    "text": "The Sun is the only star in our solar system.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/sun/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "moon-1",
+    "subject": "Moon",
+    "text": "The Moon is Earth's only natural satellite.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/moon/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "moon-2",
+    "subject": "Moon",
+    "text": "The Moon has a solid, rocky surface cratered and pitted from impacts by asteroids, meteorites, and comets.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/moon/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "system-1",
+    "subject": "Solar system",
+    "text": "Our solar system has one star, eight planets, five dwarf planets, hundreds of moons and thousands of comets and asteroids.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/solar-system/facts/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "webb-1",
+    "subject": "Webb",
+    "text": "Webb orbits the Sun 1.5 million kilometers from the Earth.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mission/webb/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "webb-2",
+    "subject": "Webb",
+    "text": "Webb has a 5-layer sunshield that protects the telescope from the infrared radiation of the Sun, Earth, and Moon; like having sun protection of SPF 1 million.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mission/webb/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "webb-3",
+    "subject": "Webb",
+    "text": "Webb was launched on on December 25, 2021 on board an Ariane 5 rocket from Ariane Space Spaceport in French Guiana.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mission/webb/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "chandra-1",
+    "subject": "Chandrayaan-3",
+    "text": "Chandrayaan-3 is a follow-on mission to Chandrayaan-2 to demonstrate end-to-end capability in safe landing and roving on the lunar surface. It consists of Lander and Rover configuration.",
+    "source": "ISRO",
+    "url": "https://www.isro.gov.in/Chandrayaan3_Details.html",
+    "origin": "snapshot"
+  },
+  {
+    "id": "chandra-2",
+    "subject": "Chandrayaan-3",
+    "text": "Chandrayaan-3 consists of an indigenous Lander module (LM), Propulsion module (PM) and a Rover with an objective of developing and demonstrating new technologies required for Inter planetary missions.",
+    "source": "ISRO",
+    "url": "https://www.isro.gov.in/Chandrayaan3_Details.html",
+    "origin": "snapshot"
+  },
+  {
+    "id": "climate-1",
+    "subject": "Climate change",
+    "text": "There is unequivocal evidence that Earth is warming at an unprecedented rate. Human activity is the principal cause.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/climate-change/evidence/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "climate-2",
+    "subject": "Climate change",
+    "text": "Ice cores drawn from Greenland, Antarctica, and tropical mountain glaciers show that Earth’s climate responds to changes in greenhouse gas levels.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/climate-change/evidence/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "polity-1",
+    "subject": "US Constitution",
+    "text": "All legislative Powers herein granted shall be vested in a Congress of the United States, which shall consist of a Senate and House of Representatives.",
+    "source": "US National Archives",
+    "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+    "origin": "snapshot"
+  },
+  {
+    "id": "apollo-1",
+    "subject": "Apollo 11",
+    "text": "The primary objective of Apollo 11 was to complete a national goal set by President John F. Kennedy on May 25, 1961: perform a crewed lunar landing and return to Earth.",
+    "source": "NASA",
+    "url": "https://www.nasa.gov/mission/apollo-11/",
+    "origin": "snapshot"
+  },
+  {
+    "id": "apollo-2",
+    "subject": "Apollo 11",
+    "text": "Collins served as command module pilot on Apollo 11.",
+    "source": "NASA",
+    "url": "https://www.nasa.gov/mission/apollo-11/",
+    "origin": "snapshot"
+  }
+]

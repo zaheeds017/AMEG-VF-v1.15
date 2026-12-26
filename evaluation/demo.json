@@ -1,0 +1,17 @@
+{
+  "n": 30,
+  "decided": 20,
+  "counts": {
+    "Supported": 10,
+    "Refuted": 10,
+    "Uncertain": 10
+  },
+  "correct": 30,
+  "correct_decided": 20,
+  "first_ms": 2395.45,
+  "subsequent_median_ms": 32.05,
+  "mean_ms": 119.95899999999999,
+  "python": "3.12.14",
+  "system": "Linux",
+  "machine": "x86_64"
+}

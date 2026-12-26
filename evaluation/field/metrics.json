@@ -1,0 +1,800 @@
+{
+  "dataset": "https://raw.githubusercontent.com/MichSchli/AVeriTeC/main/data/dev.json",
+  "sha256": "499793726b4a5406780928a3d9dedc48d6dd53de778f22437d129cacdb08e300",
+  "groups": {
+    "all": {
+      "library": {
+        "total": 500,
+        "counts": {
+          "Uncertain": 500
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 38
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 35
+          },
+          "Refuted": {
+            "Uncertain": 305
+          },
+          "Supported": {
+            "Uncertain": 122
+          }
+        },
+        "binary": 427,
+        "decisions": 0,
+        "correct": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "ambiguous": 73,
+        "ambiguous_calls": 0,
+        "median_ms": 1.58,
+        "p95_ms": 15.03
+      },
+      "passage": {
+        "total": 500,
+        "counts": {
+          "Uncertain": 469,
+          "Supported": 10,
+          "Refuted": 21
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 36,
+            "Supported": 1,
+            "Refuted": 1
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 35
+          },
+          "Refuted": {
+            "Uncertain": 286,
+            "Refuted": 17,
+            "Supported": 2
+          },
+          "Supported": {
+            "Uncertain": 112,
+            "Supported": 7,
+            "Refuted": 3
+          }
+        },
+        "binary": 427,
+        "decisions": 29,
+        "correct": 24,
+        "wrong": 5,
+        "coverage": 0.06791569086651054,
+        "selective_accuracy": 0.8275862068965517,
+        "ambiguous": 73,
+        "ambiguous_calls": 2,
+        "median_ms": 215.95,
+        "p95_ms": 2228.46
+      },
+      "screen": {
+        "total": 500,
+        "counts": {
+          "Refuted": 189,
+          "Supported": 311
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Supported": 24,
+            "Refuted": 14
+          },
+          "Not Enough Evidence": {
+            "Supported": 24,
+            "Refuted": 11
+          },
+          "Refuted": {
+            "Refuted": 126,
+            "Supported": 179
+          },
+          "Supported": {
+            "Supported": 84,
+            "Refuted": 38
+          }
+        },
+        "binary": 427,
+        "decisions": 427,
+        "correct": 210,
+        "wrong": 217,
+        "coverage": 1.0,
+        "selective_accuracy": 0.4918032786885246,
+        "ambiguous": 73,
+        "ambiguous_calls": 73,
+        "median_ms": null,
+        "p95_ms": null
+      }
+    },
+    "IN": {
+      "library": {
+        "total": 59,
+        "counts": {
+          "Uncertain": 59
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 5
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 1
+          },
+          "Refuted": {
+            "Uncertain": 48
+          },
+          "Supported": {
+            "Uncertain": 5
+          }
+        },
+        "binary": 53,
+        "decisions": 0,
+        "correct": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "ambiguous": 6,
+        "ambiguous_calls": 0,
+        "median_ms": 1.5,
+        "p95_ms": 14.0
+      },
+      "passage": {
+        "total": 59,
+        "counts": {
+          "Uncertain": 55,
+          "Refuted": 4
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 5
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 1
+          },
+          "Refuted": {
+            "Uncertain": 44,
+            "Refuted": 4
+          },
+          "Supported": {
+            "Uncertain": 5
+          }
+        },
+        "binary": 53,
+        "decisions": 4,
+        "correct": 4,
+        "wrong": 0,
+        "coverage": 0.07547169811320754,
+        "selective_accuracy": 1.0,
+        "ambiguous": 6,
+        "ambiguous_calls": 0,
+        "median_ms": 163.09,
+        "p95_ms": 2356.67
+      },
+      "screen": {
+        "total": 59,
+        "counts": {
+          "Supported": 36,
+          "Refuted": 23
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Supported": 3,
+            "Refuted": 2
+          },
+          "Not Enough Evidence": {
+            "Supported": 1
+          },
+          "Refuted": {
+            "Supported": 28,
+            "Refuted": 20
+          },
+          "Supported": {
+            "Supported": 4,
+            "Refuted": 1
+          }
+        },
+        "binary": 53,
+        "decisions": 53,
+        "correct": 24,
+        "wrong": 29,
+        "coverage": 1.0,
+        "selective_accuracy": 0.4528301886792453,
+        "ambiguous": 6,
+        "ambiguous_calls": 6,
+        "median_ms": null,
+        "p95_ms": null
+      }
+    },
+    "US": {
+      "library": {
+        "total": 251,
+        "counts": {
+          "Uncertain": 251
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 22
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 13
+          },
+          "Refuted": {
+            "Uncertain": 154
+          },
+          "Supported": {
+            "Uncertain": 62
+          }
+        },
+        "binary": 216,
+        "decisions": 0,
+        "correct": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "ambiguous": 35,
+        "ambiguous_calls": 0,
+        "median_ms": 1.54,
+        "p95_ms": 12.25
+      },
+      "passage": {
+        "total": 251,
+        "counts": {
+          "Uncertain": 236,
+          "Supported": 5,
+          "Refuted": 10
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 20,
+            "Supported": 1,
+            "Refuted": 1
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 13
+          },
+          "Refuted": {
+            "Uncertain": 147,
+            "Supported": 1,
+            "Refuted": 6
+          },
+          "Supported": {
+            "Uncertain": 56,
+            "Supported": 3,
+            "Refuted": 3
+          }
+        },
+        "binary": 216,
+        "decisions": 13,
+        "correct": 9,
+        "wrong": 4,
+        "coverage": 0.06018518518518518,
+        "selective_accuracy": 0.6923076923076923,
+        "ambiguous": 35,
+        "ambiguous_calls": 2,
+        "median_ms": 219.9,
+        "p95_ms": 2108.29
+      },
+      "screen": {
+        "total": 251,
+        "counts": {
+          "Supported": 155,
+          "Refuted": 96
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Supported": 14,
+            "Refuted": 8
+          },
+          "Not Enough Evidence": {
+            "Supported": 11,
+            "Refuted": 2
+          },
+          "Refuted": {
+            "Supported": 93,
+            "Refuted": 61
+          },
+          "Supported": {
+            "Supported": 37,
+            "Refuted": 25
+          }
+        },
+        "binary": 216,
+        "decisions": 216,
+        "correct": 98,
+        "wrong": 118,
+        "coverage": 1.0,
+        "selective_accuracy": 0.4537037037037037,
+        "ambiguous": 35,
+        "ambiguous_calls": 35,
+        "median_ms": null,
+        "p95_ms": null
+      }
+    },
+    "NG": {
+      "library": {
+        "total": 52,
+        "counts": {
+          "Uncertain": 52
+        },
+        "by_label": {
+          "Not Enough Evidence": {
+            "Uncertain": 13
+          },
+          "Refuted": {
+            "Uncertain": 9
+          },
+          "Supported": {
+            "Uncertain": 30
+          }
+        },
+        "binary": 39,
+        "decisions": 0,
+        "correct": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "ambiguous": 13,
+        "ambiguous_calls": 0,
+        "median_ms": 1.52,
+        "p95_ms": 15.62
+      },
+      "passage": {
+        "total": 52,
+        "counts": {
+          "Refuted": 1,
+          "Uncertain": 49,
+          "Supported": 2
+        },
+        "by_label": {
+          "Not Enough Evidence": {
+            "Uncertain": 13
+          },
+          "Refuted": {
+            "Refuted": 1,
+            "Uncertain": 8
+          },
+          "Supported": {
+            "Uncertain": 28,
+            "Supported": 2
+          }
+        },
+        "binary": 39,
+        "decisions": 3,
+        "correct": 3,
+        "wrong": 0,
+        "coverage": 0.07692307692307693,
+        "selective_accuracy": 1.0,
+        "ambiguous": 13,
+        "ambiguous_calls": 0,
+        "median_ms": 155.565,
+        "p95_ms": 2228.46
+      },
+      "screen": {
+        "total": 52,
+        "counts": {
+          "Refuted": 10,
+          "Supported": 42
+        },
+        "by_label": {
+          "Not Enough Evidence": {
+            "Supported": 9,
+            "Refuted": 4
+          },
+          "Refuted": {
+            "Refuted": 5,
+            "Supported": 4
+          },
+          "Supported": {
+            "Supported": 29,
+            "Refuted": 1
+          }
+        },
+        "binary": 39,
+        "decisions": 39,
+        "correct": 34,
+        "wrong": 5,
+        "coverage": 1.0,
+        "selective_accuracy": 0.8717948717948718,
+        "ambiguous": 13,
+        "ambiguous_calls": 13,
+        "median_ms": null,
+        "p95_ms": null
+      }
+    },
+    "GB": {
+      "library": {
+        "total": 16,
+        "counts": {
+          "Uncertain": 16
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 2
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 1
+          },
+          "Refuted": {
+            "Uncertain": 10
+          },
+          "Supported": {
+            "Uncertain": 3
+          }
+        },
+        "binary": 13,
+        "decisions": 0,
+        "correct": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "ambiguous": 3,
+        "ambiguous_calls": 0,
+        "median_ms": 3.3899999999999997,
+        "p95_ms": 44.12
+      },
+      "passage": {
+        "total": 16,
+        "counts": {
+          "Uncertain": 16
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 2
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 1
+          },
+          "Refuted": {
+            "Uncertain": 10
+          },
+          "Supported": {
+            "Uncertain": 3
+          }
+        },
+        "binary": 13,
+        "decisions": 0,
+        "correct": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "ambiguous": 3,
+        "ambiguous_calls": 0,
+        "median_ms": 220.04500000000002,
+        "p95_ms": 1607.22
+      },
+      "screen": {
+        "total": 16,
+        "counts": {
+          "Refuted": 11,
+          "Supported": 5
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Refuted": 2
+          },
+          "Not Enough Evidence": {
+            "Refuted": 1
+          },
+          "Refuted": {
+            "Refuted": 6,
+            "Supported": 4
+          },
+          "Supported": {
+            "Refuted": 2,
+            "Supported": 1
+          }
+        },
+        "binary": 13,
+        "decisions": 13,
+        "correct": 7,
+        "wrong": 6,
+        "coverage": 1.0,
+        "selective_accuracy": 0.5384615384615384,
+        "ambiguous": 3,
+        "ambiguous_calls": 3,
+        "median_ms": null,
+        "p95_ms": null
+      }
+    },
+    "Facebook": {
+      "library": {
+        "total": 162,
+        "counts": {
+          "Uncertain": 162
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 11
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 4
+          },
+          "Refuted": {
+            "Uncertain": 122
+          },
+          "Supported": {
+            "Uncertain": 25
+          }
+        },
+        "binary": 147,
+        "decisions": 0,
+        "correct": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "ambiguous": 15,
+        "ambiguous_calls": 0,
+        "median_ms": 1.49,
+        "p95_ms": 14.03
+      },
+      "passage": {
+        "total": 162,
+        "counts": {
+          "Uncertain": 154,
+          "Supported": 2,
+          "Refuted": 6
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 10,
+            "Supported": 1
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 4
+          },
+          "Refuted": {
+            "Uncertain": 116,
+            "Supported": 1,
+            "Refuted": 5
+          },
+          "Supported": {
+            "Uncertain": 24,
+            "Refuted": 1
+          }
+        },
+        "binary": 147,
+        "decisions": 7,
+        "correct": 5,
+        "wrong": 2,
+        "coverage": 0.047619047619047616,
+        "selective_accuracy": 0.7142857142857143,
+        "ambiguous": 15,
+        "ambiguous_calls": 1,
+        "median_ms": 204.925,
+        "p95_ms": 2160.53
+      },
+      "screen": {
+        "total": 162,
+        "counts": {
+          "Refuted": 74,
+          "Supported": 88
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Refuted": 6,
+            "Supported": 5
+          },
+          "Not Enough Evidence": {
+            "Refuted": 3,
+            "Supported": 1
+          },
+          "Refuted": {
+            "Refuted": 54,
+            "Supported": 68
+          },
+          "Supported": {
+            "Supported": 14,
+            "Refuted": 11
+          }
+        },
+        "binary": 147,
+        "decisions": 147,
+        "correct": 68,
+        "wrong": 79,
+        "coverage": 1.0,
+        "selective_accuracy": 0.46258503401360546,
+        "ambiguous": 15,
+        "ambiguous_calls": 15,
+        "median_ms": null,
+        "p95_ms": null
+      }
+    },
+    "Twitter": {
+      "library": {
+        "total": 65,
+        "counts": {
+          "Uncertain": 65
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 3
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 3
+          },
+          "Refuted": {
+            "Uncertain": 44
+          },
+          "Supported": {
+            "Uncertain": 15
+          }
+        },
+        "binary": 59,
+        "decisions": 0,
+        "correct": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "ambiguous": 6,
+        "ambiguous_calls": 0,
+        "median_ms": 1.53,
+        "p95_ms": 7.76
+      },
+      "passage": {
+        "total": 65,
+        "counts": {
+          "Uncertain": 61,
+          "Refuted": 3,
+          "Supported": 1
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 3
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 3
+          },
+          "Refuted": {
+            "Uncertain": 42,
+            "Refuted": 2
+          },
+          "Supported": {
+            "Uncertain": 13,
+            "Refuted": 1,
+            "Supported": 1
+          }
+        },
+        "binary": 59,
+        "decisions": 4,
+        "correct": 3,
+        "wrong": 1,
+        "coverage": 0.06779661016949153,
+        "selective_accuracy": 0.75,
+        "ambiguous": 6,
+        "ambiguous_calls": 0,
+        "median_ms": 176.31,
+        "p95_ms": 2681.64
+      },
+      "screen": {
+        "total": 65,
+        "counts": {
+          "Supported": 37,
+          "Refuted": 28
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Supported": 2,
+            "Refuted": 1
+          },
+          "Not Enough Evidence": {
+            "Supported": 3
+          },
+          "Refuted": {
+            "Supported": 25,
+            "Refuted": 19
+          },
+          "Supported": {
+            "Supported": 7,
+            "Refuted": 8
+          }
+        },
+        "binary": 59,
+        "decisions": 59,
+        "correct": 26,
+        "wrong": 33,
+        "coverage": 1.0,
+        "selective_accuracy": 0.4406779661016949,
+        "ambiguous": 6,
+        "ambiguous_calls": 6,
+        "median_ms": null,
+        "p95_ms": null
+      }
+    },
+    "Instagram": {
+      "library": {
+        "total": 15,
+        "counts": {
+          "Uncertain": 15
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 1
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 1
+          },
+          "Refuted": {
+            "Uncertain": 10
+          },
+          "Supported": {
+            "Uncertain": 3
+          }
+        },
+        "binary": 13,
+        "decisions": 0,
+        "correct": 0,
+        "wrong": 0,
+        "coverage": 0.0,
+        "selective_accuracy": null,
+        "ambiguous": 2,
+        "ambiguous_calls": 0,
+        "median_ms": 1.44,
+        "p95_ms": 13.04
+      },
+      "passage": {
+        "total": 15,
+        "counts": {
+          "Uncertain": 14,
+          "Refuted": 1
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Uncertain": 1
+          },
+          "Not Enough Evidence": {
+            "Uncertain": 1
+          },
+          "Refuted": {
+            "Uncertain": 9,
+            "Refuted": 1
+          },
+          "Supported": {
+            "Uncertain": 3
+          }
+        },
+        "binary": 13,
+        "decisions": 1,
+        "correct": 1,
+        "wrong": 0,
+        "coverage": 0.07692307692307693,
+        "selective_accuracy": 1.0,
+        "ambiguous": 2,
+        "ambiguous_calls": 0,
+        "median_ms": 303.67,
+        "p95_ms": 1712.23
+      },
+      "screen": {
+        "total": 15,
+        "counts": {
+          "Supported": 11,
+          "Refuted": 4
+        },
+        "by_label": {
+          "Conflicting Evidence/Cherrypicking": {
+            "Refuted": 1
+          },
+          "Not Enough Evidence": {
+            "Supported": 1
+          },
+          "Refuted": {
+            "Supported": 7,
+            "Refuted": 3
+          },
+          "Supported": {
+            "Supported": 3
+          }
+        },
+        "binary": 13,
+        "decisions": 13,
+        "correct": 6,
+        "wrong": 7,
+        "coverage": 1.0,
+        "selective_accuracy": 0.46153846153846156,
+        "ambiguous": 2,
+        "ambiguous_calls": 2,
+        "median_ms": null,
+        "p95_ms": null
+      }
+    }
+  }
+}

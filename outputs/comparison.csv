@@ -1,0 +1,3 @@
+﻿"Claim","Verdict","Why","Cited domains","Passage","Relation","Reference","Note","Reviewer","Review status","Quote","Engine","Evidence basis"
+"Mars has two moons.","Supported","At least one matched passage supports the statement and none passed the refutation threshold.","example.com example.org","The planet Mars has two moons.","supports","https://b.example.com/article","The inference model found agreement.","local","","","minilm","multiple domains"
+"Mars has two moons.","Supported","At least one matched passage supports the statement and none passed the refutation threshold.","example.com example.org","Mars has two moons called Phobos and Deimos.","supports","https://a.example.org/mars","The inference model found agreement.","local","","","minilm","multiple domains"

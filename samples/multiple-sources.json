@@ -1,0 +1,9 @@
+{
+  "text": "Mars has two moons.",
+  "mode": "bundle",
+  "strict": true,
+  "references": [
+    {"text": "Mars has two moons called Phobos and Deimos.", "url": "https://a.example.org/mars"},
+    {"text": "The planet Mars has two moons.", "url": "https://b.example.com/article"}
+  ]
+}

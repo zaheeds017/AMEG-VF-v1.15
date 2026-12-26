@@ -1,0 +1,38 @@
+# Python runtime and local configuration
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+~$*
+
+# Downloaded benchmark sources, local tests and generated caches
+/datasets/
+/dev.json
+/replay/
+/playwright-report/
+/test-results/
+.cache/
+
+# LaTeX intermediates
+*.aux
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Downloaded and hash-checked by model_setup.py
+/models/*.onnx
+/models/tmp*/
+/models/fever-tokenizer.json

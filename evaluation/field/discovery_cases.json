@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "claim": "The viral video shows Muslim women queuing for the CM Kamal Yojana in Uttar Pradesh.",
+    "reference": "Refuted",
+    "review": "https://www.altnews.in/uttrakhand-video-shared-as-muslims-women-in-long-queue-for-cm-kamal-yojna-in-up/"
+  },
+  {
+    "id": 2,
+    "claim": "The viral video shows Sheikh Hasina supporters protesting in Bangladesh.",
+    "reference": "Refuted",
+    "review": "https://www.altnews.in/old-and-unrelated-video-from-tamil-nadu-falsely-shared-as-sheikh-hasina-supporters-protesting-in-bangladesh/"
+  },
+  {
+    "id": 5,
+    "claim": "Suzy Eddie Izzard is guest editing Woman’s Hour this Christmas.",
+    "reference": "Refuted",
+    "review": "https://fullfact.org/culture-and-society/suzy-eddie-izzard-womans-hour-false/"
+  },
+  {
+    "id": 6,
+    "claim": "Donald Trump’s mother called her son an idiot in the quote shared online.",
+    "reference": "Not Enough Evidence",
+    "review": "https://fullfact.org/us/no-evidence-donald-trump-mother-called-son-idiot/"
+  },
+  {
+    "id": 9,
+    "claim": "Trump secured a deal for South Korea to pay the United States three billion dollars a year for the American military presence.",
+    "reference": "Refuted",
+    "review": "https://www.factcheck.org/2026/12/trump-twists-shared-cost-of-american-military-in-south-korea/"
+  },
+  {
+    "id": 10,
+    "claim": "As suggested in Lutnick’s climate change video, humans are not significantly changing the climate.",
+    "reference": "Refuted",
+    "review": "https://www.factcheck.org/2026/12/lutnicks-wildly-false-climate-change-video/"
+  }
+]

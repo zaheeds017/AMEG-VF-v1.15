@@ -1,0 +1,92 @@
+{
+  "minilm": {
+    "n": 427,
+    "decisions": 29,
+    "correct": 24,
+    "wrong": 5,
+    "coverage": 0.06791569086651054,
+    "accuracy": 0.8275862068965517,
+    "yield_correct": 0.05620608899297424,
+    "coverage_wilson": [
+      0.0477,
+      0.095836
+    ],
+    "accuracy_wilson": [
+      0.654516,
+      0.924021
+    ],
+    "ambiguous_called": 2,
+    "by_label": {
+      "Refuted": {
+        "Uncertain": 286,
+        "Refuted": 17,
+        "Supported": 2
+      },
+      "Supported": {
+        "Uncertain": 112,
+        "Supported": 7,
+        "Refuted": 3
+      }
+    }
+  },
+  "deberta": {
+    "n": 427,
+    "decisions": 58,
+    "correct": 49,
+    "wrong": 9,
+    "coverage": 0.1358313817330211,
+    "accuracy": 0.8448275862068966,
+    "yield_correct": 0.11475409836065574,
+    "coverage_wilson": [
+      0.106565,
+      0.171592
+    ],
+    "accuracy_wilson": [
+      0.73066,
+      0.916155
+    ],
+    "ambiguous_called": 8,
+    "by_label": {
+      "Refuted": {
+        "Uncertain": 264,
+        "Refuted": 35,
+        "Supported": 6
+      },
+      "Supported": {
+        "Uncertain": 105,
+        "Supported": 14,
+        "Refuted": 3
+      }
+    }
+  },
+  "consensus": {
+    "n": 427,
+    "decisions": 24,
+    "correct": 21,
+    "wrong": 3,
+    "coverage": 0.05620608899297424,
+    "accuracy": 0.875,
+    "yield_correct": 0.04918032786885246,
+    "coverage_wilson": [
+      0.038058,
+      0.082268
+    ],
+    "accuracy_wilson": [
+      0.689961,
+      0.956557
+    ],
+    "ambiguous_called": 2,
+    "by_label": {
+      "Refuted": {
+        "Uncertain": 288,
+        "Refuted": 15,
+        "Supported": 2
+      },
+      "Supported": {
+        "Uncertain": 115,
+        "Supported": 6,
+        "Refuted": 1
+      }
+    }
+  }
+}

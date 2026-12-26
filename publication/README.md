@@ -1,0 +1,28 @@
+# ClaimTrace research companion
+
+The manuscript is **AI Explainable Fake News Detection and Verification System Using Multimodal Analysis**. The experiment compares six rules on the same model outputs within each dataset. The study is exploratory. It does not establish a universally optimal threshold.
+
+## Review saved outcomes without model downloads
+
+Extract the research archive and open a terminal inside ClaimTrace. Use a working copy because the reporting scripts regenerate JSON summaries. The following commands need only Python 3.12 with assertions enabled.
+
+    python -m scripts.field_audit
+    python -m scripts.policy_study
+    python -m scripts.policy_climate
+    python -m scripts.publication_results --check-only
+
+The 500 development JSON indices in policies.csv correspond to evaluation/field/claims.csv. The 300 climate identifiers in climate_policies.csv correspond to evaluation/upgrade.csv. The six columns are raw (winning pair label), guards (contextual checks), fixed80, fixed92, fixed97 and adaptive (application behavior). Exact-copy suppression, conflicting directions and segmentation handling remain common within each collection. The 12-row table in the paper uses the binary-label counts from statistics.json and climate_statistics.json. The field named ambiguous_called supplies U. Coverage and conditional accuracy use different denominators. Transitions compare each alternative against adaptive on the same rows. The climate claims with unresolved reference labels are outside the binary subset.
+
+For a GitHub checkout, run `python model_setup.py` from the project root before a fresh model replay. The offline audit commands above use saved rows and do not require model downloads. To regenerate the paper plot from the rows, install matplotlib 3.10.8 and run python -m scripts.publication_results without --check-only after the commands above. For a fresh model replay, use the full project and the procedure on page 19 of docs/Guide.pdf. The original datasets require separate download under their terms. See THIRD_PARTY.md for original licenses and noncommercial research terms. Raw benchmark downloads stay outside version control.
+
+## Compile editable sources
+
+The review package and full project use paper/ClaimTrace.tex and docs/Guide.tex with sibling folders. In each folder run pdflatex twice on the named file. The separate Overleaf ZIP is an independent paper project, with main.tex, IEEEtran.cls and four vector figures. Upload that ZIP directly to a new Overleaf project or run pdflatex main.tex twice in its root.
+
+## Source and data trail
+
+- The model origin, exact revisions and terms appear in THIRD_PARTY.md in the project root.
+- The claim source, preprocessing, 2020 dates, headlines and public links are documented in evaluation/field/README.md.
+- scripts/fetch_data.py records the three additional dataset inputs and their SHA-256 values. scripts/field_eval.py identifies the AVeriTeC input and checksum.
+- The climate replay uses the stored ID list. scripts/climate_eval.py documents the original seeded sampling procedure.
+- components.json reconciles the climate subsets and the text screening and inference component evaluations. Model checks do not validate the truth of individual source passages.

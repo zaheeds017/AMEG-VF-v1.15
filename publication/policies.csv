@@ -1,0 +1,501 @@
+dev_id,label,parts,pairs,raw,guards,fixed80,fixed92,fixed97,adaptive
+0,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+1,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+2,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+3,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+4,Refuted,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+5,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+6,Supported,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+7,Supported,5,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+8,Refuted,2,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+9,Not Enough Evidence,7,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+10,Conflicting Evidence/Cherrypicking,5,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+11,Conflicting Evidence/Cherrypicking,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+12,Refuted,1,4,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+13,Supported,1,1,Supported,Supported,Supported,Supported,Uncertain,Supported
+14,Refuted,1,2,Refuted,Refuted,Refuted,Uncertain,Uncertain,Uncertain
+15,Not Enough Evidence,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+16,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+17,Refuted,1,2,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+18,Conflicting Evidence/Cherrypicking,1,1,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+19,Refuted,1,1,Refuted,Refuted,Refuted,Refuted,Uncertain,Refuted
+20,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+21,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+22,Refuted,1,1,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+23,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+24,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+25,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+26,Not Enough Evidence,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+27,Refuted,1,2,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+28,Refuted,1,2,Refuted,Refuted,Refuted,Uncertain,Uncertain,Uncertain
+29,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+30,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+31,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+32,Supported,1,1,Supported,Supported,Supported,Uncertain,Uncertain,Supported
+33,Conflicting Evidence/Cherrypicking,1,2,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+34,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+35,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+36,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+37,Refuted,1,2,Supported,Supported,Supported,Supported,Supported,Supported
+38,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+39,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+40,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+41,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+42,Supported,1,2,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+43,Conflicting Evidence/Cherrypicking,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+44,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+45,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+46,Refuted,1,1,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+47,Conflicting Evidence/Cherrypicking,1,3,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+48,Refuted,1,1,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+49,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+50,Conflicting Evidence/Cherrypicking,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+51,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+52,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+53,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+54,Refuted,1,3,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+55,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+56,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+57,Supported,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+58,Conflicting Evidence/Cherrypicking,1,2,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+59,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+60,Conflicting Evidence/Cherrypicking,1,4,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+61,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+62,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+63,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+64,Refuted,2,4,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+65,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+66,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+67,Refuted,2,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+68,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+69,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+70,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+71,Refuted,1,4,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+72,Refuted,1,3,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+73,Conflicting Evidence/Cherrypicking,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+74,Refuted,2,5,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+75,Supported,1,1,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+76,Not Enough Evidence,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+77,Supported,1,4,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+78,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+79,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+80,Refuted,1,1,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+81,Conflicting Evidence/Cherrypicking,1,2,Supported,Supported,Supported,Supported,Supported,Supported
+82,Not Enough Evidence,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+83,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+84,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+85,Refuted,1,3,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+86,Refuted,4,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+87,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+88,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+89,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+90,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+91,Refuted,1,2,Uncertain,Uncertain,Supported,Uncertain,Uncertain,Uncertain
+92,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+93,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+94,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+95,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+96,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+97,Refuted,1,1,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+98,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+99,Refuted,1,1,Refuted,Refuted,Refuted,Uncertain,Uncertain,Uncertain
+100,Conflicting Evidence/Cherrypicking,3,5,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+101,Conflicting Evidence/Cherrypicking,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+102,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+103,Supported,1,3,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+104,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+105,Refuted,3,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+106,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+107,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+108,Refuted,1,2,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+109,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+110,Supported,1,4,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+111,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+112,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+113,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+114,Refuted,1,2,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+115,Conflicting Evidence/Cherrypicking,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+116,Refuted,5,3,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+117,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+118,Refuted,1,1,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+119,Refuted,1,3,Refuted,Refuted,Refuted,Uncertain,Uncertain,Uncertain
+120,Refuted,1,3,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+121,Refuted,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+122,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+123,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+124,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+125,Supported,1,2,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+126,Supported,2,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+127,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+128,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+129,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+130,Refuted,2,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+131,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+132,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+133,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+134,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+135,Not Enough Evidence,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+136,Supported,1,1,Supported,Supported,Uncertain,Uncertain,Uncertain,Uncertain
+137,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+138,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+139,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+140,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+141,Refuted,1,2,Supported,Supported,Supported,Supported,Uncertain,Supported
+142,Not Enough Evidence,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+143,Conflicting Evidence/Cherrypicking,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+144,Supported,1,2,Supported,Supported,Supported,Supported,Supported,Supported
+145,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+146,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+147,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+148,Conflicting Evidence/Cherrypicking,1,3,Uncertain,Supported,Uncertain,Uncertain,Uncertain,Uncertain
+149,Refuted,2,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+150,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+151,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+152,Supported,2,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+153,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+154,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+155,Supported,1,1,Supported,Supported,Supported,Uncertain,Uncertain,Uncertain
+156,Supported,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+157,Refuted,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+158,Supported,1,2,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+159,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+160,Refuted,1,2,Refuted,Refuted,Refuted,Refuted,Uncertain,Refuted
+161,Supported,1,3,Uncertain,Uncertain,Supported,Supported,Uncertain,Uncertain
+162,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+163,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+164,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+165,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+166,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+167,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+168,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+169,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+170,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+171,Refuted,1,1,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+172,Refuted,1,2,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+173,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+174,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+175,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+176,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+177,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+178,Refuted,1,1,Refuted,Refuted,Refuted,Uncertain,Uncertain,Uncertain
+179,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+180,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+181,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+182,Supported,1,1,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+183,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+184,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+185,Refuted,1,3,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+186,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+187,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+188,Refuted,2,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+189,Refuted,1,2,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+190,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+191,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+192,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+193,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+194,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+195,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+196,Refuted,1,1,Supported,Supported,Uncertain,Uncertain,Uncertain,Uncertain
+197,Supported,1,1,Refuted,Refuted,Refuted,Refuted,Uncertain,Uncertain
+198,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+199,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+200,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+201,Supported,1,2,Supported,Supported,Supported,Uncertain,Uncertain,Supported
+202,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+203,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+204,Supported,1,1,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+205,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+206,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+207,Supported,1,2,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+208,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+209,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+210,Not Enough Evidence,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+211,Supported,1,1,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+212,Supported,1,2,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+213,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+214,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+215,Supported,1,3,Supported,Supported,Supported,Supported,Uncertain,Uncertain
+216,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+217,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+218,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+219,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+220,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+221,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+222,Supported,1,2,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+223,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+224,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+225,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+226,Refuted,1,3,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+227,Refuted,1,1,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+228,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+229,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+230,Refuted,1,2,Supported,Supported,Uncertain,Uncertain,Uncertain,Uncertain
+231,Supported,1,2,Supported,Supported,Uncertain,Uncertain,Uncertain,Uncertain
+232,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+233,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+234,Refuted,1,2,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+235,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+236,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+237,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+238,Refuted,1,3,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+239,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+240,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+241,Not Enough Evidence,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+242,Refuted,1,1,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+243,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+244,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+245,Refuted,1,6,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+246,Refuted,1,1,Refuted,Refuted,Refuted,Uncertain,Uncertain,Uncertain
+247,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+248,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+249,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+250,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+251,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+252,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+253,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+254,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+255,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+256,Refuted,1,1,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+257,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+258,Refuted,1,2,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+259,Conflicting Evidence/Cherrypicking,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+260,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+261,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+262,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+263,Refuted,1,4,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+264,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+265,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+266,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+267,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+268,Refuted,1,3,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+269,Conflicting Evidence/Cherrypicking,1,5,Refuted,Refuted,Refuted,Uncertain,Uncertain,Uncertain
+270,Refuted,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+271,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+272,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+273,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+274,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+275,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+276,Refuted,2,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+277,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+278,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+279,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+280,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+281,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+282,Not Enough Evidence,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+283,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+284,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+285,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+286,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+287,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+288,Conflicting Evidence/Cherrypicking,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+289,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+290,Supported,1,2,Refuted,Refuted,Refuted,Uncertain,Uncertain,Uncertain
+291,Refuted,1,3,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+292,Refuted,3,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+293,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+294,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+295,Refuted,1,3,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+296,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+297,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+298,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+299,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+300,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+301,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+302,Refuted,1,1,Refuted,Refuted,Refuted,Refuted,Uncertain,Uncertain
+303,Conflicting Evidence/Cherrypicking,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+304,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+305,Supported,1,2,Supported,Supported,Supported,Supported,Uncertain,Supported
+306,Conflicting Evidence/Cherrypicking,1,2,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+307,Refuted,1,1,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+308,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+309,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+310,Supported,1,4,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+311,Refuted,1,5,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+312,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+313,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+314,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+315,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+316,Refuted,1,4,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+317,Refuted,1,2,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+318,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+319,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+320,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+321,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+322,Refuted,1,2,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+323,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+324,Conflicting Evidence/Cherrypicking,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+325,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+326,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+327,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+328,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+329,Refuted,1,1,Refuted,Refuted,Refuted,Refuted,Uncertain,Refuted
+330,Supported,1,2,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+331,Refuted,2,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+332,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+333,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+334,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+335,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+336,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+337,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+338,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+339,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+340,Refuted,2,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+341,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+342,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+343,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+344,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+345,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+346,Supported,1,5,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+347,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+348,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+349,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+350,Conflicting Evidence/Cherrypicking,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+351,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+352,Supported,1,6,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+353,Conflicting Evidence/Cherrypicking,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+354,Not Enough Evidence,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+355,Refuted,1,2,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+356,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+357,Supported,1,1,Supported,Supported,Supported,Uncertain,Uncertain,Supported
+358,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+359,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+360,Conflicting Evidence/Cherrypicking,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+361,Supported,1,1,Supported,Supported,Uncertain,Uncertain,Uncertain,Uncertain
+362,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+363,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+364,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+365,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+366,Conflicting Evidence/Cherrypicking,1,2,Uncertain,Uncertain,Uncertain,Supported,Supported,Uncertain
+367,Refuted,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+368,Refuted,2,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+369,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+370,Conflicting Evidence/Cherrypicking,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+371,Refuted,2,3,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+372,Refuted,2,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+373,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+374,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+375,Not Enough Evidence,1,1,Supported,Supported,Uncertain,Uncertain,Uncertain,Uncertain
+376,Supported,1,1,Supported,Supported,Supported,Supported,Uncertain,Supported
+377,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+378,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+379,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+380,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+381,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+382,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+383,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+384,Refuted,1,1,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+385,Refuted,2,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+386,Refuted,1,4,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+387,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+388,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+389,Conflicting Evidence/Cherrypicking,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+390,Refuted,1,3,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+391,Supported,1,3,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+392,Supported,1,4,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+393,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+394,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+395,Refuted,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+396,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+397,Refuted,1,2,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+398,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+399,Refuted,1,1,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+400,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+401,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+402,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+403,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+404,Conflicting Evidence/Cherrypicking,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+405,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+406,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+407,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+408,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+409,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+410,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+411,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+412,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+413,Not Enough Evidence,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+414,Refuted,1,6,Supported,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+415,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+416,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+417,Refuted,1,1,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+418,Refuted,1,5,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+419,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+420,Refuted,1,2,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+421,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+422,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+423,Conflicting Evidence/Cherrypicking,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+424,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+425,Refuted,1,2,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+426,Refuted,1,1,Refuted,Refuted,Refuted,Uncertain,Uncertain,Uncertain
+427,Conflicting Evidence/Cherrypicking,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+428,Not Enough Evidence,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+429,Supported,1,3,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+430,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+431,Refuted,1,1,Refuted,Refuted,Refuted,Refuted,Uncertain,Refuted
+432,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+433,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+434,Refuted,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+435,Not Enough Evidence,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+436,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+437,Refuted,1,3,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+438,Refuted,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+439,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+440,Refuted,1,2,Refuted,Refuted,Refuted,Uncertain,Uncertain,Uncertain
+441,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+442,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+443,Refuted,2,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+444,Refuted,1,1,Refuted,Refuted,Refuted,Refuted,Uncertain,Refuted
+445,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+446,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+447,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+448,Conflicting Evidence/Cherrypicking,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+449,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+450,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+451,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+452,Refuted,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+453,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+454,Conflicting Evidence/Cherrypicking,1,3,Supported,Supported,Uncertain,Uncertain,Uncertain,Uncertain
+455,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+456,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+457,Conflicting Evidence/Cherrypicking,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+458,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+459,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+460,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+461,Supported,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+462,Refuted,1,2,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+463,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+464,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+465,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+466,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+467,Refuted,1,1,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+468,Supported,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+469,Supported,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+470,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+471,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+472,Refuted,1,1,Refuted,Refuted,Refuted,Uncertain,Uncertain,Uncertain
+473,Refuted,1,3,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+474,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+475,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+476,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+477,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+478,Refuted,1,3,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+479,Conflicting Evidence/Cherrypicking,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+480,Conflicting Evidence/Cherrypicking,1,2,Refuted,Refuted,Refuted,Refuted,Refuted,Refuted
+481,Refuted,1,1,Refuted,Refuted,Refuted,Refuted,Uncertain,Uncertain
+482,Conflicting Evidence/Cherrypicking,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+483,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+484,Refuted,1,4,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+485,Supported,3,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+486,Refuted,2,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+487,Refuted,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+488,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+489,Supported,1,3,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+490,Supported,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+491,Refuted,1,1,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+492,Refuted,1,2,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+493,Refuted,1,1,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+494,Refuted,1,2,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+495,Refuted,2,4,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+496,Conflicting Evidence/Cherrypicking,1,5,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain
+497,Supported,1,3,Refuted,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+498,Not Enough Evidence,1,0,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain,Uncertain
+499,Refuted,1,3,Refuted,Refuted,Uncertain,Uncertain,Uncertain,Uncertain

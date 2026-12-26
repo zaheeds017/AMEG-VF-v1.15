@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>ClaimTrace · Claim verification</title>
+<link rel="stylesheet" href="/css/main.css">
+</head><body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19 17 6l17 6-2 19-18 3Z M5 19l27 12M17 6l-3 28 20-22" stroke="#a3ecd7" fill="none" stroke-width="2"/><g fill="#a3ecd7"><circle cx="5" cy="19" r="4"/><circle cx="17" cy="6" r="4"/><circle cx="34" cy="12" r="4"/><circle cx="32" cy="31" r="4"/><circle cx="14" cy="34" r="4"/></g></svg> ClaimTrace</div>
+<nav><button id="workspace" class="active">Verify</button><button id="library">Sources</button><button id="compareTab">Images</button><a href="/docs" target="_blank" rel="noopener">API</a></nav>
+<span id="health">Connecting…</span>
+</div></header>
+<main class="wrap">
+<section id="work">
+<div class="intro"><div><div class="eyebrow">CLAIM VERIFICATION &nbsp; / &nbsp; 03</div>
+<h1>Check the evidence.</h1><p>Compare a statement with source passages and inspect how each verdict was reached.</p></div>
+<button id="sample" class="secondary">Try three examples</button></div>
+<div class="layout">
+<form id="verify">
+<div class="line"><h2>News or claim</h2><button type="button" id="clear">Clear</button></div>
+<label class="field" for="text">Up to 8 English statements</label>
+<textarea id="text" rows="6" maxlength="4000" required placeholder="Paste a headline or article excerpt…"></textarea>
+<div class="line"><label class="file" for="file">+ Read image</label><input type="file" id="file" accept=".png,.jpg,.jpeg,.webp" hidden><button type="button" id="showLink" class="file">+ Import URL</button><label for="txtFile" class="file">+ Text file</label><input type="file" id="txtFile" accept=".txt" hidden><small id="count">0 / 4000</small></div>
+<p class="hint" id="ocr">Read text from a PNG, JPEG or WebP. This does not authenticate the image.</p>
+<div id="linkPanel" hidden><input id="article" aria-label="Article URL" placeholder="https://en.wikipedia.org/wiki/Mars"><button type="button" class="secondary" id="loadLink">Load claim from URL</button>
+<p class="hint">Use a saved page or an English Wikipedia, BBC, AP, Reuters, NASA, ISRO, The Hindu or Indian Express link. Selected public headlines only. Review the text before checking.</p></div>
+<button type="button" id="description" hidden>Use page description instead</button><hr><h2>Reference material</h2>
+<label class="field" for="mode">Evidence source</label>
+<select id="mode">
+<option value="library">Offline reference library</option>
+<option value="discover">Find sources online + offline</option>
+<option value="bundle">Compare multiple sources</option>
+<option value="snapshot">Saved source URL</option>
+<option value="passage">Paste evidence</option>
+<option value="wikipedia">Wikipedia URL · online</option>
+</select>
+<select id="page" aria-label="Saved source URL" hidden></select>
+<input id="url" type="url" placeholder="https://…" aria-label="Source link" hidden>
+<textarea id="passage" rows="5" placeholder="Paste one independent excerpt per line…" aria-label="Source excerpts" hidden></textarea>
+<p class="hint" id="scope"></p>
+<div id="bundle" hidden><div id="entries"></div><button id="addRef" type="button">+ Add another source</button></div>
+<label class="toggle"><input id="strict" type="checkbox"><span><b>Require two cited domains</b><small>Withhold a decision unless two distinct domains agree. Different domains can share a source.</small></span></label>
+<label class="field" for="engine">Offline evidence model</label>
+<select id="engine">
+<option value="minilm">MiniLM · fast</option>
+<option value="deberta">DeBERTa · fact verification</option>
+<option value="consensus">Dual review · require both models</option>
+</select>
+<p class="hint" id="engineNote">MiniLM runs on your computer.</p>
+<label class="field" for="reviewer">Second opinion</label>
+<select id="reviewer">
+<option value="local">Local verification only</option>
+<option value="gemini">Google Gemini</option>
+<option value="openai">OpenAI</option>
+<option value="anthropic">Anthropic Claude</option>
+</select>
+<p id="reviewNote" class="hint"></p>
+<label id="consentRow" class="toggle" hidden><input type="checkbox" id="consent"><span>Send claims and matched excerpts to this provider for this check. Usage fees may apply.</span></label>
+<button class="primary" id="run">Verify claims <span>&rsaquo;</span></button>
+<p id="error" role="alert" hidden></p>
+</form>
+<section class="results" id="results" aria-live="polite">
+<div class="empty"><svg viewBox="0 0 430 185" aria-hidden="true"><defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#c8d8d8"/></pattern></defs><rect width="430" height="185" fill="url(#grid)"/><g fill="none" stroke="#52948a" stroke-width="1.7"><path d="M98 50 C180 50 145 93 212 93 H327 M98 136 C180 136 145 93 212 93"/><circle cx="212" cy="93" r="42" stroke-dasharray="3,5"/><circle cx="212" cy="93" r="30" fill="#113f3f"/><circle cx="98" cy="50" r="15" fill="#d9eee9"/><circle cx="98" cy="136" r="15" fill="#d9eee9"/><circle cx="327" cy="93" r="17" fill="#f6dc96"/></g><path d="M202 93l7 7 15-16" stroke="white" fill="none" stroke-width="3"/></svg>
+<h2>Follow the source trail</h2><p>Run a check to see matched excerpts, model scores and a graph for each claim.</p>
+<div class="key"><b class="Supported">Supported</b><b class="Refuted">Refuted</b><b class="Uncertain">Uncertain</b></div></div>
+</section>
+</div></section>
+<section id="compare" hidden><div class="intro"><div><div class="eyebrow">IMAGE REVIEW &nbsp; / &nbsp; 03</div><h1>Compare two images.</h1><p>Check for similar layouts or identical files. This tool cannot authenticate an image or establish its date.</p></div></div>
+<form id="imageForm"><div class="pair"><label>News image<input required id="first" type="file" accept=".jpg,.jpeg,.png,.webp"><img alt="News image preview" hidden id="leftPreview"></label>
+<label>Reference image<input required id="second" type="file" accept=".jpg,.jpeg,.png,.webp"><img alt="Reference preview" hidden id="rightPreview"></label></div>
+<p class="hint">Up to 5 MiB and 12 megapixels each. Both files stay on the local computer.</p>
+<button class="primary" id="compareRun">Compare locally <span>&rsaquo;</span></button>
+<div role="status" id="imageStats"></div></form></section>
+<section id="catalog" hidden><div class="intro"><div><div class="eyebrow">OFFLINE COLLECTION</div><h1>Reference library</h1><p>Saved passages for reproducible checks. Follow a link to inspect the publisher’s current page.</p></div></div>
+<input type="search" id="search" placeholder="Search topic, source or phrase" aria-label="Search sources"><div id="sources"></div></section>
+<footer>ClaimTrace 3.1 &nbsp; · &nbsp; Research prototype &nbsp; / &nbsp; Verdicts describe agreement with the selected material. Check the original source before sharing.</footer>
+</main><script src="/js/app.js"></script></body></html>

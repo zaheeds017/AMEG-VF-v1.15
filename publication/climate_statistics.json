@@ -1,0 +1,219 @@
+{
+  "raw": {
+    "n": 171,
+    "decisions": 56,
+    "correct": 35,
+    "wrong": 21,
+    "coverage": 0.32748538011695905,
+    "accuracy": 0.625,
+    "yield_correct": 0.2046783625730994,
+    "coverage_wilson": [
+      0.26161,
+      0.400941
+    ],
+    "accuracy_wilson": [
+      0.494054,
+      0.739898
+    ],
+    "ambiguous_called": 31,
+    "by_label": {
+      "Refuted": {
+        "Uncertain": 22,
+        "Refuted": 24,
+        "Supported": 4
+      },
+      "Supported": {
+        "Uncertain": 93,
+        "Refuted": 17,
+        "Supported": 11
+      }
+    }
+  },
+  "guards": {
+    "n": 171,
+    "decisions": 33,
+    "correct": 21,
+    "wrong": 12,
+    "coverage": 0.19298245614035087,
+    "accuracy": 0.6363636363636364,
+    "yield_correct": 0.12280701754385964,
+    "coverage_wilson": [
+      0.140844,
+      0.258612
+    ],
+    "accuracy_wilson": [
+      0.466162,
+      0.778128
+    ],
+    "ambiguous_called": 9,
+    "by_label": {
+      "Refuted": {
+        "Uncertain": 36,
+        "Refuted": 12,
+        "Supported": 2
+      },
+      "Supported": {
+        "Uncertain": 102,
+        "Refuted": 10,
+        "Supported": 9
+      }
+    }
+  },
+  "fixed80": {
+    "n": 171,
+    "decisions": 27,
+    "correct": 20,
+    "wrong": 7,
+    "coverage": 0.15789473684210525,
+    "accuracy": 0.7407407407407407,
+    "yield_correct": 0.11695906432748537,
+    "coverage_wilson": [
+      0.110841,
+      0.219981
+    ],
+    "accuracy_wilson": [
+      0.553214,
+      0.868296
+    ],
+    "ambiguous_called": 6,
+    "by_label": {
+      "Refuted": {
+        "Uncertain": 37,
+        "Refuted": 12,
+        "Supported": 1
+      },
+      "Supported": {
+        "Uncertain": 107,
+        "Refuted": 6,
+        "Supported": 8
+      }
+    }
+  },
+  "fixed92": {
+    "n": 171,
+    "decisions": 21,
+    "correct": 16,
+    "wrong": 5,
+    "coverage": 0.12280701754385964,
+    "accuracy": 0.7619047619047619,
+    "yield_correct": 0.0935672514619883,
+    "coverage_wilson": [
+      0.081743,
+      0.180445
+    ],
+    "accuracy_wilson": [
+      0.549088,
+      0.89372
+    ],
+    "ambiguous_called": 5,
+    "by_label": {
+      "Refuted": {
+        "Uncertain": 38,
+        "Refuted": 11,
+        "Supported": 1
+      },
+      "Supported": {
+        "Uncertain": 112,
+        "Refuted": 4,
+        "Supported": 5
+      }
+    }
+  },
+  "fixed97": {
+    "n": 171,
+    "decisions": 13,
+    "correct": 13,
+    "wrong": 0,
+    "coverage": 0.07602339181286549,
+    "accuracy": 1.0,
+    "yield_correct": 0.07602339181286549,
+    "coverage_wilson": [
+      0.044964,
+      0.125713
+    ],
+    "accuracy_wilson": [
+      0.771905,
+      1
+    ],
+    "ambiguous_called": 4,
+    "by_label": {
+      "Refuted": {
+        "Uncertain": 41,
+        "Refuted": 9
+      },
+      "Supported": {
+        "Uncertain": 117,
+        "Supported": 4
+      }
+    }
+  },
+  "adaptive": {
+    "n": 171,
+    "decisions": 20,
+    "correct": 19,
+    "wrong": 1,
+    "coverage": 0.11695906432748537,
+    "accuracy": 0.95,
+    "yield_correct": 0.1111111111111111,
+    "coverage_wilson": [
+      0.077001,
+      0.173748
+    ],
+    "accuracy_wilson": [
+      0.763869,
+      0.991119
+    ],
+    "ambiguous_called": 5,
+    "by_label": {
+      "Refuted": {
+        "Uncertain": 38,
+        "Refuted": 11,
+        "Supported": 1
+      },
+      "Supported": {
+        "Uncertain": 113,
+        "Supported": 8
+      }
+    }
+  },
+  "transitions": {
+    "raw": {
+      "abstain_to_abstain": 109,
+      "abstain_to_correct": 6,
+      "correct_to_correct": 13,
+      "wrong_to_abstain": 20,
+      "correct_to_abstain": 22,
+      "wrong_to_wrong": 1
+    },
+    "guards": {
+      "abstain_to_abstain": 135,
+      "abstain_to_correct": 3,
+      "correct_to_correct": 16,
+      "wrong_to_abstain": 11,
+      "wrong_to_wrong": 1,
+      "correct_to_abstain": 5
+    },
+    "fixed80": {
+      "abstain_to_abstain": 142,
+      "abstain_to_correct": 2,
+      "correct_to_correct": 17,
+      "wrong_to_abstain": 6,
+      "wrong_to_wrong": 1,
+      "correct_to_abstain": 3
+    },
+    "fixed92": {
+      "abstain_to_abstain": 148,
+      "correct_to_correct": 16,
+      "wrong_to_correct": 1,
+      "abstain_to_correct": 2,
+      "wrong_to_wrong": 1,
+      "wrong_to_abstain": 3
+    },
+    "fixed97": {
+      "abstain_to_abstain": 151,
+      "correct_to_correct": 13,
+      "abstain_to_correct": 6,
+      "abstain_to_wrong": 1
+    }
+  }
+}

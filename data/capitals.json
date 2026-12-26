@@ -1,0 +1,1418 @@
+[
+  {
+    "id": "geo-AFG",
+    "subject": "Afghanistan",
+    "text": "The capital of Afghanistan is Kabul.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ALB",
+    "subject": "Albania",
+    "text": "The capital of Albania is Tirana.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-DZA",
+    "subject": "Algeria",
+    "text": "The capital of Algeria is Algiers.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-AND",
+    "subject": "Andorra",
+    "text": "The capital of Andorra is Andorra la Vella.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-AGO",
+    "subject": "Angola",
+    "text": "The capital of Angola is Luanda.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ATG",
+    "subject": "Antigua and Barbuda",
+    "text": "The capital of Antigua and Barbuda is Saint John's.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ARG",
+    "subject": "Argentina",
+    "text": "The capital of Argentina is Buenos Aires.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ARM",
+    "subject": "Armenia",
+    "text": "The capital of Armenia is Yerevan.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-AUS",
+    "subject": "Australia",
+    "text": "The capital of Australia is Canberra.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-AUT",
+    "subject": "Austria",
+    "text": "The capital of Austria is Vienna.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-AZE",
+    "subject": "Azerbaijan",
+    "text": "The capital of Azerbaijan is Baku.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BHS",
+    "subject": "Bahamas",
+    "text": "The capital of Bahamas is Nassau.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BHR",
+    "subject": "Bahrain",
+    "text": "The capital of Bahrain is Manama.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BGD",
+    "subject": "Bangladesh",
+    "text": "The capital of Bangladesh is Dhaka.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BRB",
+    "subject": "Barbados",
+    "text": "The capital of Barbados is Bridgetown.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BLR",
+    "subject": "Belarus",
+    "text": "The capital of Belarus is Minsk.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BEL",
+    "subject": "Belgium",
+    "text": "The capital of Belgium is Brussels.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BLZ",
+    "subject": "Belize",
+    "text": "The capital of Belize is Belmopan.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BTN",
+    "subject": "Bhutan",
+    "text": "The capital of Bhutan is Thimphu.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BIH",
+    "subject": "Bosnia and Herzegovina",
+    "text": "The capital of Bosnia and Herzegovina is Sarajevo.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BWA",
+    "subject": "Botswana",
+    "text": "The capital of Botswana is Gaborone.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BRA",
+    "subject": "Brazil",
+    "text": "The capital of Brazil is Brasília.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BRN",
+    "subject": "Brunei",
+    "text": "The capital of Brunei is Bandar Seri Begawan.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BGR",
+    "subject": "Bulgaria",
+    "text": "The capital of Bulgaria is Sofia.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BFA",
+    "subject": "Burkina Faso",
+    "text": "The capital of Burkina Faso is Ouagadougou.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-BDI",
+    "subject": "Burundi",
+    "text": "The capital of Burundi is Gitega.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-KHM",
+    "subject": "Cambodia",
+    "text": "The capital of Cambodia is Phnom Penh.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-CMR",
+    "subject": "Cameroon",
+    "text": "The capital of Cameroon is Yaoundé.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-CAN",
+    "subject": "Canada",
+    "text": "The capital of Canada is Ottawa.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-CPV",
+    "subject": "Cape Verde",
+    "text": "The capital of Cape Verde is Praia.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-CAF",
+    "subject": "Central African Republic",
+    "text": "The capital of Central African Republic is Bangui.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-TCD",
+    "subject": "Chad",
+    "text": "The capital of Chad is N'Djamena.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-CHL",
+    "subject": "Chile",
+    "text": "The capital of Chile is Santiago.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-CHN",
+    "subject": "China",
+    "text": "The capital of China is Beijing.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-COL",
+    "subject": "Colombia",
+    "text": "The capital of Colombia is Bogotá.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-COM",
+    "subject": "Comoros",
+    "text": "The capital of Comoros is Moroni.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-CRI",
+    "subject": "Costa Rica",
+    "text": "The capital of Costa Rica is San José.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-HRV",
+    "subject": "Croatia",
+    "text": "The capital of Croatia is Zagreb.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-CUB",
+    "subject": "Cuba",
+    "text": "The capital of Cuba is Havana.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-CYP",
+    "subject": "Cyprus",
+    "text": "The capital of Cyprus is Nicosia.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-CZE",
+    "subject": "Czechia",
+    "text": "The capital of Czechia is Prague.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-DNK",
+    "subject": "Denmark",
+    "text": "The capital of Denmark is Copenhagen.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-DJI",
+    "subject": "Djibouti",
+    "text": "The capital of Djibouti is Djibouti.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-DMA",
+    "subject": "Dominica",
+    "text": "The capital of Dominica is Roseau.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-DOM",
+    "subject": "Dominican Republic",
+    "text": "The capital of Dominican Republic is Santo Domingo.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ECU",
+    "subject": "Ecuador",
+    "text": "The capital of Ecuador is Quito.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-EGY",
+    "subject": "Egypt",
+    "text": "The capital of Egypt is Cairo.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SLV",
+    "subject": "El Salvador",
+    "text": "The capital of El Salvador is San Salvador.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ERI",
+    "subject": "Eritrea",
+    "text": "The capital of Eritrea is Asmara.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-EST",
+    "subject": "Estonia",
+    "text": "The capital of Estonia is Tallinn.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ETH",
+    "subject": "Ethiopia",
+    "text": "The capital of Ethiopia is Addis Ababa.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-FJI",
+    "subject": "Fiji",
+    "text": "The capital of Fiji is Suva.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-FIN",
+    "subject": "Finland",
+    "text": "The capital of Finland is Helsinki.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-FRA",
+    "subject": "France",
+    "text": "The capital of France is Paris.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-GAB",
+    "subject": "Gabon",
+    "text": "The capital of Gabon is Libreville.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-GMB",
+    "subject": "Gambia",
+    "text": "The capital of Gambia is Banjul.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-GEO",
+    "subject": "Georgia",
+    "text": "The capital of Georgia is Tbilisi.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-DEU",
+    "subject": "Germany",
+    "text": "The capital of Germany is Berlin.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-GHA",
+    "subject": "Ghana",
+    "text": "The capital of Ghana is Accra.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-GRC",
+    "subject": "Greece",
+    "text": "The capital of Greece is Athens.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-GRD",
+    "subject": "Grenada",
+    "text": "The capital of Grenada is St. George's.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-GTM",
+    "subject": "Guatemala",
+    "text": "The capital of Guatemala is Guatemala City.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-GIN",
+    "subject": "Guinea",
+    "text": "The capital of Guinea is Conakry.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-GNB",
+    "subject": "Guinea-Bissau",
+    "text": "The capital of Guinea-Bissau is Bissau.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-GUY",
+    "subject": "Guyana",
+    "text": "The capital of Guyana is Georgetown.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-HTI",
+    "subject": "Haiti",
+    "text": "The capital of Haiti is Port-au-Prince.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-HND",
+    "subject": "Honduras",
+    "text": "The capital of Honduras is Tegucigalpa.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-HUN",
+    "subject": "Hungary",
+    "text": "The capital of Hungary is Budapest.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ISL",
+    "subject": "Iceland",
+    "text": "The capital of Iceland is Reykjavik.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-IND",
+    "subject": "India",
+    "text": "The capital of India is New Delhi.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-IRN",
+    "subject": "Iran",
+    "text": "The capital of Iran is Tehran.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-IRQ",
+    "subject": "Iraq",
+    "text": "The capital of Iraq is Baghdad.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-IRL",
+    "subject": "Ireland",
+    "text": "The capital of Ireland is Dublin.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ITA",
+    "subject": "Italy",
+    "text": "The capital of Italy is Rome.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-JAM",
+    "subject": "Jamaica",
+    "text": "The capital of Jamaica is Kingston.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-JPN",
+    "subject": "Japan",
+    "text": "The capital of Japan is Tokyo.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-JOR",
+    "subject": "Jordan",
+    "text": "The capital of Jordan is Amman.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-KAZ",
+    "subject": "Kazakhstan",
+    "text": "The capital of Kazakhstan is Astana.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-KEN",
+    "subject": "Kenya",
+    "text": "The capital of Kenya is Nairobi.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-KIR",
+    "subject": "Kiribati",
+    "text": "The capital of Kiribati is South Tarawa.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-KWT",
+    "subject": "Kuwait",
+    "text": "The capital of Kuwait is Kuwait City.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-KGZ",
+    "subject": "Kyrgyzstan",
+    "text": "The capital of Kyrgyzstan is Bishkek.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-LAO",
+    "subject": "Laos",
+    "text": "The capital of Laos is Vientiane.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-LVA",
+    "subject": "Latvia",
+    "text": "The capital of Latvia is Riga.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-LBN",
+    "subject": "Lebanon",
+    "text": "The capital of Lebanon is Beirut.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-LSO",
+    "subject": "Lesotho",
+    "text": "The capital of Lesotho is Maseru.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-LBR",
+    "subject": "Liberia",
+    "text": "The capital of Liberia is Monrovia.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-LBY",
+    "subject": "Libya",
+    "text": "The capital of Libya is Tripoli.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-LIE",
+    "subject": "Liechtenstein",
+    "text": "The capital of Liechtenstein is Vaduz.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-LTU",
+    "subject": "Lithuania",
+    "text": "The capital of Lithuania is Vilnius.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-LUX",
+    "subject": "Luxembourg",
+    "text": "The capital of Luxembourg is Luxembourg.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MDG",
+    "subject": "Madagascar",
+    "text": "The capital of Madagascar is Antananarivo.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MWI",
+    "subject": "Malawi",
+    "text": "The capital of Malawi is Lilongwe.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MDV",
+    "subject": "Maldives",
+    "text": "The capital of Maldives is Malé.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MLI",
+    "subject": "Mali",
+    "text": "The capital of Mali is Bamako.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MLT",
+    "subject": "Malta",
+    "text": "The capital of Malta is Valletta.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MHL",
+    "subject": "Marshall Islands",
+    "text": "The capital of Marshall Islands is Majuro.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MRT",
+    "subject": "Mauritania",
+    "text": "The capital of Mauritania is Nouakchott.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MUS",
+    "subject": "Mauritius",
+    "text": "The capital of Mauritius is Port Louis.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MEX",
+    "subject": "Mexico",
+    "text": "The capital of Mexico is Mexico City.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-FSM",
+    "subject": "Micronesia",
+    "text": "The capital of Micronesia is Palikir.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MDA",
+    "subject": "Moldova",
+    "text": "The capital of Moldova is Chișinău.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MCO",
+    "subject": "Monaco",
+    "text": "The capital of Monaco is Monaco.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MNG",
+    "subject": "Mongolia",
+    "text": "The capital of Mongolia is Ulan Bator.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MNE",
+    "subject": "Montenegro",
+    "text": "The capital of Montenegro is Podgorica.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MAR",
+    "subject": "Morocco",
+    "text": "The capital of Morocco is Rabat.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MOZ",
+    "subject": "Mozambique",
+    "text": "The capital of Mozambique is Maputo.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MMR",
+    "subject": "Myanmar",
+    "text": "The capital of Myanmar is Naypyidaw.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-NAM",
+    "subject": "Namibia",
+    "text": "The capital of Namibia is Windhoek.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-NPL",
+    "subject": "Nepal",
+    "text": "The capital of Nepal is Kathmandu.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-NZL",
+    "subject": "New Zealand",
+    "text": "The capital of New Zealand is Wellington.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-NIC",
+    "subject": "Nicaragua",
+    "text": "The capital of Nicaragua is Managua.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-NER",
+    "subject": "Niger",
+    "text": "The capital of Niger is Niamey.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-NGA",
+    "subject": "Nigeria",
+    "text": "The capital of Nigeria is Abuja.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-PRK",
+    "subject": "North Korea",
+    "text": "The capital of North Korea is Pyongyang.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-MKD",
+    "subject": "North Macedonia",
+    "text": "The capital of North Macedonia is Skopje.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-NOR",
+    "subject": "Norway",
+    "text": "The capital of Norway is Oslo.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-OMN",
+    "subject": "Oman",
+    "text": "The capital of Oman is Muscat.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-PAK",
+    "subject": "Pakistan",
+    "text": "The capital of Pakistan is Islamabad.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-PLW",
+    "subject": "Palau",
+    "text": "The capital of Palau is Ngerulmud.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-PAN",
+    "subject": "Panama",
+    "text": "The capital of Panama is Panama City.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-PNG",
+    "subject": "Papua New Guinea",
+    "text": "The capital of Papua New Guinea is Port Moresby.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-PRY",
+    "subject": "Paraguay",
+    "text": "The capital of Paraguay is Asunción.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-PER",
+    "subject": "Peru",
+    "text": "The capital of Peru is Lima.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-PHL",
+    "subject": "Philippines",
+    "text": "The capital of Philippines is Manila.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-POL",
+    "subject": "Poland",
+    "text": "The capital of Poland is Warsaw.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-PRT",
+    "subject": "Portugal",
+    "text": "The capital of Portugal is Lisbon.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-QAT",
+    "subject": "Qatar",
+    "text": "The capital of Qatar is Doha.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ROU",
+    "subject": "Romania",
+    "text": "The capital of Romania is Bucharest.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-RUS",
+    "subject": "Russia",
+    "text": "The capital of Russia is Moscow.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-RWA",
+    "subject": "Rwanda",
+    "text": "The capital of Rwanda is Kigali.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-KNA",
+    "subject": "Saint Kitts and Nevis",
+    "text": "The capital of Saint Kitts and Nevis is Basseterre.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-LCA",
+    "subject": "Saint Lucia",
+    "text": "The capital of Saint Lucia is Castries.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-VCT",
+    "subject": "Saint Vincent and the Grenadines",
+    "text": "The capital of Saint Vincent and the Grenadines is Kingstown.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-WSM",
+    "subject": "Samoa",
+    "text": "The capital of Samoa is Apia.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SMR",
+    "subject": "San Marino",
+    "text": "The capital of San Marino is City of San Marino.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SAU",
+    "subject": "Saudi Arabia",
+    "text": "The capital of Saudi Arabia is Riyadh.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SEN",
+    "subject": "Senegal",
+    "text": "The capital of Senegal is Dakar.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SRB",
+    "subject": "Serbia",
+    "text": "The capital of Serbia is Belgrade.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SYC",
+    "subject": "Seychelles",
+    "text": "The capital of Seychelles is Victoria.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SLE",
+    "subject": "Sierra Leone",
+    "text": "The capital of Sierra Leone is Freetown.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SGP",
+    "subject": "Singapore",
+    "text": "The capital of Singapore is Singapore.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SVK",
+    "subject": "Slovakia",
+    "text": "The capital of Slovakia is Bratislava.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SVN",
+    "subject": "Slovenia",
+    "text": "The capital of Slovenia is Ljubljana.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SLB",
+    "subject": "Solomon Islands",
+    "text": "The capital of Solomon Islands is Honiara.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SOM",
+    "subject": "Somalia",
+    "text": "The capital of Somalia is Mogadishu.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-KOR",
+    "subject": "South Korea",
+    "text": "The capital of South Korea is Seoul.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SSD",
+    "subject": "South Sudan",
+    "text": "The capital of South Sudan is Juba.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ESP",
+    "subject": "Spain",
+    "text": "The capital of Spain is Madrid.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SDN",
+    "subject": "Sudan",
+    "text": "The capital of Sudan is Khartoum.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SUR",
+    "subject": "Suriname",
+    "text": "The capital of Suriname is Paramaribo.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SWE",
+    "subject": "Sweden",
+    "text": "The capital of Sweden is Stockholm.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-SYR",
+    "subject": "Syria",
+    "text": "The capital of Syria is Damascus.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-STP",
+    "subject": "São Tomé and Príncipe",
+    "text": "The capital of São Tomé and Príncipe is São Tomé.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-TJK",
+    "subject": "Tajikistan",
+    "text": "The capital of Tajikistan is Dushanbe.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-TZA",
+    "subject": "Tanzania",
+    "text": "The capital of Tanzania is Dodoma.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-THA",
+    "subject": "Thailand",
+    "text": "The capital of Thailand is Bangkok.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-TLS",
+    "subject": "Timor-Leste",
+    "text": "The capital of Timor-Leste is Dili.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-TGO",
+    "subject": "Togo",
+    "text": "The capital of Togo is Lomé.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-TON",
+    "subject": "Tonga",
+    "text": "The capital of Tonga is Nuku'alofa.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-TTO",
+    "subject": "Trinidad and Tobago",
+    "text": "The capital of Trinidad and Tobago is Port of Spain.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-TUN",
+    "subject": "Tunisia",
+    "text": "The capital of Tunisia is Tunis.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-TKM",
+    "subject": "Turkmenistan",
+    "text": "The capital of Turkmenistan is Ashgabat.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-TUV",
+    "subject": "Tuvalu",
+    "text": "The capital of Tuvalu is Funafuti.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-TUR",
+    "subject": "Türkiye",
+    "text": "The capital of Türkiye is Ankara.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-UGA",
+    "subject": "Uganda",
+    "text": "The capital of Uganda is Kampala.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-UKR",
+    "subject": "Ukraine",
+    "text": "The capital of Ukraine is Kyiv.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ARE",
+    "subject": "United Arab Emirates",
+    "text": "The capital of United Arab Emirates is Abu Dhabi.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-GBR",
+    "subject": "United Kingdom",
+    "text": "The capital of United Kingdom is London.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-USA",
+    "subject": "United States",
+    "text": "The capital of United States is Washington D.C..",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-URY",
+    "subject": "Uruguay",
+    "text": "The capital of Uruguay is Montevideo.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-UZB",
+    "subject": "Uzbekistan",
+    "text": "The capital of Uzbekistan is Tashkent.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-VUT",
+    "subject": "Vanuatu",
+    "text": "The capital of Vanuatu is Port Vila.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-VEN",
+    "subject": "Venezuela",
+    "text": "The capital of Venezuela is Caracas.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-VNM",
+    "subject": "Vietnam",
+    "text": "The capital of Vietnam is Hanoi.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ZMB",
+    "subject": "Zambia",
+    "text": "The capital of Zambia is Lusaka.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  },
+  {
+    "id": "geo-ZWE",
+    "subject": "Zimbabwe",
+    "text": "The capital of Zimbabwe is Harare.",
+    "source": "Countries · mledoze",
+    "url": "https://github.com/mledoze/countries",
+    "origin": "geography"
+  }
+]

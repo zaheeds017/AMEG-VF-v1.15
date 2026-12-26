@@ -1,0 +1,8 @@
+*.sh text eol=lf
+*.bat text eol=crlf
+*.onnx binary
+*.gz binary
+*.pdf binary
+*.zip binary
+*.docx binary
+*.png binary

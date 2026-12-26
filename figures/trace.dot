@@ -1,0 +1,9 @@
+digraph trace {
+ graph [rankdir=TB,margin=0,bgcolor=white,nodesep=".25",ranksep=".3"];
+ node [shape=box,style="rounded,filled",fontname="Helvetica",fontsize=12,fillcolor="#EBF2F8",color="#7392AC",fontcolor="#000000",margin=".12,.08"];
+ edge [color="#476574",fontname="Helvetica",fontcolor="#000000",arrowsize=.65,fontsize=10];
+ nasa [label="NASA     Mars facts"]; e1 [label="mars-2\nTwo small moons"]; e2 [label="mars-3\nNo rings"];
+ c1 [label="Mars has two moons."]; c2 [label="Mars has rings."];
+ a [label="Supported",fillcolor="#086E70",fontcolor=white]; b [label="Refuted",fillcolor="#AC4C2D",fontcolor=white];
+ nasa->e1 [label=" provides"]; nasa->e2 [label=" provides"]; e1->c1 [label=" supports"]; e2->c2 [label=" refutes"]; c1->a; c2->b;
+}

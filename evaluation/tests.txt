@@ -1,0 +1,61 @@
+fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_live_cpu (tests.test_offline.EvidenceChecks.test_live_cpu) ... ok
+test_missing_weights (tests.test_offline.EvidenceChecks.test_missing_weights) ... ok
+test_models_disagree (tests.test_offline.EvidenceChecks.test_models_disagree) ... ok
+test_registrable_domain (tests.test_offline.EvidenceChecks.test_registrable_domain) ... ok
+test_reprinted_article (tests.test_offline.EvidenceChecks.test_reprinted_article) ... ok
+test_failure_and_disagreement (tests.test_review.Review.test_failure_and_disagreement) ... ok
+test_local_default_and_consent (tests.test_review.Review.test_local_default_and_consent) ... ok
+test_no_promotion (tests.test_review.Review.test_no_promotion) ... ok
+test_provider_protocols (tests.test_review.Review.test_provider_protocols) ... ok
+test_bad_image (tests.test_system.Verification.test_bad_image) ... ok
+test_conflict (tests.test_system.Verification.test_conflict) ... ok
+test_duplicate (tests.test_system.Verification.test_duplicate) ... ok
+test_empty (tests.test_system.Verification.test_empty) ... ok
+test_exclude_input (tests.test_system.Verification.test_exclude_input) ... ok
+test_headline (tests.test_system.Verification.test_headline) ... ok
+test_http (tests.test_system.Verification.test_http) ... ok
+test_image (tests.test_system.Verification.test_image) ... ok
+test_limit (tests.test_system.Verification.test_limit) ... ok
+test_low_confidence (tests.test_system.Verification.test_low_confidence) ... ok
+test_miss (tests.test_system.Verification.test_miss) ... ok
+test_model_order (tests.test_system.Verification.test_model_order) ... ok
+test_neutral (tests.test_system.Verification.test_neutral) ... ok
+test_no_vocabulary (tests.test_system.Verification.test_no_vocabulary) ... ok
+test_ocr_unavailable (tests.test_system.Verification.test_ocr_unavailable) ... ok
+test_offline (tests.test_system.Verification.test_offline) ... ok
+test_provenance (tests.test_system.Verification.test_provenance) ... ok
+test_question (tests.test_system.Verification.test_question) ... ok
+test_split (tests.test_system.Verification.test_split) ... ok
+test_text_score_separate (tests.test_system.Verification.test_text_score_separate) ... ok
+test_three_decisions (tests.test_system.Verification.test_three_decisions) ... ok
+test_unrelated (tests.test_system.Verification.test_unrelated) ... ok
+test_url_input_saved (tests.test_system.Verification.test_url_input_saved) ... ok
+test_wiki (tests.test_system.Verification.test_wiki) ... ok
+test_wrong_site (tests.test_system.Verification.test_wrong_site) ... ok
+test_bad_references (tests.test_upgrade.Upgrade.test_bad_references) ... ok
+test_conflicting_passages (tests.test_upgrade.Upgrade.test_conflicting_passages) ... ok
+test_copy_under_two_urls (tests.test_upgrade.Upgrade.test_copy_under_two_urls) ... ok
+test_count_discrepancy (tests.test_upgrade.Upgrade.test_count_discrepancy) ... ok
+test_different_city (tests.test_upgrade.Upgrade.test_different_city) ... ok
+test_different_year (tests.test_upgrade.Upgrade.test_different_year) ... ok
+test_geography (tests.test_upgrade.Upgrade.test_geography) ... ok
+test_image_distance (tests.test_upgrade.Upgrade.test_image_distance) ... ok
+test_invalid_compare (tests.test_upgrade.Upgrade.test_invalid_compare) ... ok
+test_leads_cannot_vote (tests.test_upgrade.Upgrade.test_leads_cannot_vote) ... ok
+test_live_headline_metadata (tests.test_upgrade.Upgrade.test_live_headline_metadata) ... ok
+test_multisource (tests.test_upgrade.Upgrade.test_multisource) ... ok
+test_no_numeric_overrides (tests.test_upgrade.Upgrade.test_no_numeric_overrides) ... ok
+test_number_guard (tests.test_upgrade.Upgrade.test_number_guard) ... ok
+test_online_limit (tests.test_upgrade.Upgrade.test_online_limit) ... ok
+test_provider_outage (tests.test_upgrade.Upgrade.test_provider_outage) ... ok
+test_same_website (tests.test_upgrade.Upgrade.test_same_website) ... ok
+test_simple_image_notice (tests.test_upgrade.Upgrade.test_simple_image_notice) ... ok
+test_strict_source (tests.test_upgrade.Upgrade.test_strict_source) ... ok
+test_uncited_copy (tests.test_upgrade.Upgrade.test_uncited_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 8.475s
+
+OK

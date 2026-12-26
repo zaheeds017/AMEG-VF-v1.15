@@ -1,0 +1,33 @@
+{
+  "n": 200,
+  "correct": 77,
+  "decisions": 14,
+  "wrong_decisions": 4,
+  "statuses": {
+    "ok": 192,
+    "multiple": 5,
+    "rejected": 3
+  },
+  "classes": [
+    "Supported",
+    "Refuted",
+    "Uncertain"
+  ],
+  "confusion": [
+    [
+      3,
+      2,
+      89
+    ],
+    [
+      0,
+      7,
+      30
+    ],
+    [
+      0,
+      2,
+      67
+    ]
+  ]
+}
