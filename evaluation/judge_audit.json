@@ -1,0 +1,499 @@
+{
+  "news": {
+    "minilm": {
+      "eligible": 427,
+      "decisions": 29,
+      "correct": 24,
+      "wrong": 5,
+      "withheld": 398,
+      "coverage": 0.06791569086651054,
+      "accuracy": 0.8275862068965517,
+      "correct_share": 0.05620608899297424,
+      "accuracy_interval": [
+        0.654516,
+        0.924021
+      ],
+      "coverage_interval": [
+        0.0477,
+        0.095836
+      ],
+      "other": 73,
+      "other_decided": 2
+    },
+    "deberta": {
+      "eligible": 427,
+      "decisions": 58,
+      "correct": 49,
+      "wrong": 9,
+      "withheld": 369,
+      "coverage": 0.1358313817330211,
+      "accuracy": 0.8448275862068966,
+      "correct_share": 0.11475409836065574,
+      "accuracy_interval": [
+        0.73066,
+        0.916155
+      ],
+      "coverage_interval": [
+        0.106565,
+        0.171592
+      ],
+      "other": 73,
+      "other_decided": 8
+    },
+    "consensus": {
+      "eligible": 427,
+      "decisions": 24,
+      "correct": 21,
+      "wrong": 3,
+      "withheld": 403,
+      "coverage": 0.05620608899297424,
+      "accuracy": 0.875,
+      "correct_share": 0.04918032786885246,
+      "accuracy_interval": [
+        0.689961,
+        0.956557
+      ],
+      "coverage_interval": [
+        0.038058,
+        0.082268
+      ],
+      "other": 73,
+      "other_decided": 2
+    }
+  },
+  "shared_errors": [
+    37,
+    141,
+    352
+  ],
+  "retrieval": {
+    "lexical": {
+      "first": 155,
+      "top5": 248
+    },
+    "semantic": {
+      "first": 224,
+      "top5": 340
+    },
+    "hybrid": {
+      "first": 227,
+      "top5": 338
+    }
+  },
+  "first_rank": {
+    "both": 207,
+    "hybrid_only": 20,
+    "semantic_only": 17
+  },
+  "en_auto": {
+    "minilm": {
+      "eligible": 60,
+      "decisions": 15,
+      "correct": 15,
+      "wrong": 0,
+      "withheld": 45,
+      "coverage": 0.25,
+      "accuracy": 1.0,
+      "correct_share": 0.25,
+      "accuracy_interval": [
+        0.796117,
+        1
+      ],
+      "coverage_interval": [
+        0.157765,
+        0.372321
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "deberta": {
+      "eligible": 60,
+      "decisions": 21,
+      "correct": 21,
+      "wrong": 0,
+      "withheld": 39,
+      "coverage": 0.35,
+      "accuracy": 1.0,
+      "correct_share": 0.35,
+      "accuracy_interval": [
+        0.845361,
+        1
+      ],
+      "coverage_interval": [
+        0.241678,
+        0.476374
+      ],
+      "other": 30,
+      "other_decided": 3
+    },
+    "consensus": {
+      "eligible": 60,
+      "decisions": 15,
+      "correct": 15,
+      "wrong": 0,
+      "withheld": 45,
+      "coverage": 0.25,
+      "accuracy": 1.0,
+      "correct_share": 0.25,
+      "accuracy_interval": [
+        0.796117,
+        1
+      ],
+      "coverage_interval": [
+        0.157765,
+        0.372321
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "status": {
+      "ok": 90
+    },
+    "matching_code": 90
+  },
+  "es_auto": {
+    "minilm": {
+      "eligible": 60,
+      "decisions": 10,
+      "correct": 10,
+      "wrong": 0,
+      "withheld": 50,
+      "coverage": 0.16666666666666666,
+      "accuracy": 1.0,
+      "correct_share": 0.16666666666666666,
+      "accuracy_interval": [
+        0.722467,
+        1.0
+      ],
+      "coverage_interval": [
+        0.093132,
+        0.280316
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "deberta": {
+      "eligible": 60,
+      "decisions": 16,
+      "correct": 16,
+      "wrong": 0,
+      "withheld": 44,
+      "coverage": 0.26666666666666666,
+      "accuracy": 1.0,
+      "correct_share": 0.26666666666666666,
+      "accuracy_interval": [
+        0.806392,
+        1
+      ],
+      "coverage_interval": [
+        0.171326,
+        0.390087
+      ],
+      "other": 30,
+      "other_decided": 1
+    },
+    "consensus": {
+      "eligible": 60,
+      "decisions": 9,
+      "correct": 9,
+      "wrong": 0,
+      "withheld": 51,
+      "coverage": 0.15,
+      "accuracy": 1.0,
+      "correct_share": 0.15,
+      "accuracy_interval": [
+        0.700855,
+        1
+      ],
+      "coverage_interval": [
+        0.080974,
+        0.261146
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "status": {
+      "ok": 89,
+      "input_rejected": 1
+    },
+    "matching_code": 90
+  },
+  "hi_auto": {
+    "minilm": {
+      "eligible": 60,
+      "decisions": 6,
+      "correct": 6,
+      "wrong": 0,
+      "withheld": 54,
+      "coverage": 0.1,
+      "accuracy": 1.0,
+      "correct_share": 0.1,
+      "accuracy_interval": [
+        0.609666,
+        1
+      ],
+      "coverage_interval": [
+        0.046643,
+        0.201495
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "deberta": {
+      "eligible": 60,
+      "decisions": 10,
+      "correct": 10,
+      "wrong": 0,
+      "withheld": 50,
+      "coverage": 0.16666666666666666,
+      "accuracy": 1.0,
+      "correct_share": 0.16666666666666666,
+      "accuracy_interval": [
+        0.722467,
+        1.0
+      ],
+      "coverage_interval": [
+        0.093132,
+        0.280316
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "consensus": {
+      "eligible": 60,
+      "decisions": 6,
+      "correct": 6,
+      "wrong": 0,
+      "withheld": 54,
+      "coverage": 0.1,
+      "accuracy": 1.0,
+      "correct_share": 0.1,
+      "accuracy_interval": [
+        0.609666,
+        1
+      ],
+      "coverage_interval": [
+        0.046643,
+        0.201495
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "status": {
+      "ok": 89,
+      "input_rejected": 1
+    },
+    "matching_code": 87
+  },
+  "hi_fixed": {
+    "minilm": {
+      "eligible": 60,
+      "decisions": 6,
+      "correct": 6,
+      "wrong": 0,
+      "withheld": 54,
+      "coverage": 0.1,
+      "accuracy": 1.0,
+      "correct_share": 0.1,
+      "accuracy_interval": [
+        0.609666,
+        1
+      ],
+      "coverage_interval": [
+        0.046643,
+        0.201495
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "deberta": {
+      "eligible": 60,
+      "decisions": 10,
+      "correct": 10,
+      "wrong": 0,
+      "withheld": 50,
+      "coverage": 0.16666666666666666,
+      "accuracy": 1.0,
+      "correct_share": 0.16666666666666666,
+      "accuracy_interval": [
+        0.722467,
+        1.0
+      ],
+      "coverage_interval": [
+        0.093132,
+        0.280316
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "consensus": {
+      "eligible": 60,
+      "decisions": 6,
+      "correct": 6,
+      "wrong": 0,
+      "withheld": 54,
+      "coverage": 0.1,
+      "accuracy": 1.0,
+      "correct_share": 0.1,
+      "accuracy_interval": [
+        0.609666,
+        1
+      ],
+      "coverage_interval": [
+        0.046643,
+        0.201495
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "status": {
+      "ok": 89,
+      "input_rejected": 1
+    }
+  },
+  "hi_ocr": {
+    "minilm": {
+      "eligible": 60,
+      "decisions": 6,
+      "correct": 6,
+      "wrong": 0,
+      "withheld": 54,
+      "coverage": 0.1,
+      "accuracy": 1.0,
+      "correct_share": 0.1,
+      "accuracy_interval": [
+        0.609666,
+        1
+      ],
+      "coverage_interval": [
+        0.046643,
+        0.201495
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "deberta": {
+      "eligible": 60,
+      "decisions": 8,
+      "correct": 8,
+      "wrong": 0,
+      "withheld": 52,
+      "coverage": 0.13333333333333333,
+      "accuracy": 1.0,
+      "correct_share": 0.13333333333333333,
+      "accuracy_interval": [
+        0.675592,
+        1
+      ],
+      "coverage_interval": [
+        0.069141,
+        0.241652
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "consensus": {
+      "eligible": 60,
+      "decisions": 6,
+      "correct": 6,
+      "wrong": 0,
+      "withheld": 54,
+      "coverage": 0.1,
+      "accuracy": 1.0,
+      "correct_share": 0.1,
+      "accuracy_interval": [
+        0.609666,
+        1
+      ],
+      "coverage_interval": [
+        0.046643,
+        0.201495
+      ],
+      "other": 30,
+      "other_decided": 0
+    },
+    "status": {
+      "ok": 85,
+      "input_rejected": 5
+    }
+  },
+  "lost_after_ocr": {
+    "minilm": [],
+    "deberta": [
+      1029,
+      1312
+    ],
+    "consensus": []
+  },
+  "ocr_exact": 72,
+  "ocr_devanagari_exact": 72,
+  "hi_devanagari_detected": 87,
+  "en_auto_hi_auto": {
+    "minilm": {
+      "correct_to_correct": 5,
+      "correct_to_open": 10,
+      "open_to_correct": 1,
+      "open_to_open": 44
+    },
+    "deberta": {
+      "correct_to_correct": 9,
+      "correct_to_open": 12,
+      "open_to_correct": 1,
+      "open_to_open": 38
+    },
+    "consensus": {
+      "correct_to_correct": 5,
+      "correct_to_open": 10,
+      "open_to_correct": 1,
+      "open_to_open": 44
+    }
+  },
+  "en_auto_es_auto": {
+    "minilm": {
+      "correct_to_correct": 9,
+      "correct_to_open": 6,
+      "open_to_correct": 1,
+      "open_to_open": 44
+    },
+    "deberta": {
+      "correct_to_correct": 12,
+      "correct_to_open": 9,
+      "open_to_correct": 4,
+      "open_to_open": 35
+    },
+    "consensus": {
+      "correct_to_correct": 9,
+      "correct_to_open": 6,
+      "open_to_open": 45
+    }
+  },
+  "hi_fixed_hi_ocr": {
+    "minilm": {
+      "correct_to_correct": 6,
+      "open_to_open": 54
+    },
+    "deberta": {
+      "correct_to_correct": 8,
+      "correct_to_open": 2,
+      "open_to_open": 50
+    },
+    "consensus": {
+      "correct_to_correct": 6,
+      "open_to_open": 54
+    }
+  },
+  "hi_fixed_hi_auto": {
+    "minilm": {
+      "correct_to_correct": 6,
+      "open_to_open": 54
+    },
+    "deberta": {
+      "correct_to_correct": 10,
+      "open_to_open": 50
+    },
+    "consensus": {
+      "correct_to_correct": 6,
+      "open_to_open": 54
+    }
+  }
+}

@@ -1,0 +1,7 @@
+dev_id,label,statement,passage,raw_stance,winning_score,threshold,filtered_stance,minilm
+54,Refuted,c1,external-0,refutes,0.891604,0.8,refutes,Refuted
+54,Refuted,c1,external-1,refutes,0.994693,0.8,refutes,Refuted
+54,Refuted,c1,external-2,refutes,0.760839,0.92,neutral,Refuted
+141,Refuted,c1,external-1,supports,0.957824,0.8,supports,Supported
+141,Refuted,c1,external-0,neutral,0.915412,0.8,neutral,Supported
+182,Supported,c1,external-0,refutes,0.981416,0.92,refutes,Refuted

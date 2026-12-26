@@ -37,7 +37,7 @@ Department of Electronics and Communication Engineering
 AI Explainable Fake News Detection and\\
 Verification System Using Multimodal Analysis\par}
 \vspace{4pt}
-{\centering\large\bfseries S. Zaheed \quad T. S. Rakshitha \quad P. Harika\par}
+{\centering\large\bfseries CH.Rajeswari \quad S. Zaheed \quad T. S. Rakshitha \quad P. Harika\par}
 {\centering\itshape ClaimTrace 4.0 \enspace\textperiodcentered\enspace Technical documentation and evaluation\par}
 \vspace{9pt}\hrule height .45pt\vspace{6pt}
 \sub{Project overview}
@@ -45,10 +45,10 @@ Did India's imports from China rise by 27\% between April and August 2020? One c
 
 ClaimTrace lets a reader compare a claim with the passages behind a verdict. Users can import headlines, translate claims and compare photographs with captions. Conflicting evidence calls for review.
 
-We tested the system on 500 claims from the AVeriTeC development set. Of the 427 with a clear reference verdict, ClaimTrace answered 29 when supplied with evidence. It got 24 right and five wrong. Pages 15--18 examine why so many claims went unanswered and what changed when we relaxed the decision rules.
+We tested the system on 500 claims from the AVeriTeC development set. Of the 427 with a clear reference verdict, MiniLM answered 29 when supplied with evidence. It got 24 right and five wrong. Pages 26--28 trace two OCR errors and compare three judges on news and translated sentence pairs.
 \vfill
 {\small\bfseries Outcomes for the 427 claims with a clear reference verdict\par}
-\begin{center}\fig{.88}{news_outcomes}\end{center}
+\begin{center}\fig{.73}{news_outcomes}\end{center}
 \vfill
 {\large\bfseries Contents\par}
 \smallskip\hrule height .45pt\medskip
@@ -65,22 +65,25 @@ We tested the system on 500 claims from the AVeriTeC development set. Of the 427
 \entry{10}{Sources and image comparison}
 \entry{11}{Climate claims}
 \entry{12}{Research questions}
+\entry{13}{Model implementation}
+\entry{14}{Requests and responses}
 \end{minipage}\hfill
 \begin{minipage}[t]{.475\linewidth}
 \small\setlength{\parskip}{1pt}
-\entry{13}{Model implementation}
-\entry{14}{Requests and responses}
 \entry{15}{The 500-claim evaluation}
 \entry{16}{Publisher and OCR tests}
 \entry{17}{Six decision rules}
 \entry{18}{The cost of abstaining}
-\entry{19}{Reproducing the paper}
+\entry{19}{Replaying the earlier tests}
 \entry{20}{Data files and reuse}
 \entry{21}{Offline and API review}
 \entry{22}{Offline comparison}
 \entry{23}{Languages and photos}
 \entry{24}{Input checks}
 \entry{25}{Studio and search results}
+\entry{26}{Checking a translated screenshot}
+\entry{27}{Paired language results}
+\entry{28}{Judge accuracy and replay}
 \end{minipage}
 \vspace{10pt}\hrule height .7pt
 
@@ -271,7 +274,7 @@ Score looks wrong & Check transcription, label grouping, entity, number and date
 \sub{Privacy and ethical use}
 The local server does not create a persistent claim history. Downloaded JSON and printed reports may contain personal content and URLs. Protect these files. Live imports contact the named website, and clicking a publisher link opens it in the browser. Tesseract processes screenshots locally. Discovery sends query terms to Wikipedia. Cloud review shares claims and excerpts with consent (page 21).
 \sub{Academic submission}
-The seven-page manuscript uses the IEEEtran conference class. It has not been peer reviewed. Check the author list, sources and disclosure requirements before submitting it. The file \verb|publication/AUTHOR-CHECKLIST.md| lists the decisions the research team still needs to make.
+The revised manuscript uses the IEEEtran conference class. It has not been peer reviewed. Check the author list, sources and disclosure requirements before submitting it. The file \verb|publication/AUTHOR-CHECKLIST.md| lists the decisions the research team still needs to make.
 
 Use the graph to explain why evidence supports or refutes a specific statement. For a fair presentation, show an abstention and the corrected numerical example alongside the successful examples. Do not present the SNLI score as overall fake news accuracy.
 \tip{\textbf{When reporting results.} Give both counts. For example, the app answered 29 of 427 claims with clear labels and answered 24 of those correctly. The remaining 398 still needed review.}
@@ -467,8 +470,8 @@ Abstentions under both policies & 307 & 109\\
 A claim with one supporting and one contradicting passage receives no verdict. If only the contradicting passage fails the cutoff, support remains. If both fail, the result is still Uncertain. Six climate records moved from abstention to a correct decision. The results describe a change in how the same evidence is used. No new passage was retrieved during the policy comparison.
 \newpage
 \topic{18 \quad INTERPRETATION}{The cost of withholding a verdict}
-\sub{Reading the paper alongside earlier results}
-Page 11 counts every decision on a disputed or insufficiently documented claim as a mistake. The paper sets those 129 records aside and examines the other 171 separately. This explains why the same 19 correct answers appear as 19 out of 25 in one table and 19 out of 20 in another.\par
+\sub{Reconciling earlier climate results}
+Page 11 counts every decision on a disputed or insufficiently documented claim as a mistake. Page 17 sets those 129 records aside and examines the other 171 separately. This explains why the same 19 correct answers appear as 19 out of 25 in one table and 19 out of 20 in another.\par
 \par\begingroup\small\begin{tabularx}{\linewidth}{@{}Xrr@{}}
 \toprule
 \textbf{Climate subset} & \textbf{Version 2.0} & \textbf{Version 3.0}\\\midrule
@@ -491,7 +494,7 @@ Count a correct answer as one point, an error as a loss of two points and an abs
 \end{enumerate}
 \tip{This example leaves out the time a reviewer spends on unresolved claims. A newsroom would also have to weigh the harm a false accusation could cause.}
 \newpage
-\topic{19 \quad REPLICATION}{Rebuild the paper results}
+\topic{19 \quad REPLICATION}{Rebuild the earlier comparisons}
 From the project root, run the following checks in a working copy. The default commands use saved predictions. They need Python 3.12 and its standard library only. Leave Python assertions enabled.
 \begingroup\small\begin{verbatim}
 python -m scripts.field_audit
@@ -523,7 +526,7 @@ Install a TeX distribution with IEEEtran dependencies, Times (mathptmx), Latin M
 \newpage
 \topic{20 \quad RESEARCH RECORD}{Data files, permissions and further work}
 \sub{Data dictionary}
-The \verb|publication/| folder contains the paper analysis. File names below are relative to that folder.
+The \verb|publication/| folder contains the policy analysis. File names below are relative to that folder.
 \par\begingroup\small\begin{tabularx}{\linewidth}{@{}p{.37\linewidth}X@{}}
 \toprule
 \textbf{File} & \textbf{How to use it}\\\midrule
@@ -626,4 +629,59 @@ Image origin checks embedded C2PA credentials. A separate experimental model sco
 \begin{center}\fig{.91}{retrieval}\end{center}
 We selected the first usable annotated answer per claim and merged duplicate texts. Combined ranking put the target first in 227 cases. Semantic ranking placed it within five in 340 cases. These counts measure retrieval in a closed collection. They give no estimate of verdict accuracy on new reports.
 \tip{Run \texttt{python -m scripts.retrieval\_audit datasets/dev.json} and compare the saved ranks in \texttt{evaluation/retrieval.csv}. See \texttt{docs/Studio.md} for provider settings and reproducible input checks.}
+\newpage
+\topic{26 \quad WORKED EXAMPLE}{Where a number can change}
+A reader sends a screenshot in Hindi. The supporting document is in English. Start by finding the sentence in the picture that could be proved wrong. Set the recognition language before reading the image. For a typed message the browser can already see the characters, so it offers a language estimate after a short pause.
+\begin{center}\fig{.79}{input_paths}\end{center}
+\sub{Read from left to right, then check the source}
+First compare every digit and unit with the image. In XNLI row 1029 the reader needed to distinguish a date before 2001 from a date late in that year. Tesseract rendered the final 1 as punctuation. Translation preserved the remaining three digits. No passage qualified against the altered claim. Checking a translation against an erroneous transcription would have missed the problem.
+
+Next inspect the English preview. In row 1312 the image described a 21-month estimate. OCR left only 2 months. The next step rejected a change in digits during translation. Return to the image, correct the text and save the corrected run separately. Both rows received the expected DeBERTa verdict when the original Hindi was supplied directly.
+\sub{When the accompanying image matters}
+Look for the earliest publication you can substantiate. Record its caption, photographer, date and location. A match between a frame and a description only helps identify what to inspect. A video transcript and a frame from that video share the same origin.
+\tip{In the evaluation we left OCR output unedited to measure the effect of recognition. In routine use, correct it before continuing.}
+
+\newpage
+\topic{27 \quad PAIRED EXPERIMENT}{One premise, five ways to enter a claim}
+We drew 30 validation examples per class from \href{https://doi.org/10.18653/v1/D18-1269}{XNLI (Conneau et al., 2018)}. In all five runs the premise stayed in English. The first three runs used automatic detection. The fourth specified Hindi for typed text. The fifth read the same Hindi from a clean image with a specified recognition and translation language. The sample contains 90 distinct row identifiers and 450 observations.
+\begin{center}\fig{.95}{paired_verdicts}\end{center}
+\sub{How to read the counts}
+The fractions below show correct verdicts over directional verdicts on the same 60 binary examples. The last column gives directional calls on the 30 neutral examples, in order from MiniLM to DeBERTa to dual review. A neutral premise leaves the hypothesis unresolved.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Input}&\textbf{MiniLM}&\textbf{DeBERTa}&\textbf{Dual}&\textbf{Neutral calls}\\
+\midrule
+English, automatic &15/15&21/21&15/15&0 / 3 / 0\\
+Spanish, automatic &10/10&16/16&9/9&0 / 1 / 0\\
+Hindi, automatic &6/6&10/10&6/6&0 / 0 / 0\\
+Hindi, specified &6/6&10/10&6/6&0 / 0 / 0\\
+Hindi, screenshot &6/6&8/8&6/6&0 / 0 / 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Which decisions changed?}
+Compared with English, DeBERTa lost nine correct answers and gained four in Spanish. In Hindi it lost 12 and gained one. OCR preserved eight of ten correct Hindi answers. With 52 binary cases still open, eight correct answers describe just 13.33\% of the eligible sample.
+
+Language identification matched 90 English, 90 Spanish and 87 Hindi entries. The three misses used Latin script for Hindi. Correcting the language choice did not change any verdict. OCR matched 72 of 90 strings after normalizing Unicode and spacing.
+\tip{Use the row numbers to pair outcomes. Accuracy on eight answered questions is a weak basis for predicting future performance. The test covers one font and an English premise.}
+
+\newpage
+\topic{28 \quad EVIDENCE REVIEW}{When two judges make the same mistake}
+The second model reads the same passages as the first. Agreement can screen out some model errors. It cannot fix a source that repeats a false account.
+\begin{center}\fig{.96}{judge_intervals}\end{center}
+\sub{Which result would a reader see?}
+DeBERTa answered 58 of 427 binary AVeriTeC claims. Of those, 49 agreed with the reference verdict. The chance of finding a correct answer by drawing a claim uniformly from the binary sample was therefore 49/427, or 11.48\%. The accuracy figure of 84.48\% describes the 58 decisions alone.
+
+With dual review the reader received 24 answers. Three were incorrect. The 95\% Wilson interval for accuracy among decisions runs from 69.00\% to 95.66\%. The rule removed 28 correct answers and six mistakes relative to DeBERTa. We cannot establish a superior judge from that change.
+\sub{Inspect development record 141}
+Open \verb|evaluation/offline.csv| and locate 141 in the first column. All three policies supported the claim. For the review link, open \verb|evaluation/field/claims.csv|. A headline relayed an allegation concerning a court. The inference model read the headline as confirmation and gave little weight to a diplomatic response. Ask who actually made the statement and seek the court record. Mark copied accounts as a single line of evidence.
+\sub{Rebuild the tables and figures}
+Run the following commands in a working copy with the research requirements installed. They read saved rows without downloading models.
+\begin{verbatim}
+python -m scripts.judge_audit
+python -m scripts.study_figures
+\end{verbatim}
+The first command records the denominators, Wilson intervals, shared errors and paired transitions in \verb|evaluation/judge_audit.json|. The second draws the three figures. For a new model run, see \verb|publication/Paired-study.md| for data revisions, font, OCR settings and commands.
+\tip{The news replay supplies annotated answers. The paired study measures sentence inference. Neither measures performance on unrestricted multilingual web searches.}
 \end{document}

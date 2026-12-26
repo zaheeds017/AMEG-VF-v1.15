@@ -42,6 +42,8 @@ Stop the server. On Windows run **INSTALL_MULTIMODAL.bat** and then **START_WIND
 
 The language check used two statements in 16 languages. Of 32 results, 27 matched and five were uncertain. All three photos ranked highest with the matching caption. These small checks do not establish multilingual news accuracy. The benchmark below used English claims.
 
+A [paired study](publication/Paired-study.md) held the English evidence fixed across five input conditions for 90 XNLI examples. DeBERTa answered 21 of the 60 binary cases in English, 16 in Spanish, 10 in Hindi and eight after Hindi OCR. Two errors in reading numbers removed correct verdicts. See [all 450 observations](evaluation/paired_inputs.csv) and [the summary](evaluation/judge_audit.json).
+
 ![ClaimTrace results for sample claims](outputs/results.png)
 
 ## Verification options
@@ -70,7 +72,7 @@ The two classifiers agreed on three wrong answers. DeBERTa returned the most cor
 
 ## Publication companion
 
-The seven-page conference draft in paper/ClaimTrace.pdf compares six policies using the same retained passages for each input. The 25-page technical guide in docs/Guide.pdf covers operation, evaluation and replay. See publication/README.md for checks that use only the saved rows. The manuscript uses the IEEEtran conference template. Its preparation involved AI assistance. Read publication/AUTHOR-CHECKLIST.md before any submission.
+The [IEEE-format draft](paper/ClaimTrace.pdf) and [editable Word version](paper/ClaimTrace.docx) trace news verdicts and two OCR failures. The [technical guide](docs/Guide.pdf) covers operation and evaluation. Pages 26–28 explain the paired experiment and judge accuracy. See publication/README.md for checks that use only the saved rows. The manuscript uses the IEEEtran conference template. Its preparation involved AI assistance. Read publication/AUTHOR-CHECKLIST.md before any submission.
 
 The new analysis uses 427 binary AVeriTeC labels and 171 binary CLIMATE-FEVER labels. It separately counts decisions on the 73 and 129 ambiguous records. The earlier climate results below use all 300 records. The difference in denominator explains why both 19/20 and 19/25 describe the same 3.0 outputs.
 

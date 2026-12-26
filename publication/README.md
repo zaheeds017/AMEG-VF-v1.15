@@ -1,6 +1,6 @@
 # ClaimTrace research companion
 
-The manuscript is **AI Explainable Fake News Detection and Verification System Using Multimodal Analysis**. The experiment compares six rules on the same model outputs within each dataset. The study is exploratory. It does not establish a universally optimal threshold.
+The manuscript is **AI Explainable Fake News Detection and Verification System Using Multimodal Analysis**. See [the paired experiment](Paired-study.md) for both tables, the three figures and model replay instructions. The earlier six-rule analysis is retained below for the technical guide. The study is exploratory. It does not establish a universally optimal threshold.
 
 ## Review saved outcomes without model downloads
 
@@ -11,13 +11,13 @@ Extract the research archive and open a terminal inside ClaimTrace. Use a workin
     python -m scripts.policy_climate
     python -m scripts.publication_results --check-only
 
-The 500 development JSON indices in policies.csv correspond to evaluation/field/claims.csv. The 300 climate identifiers in climate_policies.csv correspond to evaluation/upgrade.csv. The six columns are raw (winning pair label), guards (contextual checks), fixed80, fixed92, fixed97 and adaptive (application behavior). Exact-copy suppression, conflicting directions and segmentation handling remain common within each collection. The 12-row table in the paper uses the binary-label counts from statistics.json and climate_statistics.json. The field named ambiguous_called supplies U. Coverage and conditional accuracy use different denominators. Transitions compare each alternative against adaptive on the same rows. The climate claims with unresolved reference labels are outside the binary subset.
+The 500 development JSON indices in policies.csv correspond to evaluation/field/claims.csv. The 300 climate identifiers in climate_policies.csv correspond to evaluation/upgrade.csv. The six columns are raw (winning pair label), guards (contextual checks), fixed80, fixed92, fixed97 and adaptive (application behavior). Exact-copy suppression, conflicting directions and segmentation handling remain common within each collection. The earlier policy comparison uses the binary-label counts from statistics.json and climate_statistics.json. The field named ambiguous_called supplies U. Coverage and conditional accuracy use different denominators. Transitions compare each alternative against adaptive on the same rows. The climate claims with unresolved reference labels are outside the binary subset.
 
-For a GitHub checkout, run `python model_setup.py` from the project root before a fresh model replay. The offline audit commands above use saved rows and do not require model downloads. To regenerate the paper plot from the rows, install matplotlib 3.10.8 and run python -m scripts.publication_results without --check-only after the commands above. For a fresh model replay, use the full project and the procedure on page 19 of docs/Guide.pdf. The original datasets require separate download under their terms. See THIRD_PARTY.md for original licenses and noncommercial research terms. Raw benchmark downloads stay outside version control.
+For a GitHub checkout, run `python model_setup.py` from the project root before a fresh model replay. The offline audit commands above use saved rows and do not require model downloads. To regenerate the earlier policy plot from the rows, install matplotlib 3.10.8 and run python -m scripts.publication_results without --check-only after the commands above. For a fresh model replay, use the full project and the procedure on page 19 of docs/Guide.pdf. The original datasets require separate download under their terms. See THIRD_PARTY.md for original licenses and noncommercial research terms. Raw benchmark downloads stay outside version control.
 
 ## Compile editable sources
 
-The review package and full project use paper/ClaimTrace.tex and docs/Guide.tex with sibling folders. In each folder run pdflatex twice on the named file. The separate Overleaf ZIP is an independent paper project, with main.tex, IEEEtran.cls and five vector figures. Upload that ZIP directly to a new Overleaf project or run pdflatex main.tex twice in its root.
+The review package and full project use paper/ClaimTrace.tex and docs/Guide.tex with sibling folders. In each folder run pdflatex twice on the named file. The separate Overleaf ZIP is an independent paper project, with main.tex, IEEEtran.cls and three vector figures. Upload that ZIP directly to a new Overleaf project or run pdflatex main.tex twice in its root.
 
 ## Source and data trail
 

@@ -27,240 +27,155 @@ Vemu Institute of Technology}
 Vemu Institute of Technology}}
 \maketitle
 \begin{abstract}
-A news verifier can avoid mistakes by withholding judgments. How many correct answers does it withhold at the same time? We study this trade-off in ClaimTrace, a CPU-based prototype that compares English claims with passages and exposes the evidence behind each verdict. We replay six decision policies on identical retrieved passages for each claim. Of the 500 AVeriTeC development claims, 427 have a supported or refuted reference label. With annotated answers supplied, the highest-scoring inference label produced 100 correct and 20 incorrect claim decisions. Adding context checks and relevance-dependent cutoffs retained 24 correct and five incorrect decisions. Coverage fell from 28.10\% to 6.79\%, while accuracy among decisions changed from 83.33\% to 82.76\%. The two policies agreed on every decision the latter retained. On 171 binary cases in a separate CLIMATE-FEVER sample, filtering raised accuracy among decisions from 62.50\% to 95.00\% while reducing coverage from 32.75\% to 11.70\%. In a separate offline replay, DeBERTa issued 58 verdicts on 427 news claims and got 49 right. Requiring both models to agree left 24 decisions, including three shared errors. We also examine translation errors and test a separate image--caption comparison on three photographs.
+The same trade figure can appear in two headlines, one reporting a rise and the other a fall. A verifier must recover the wording and decide which account the source supports. We study two points at which ClaimTrace can lose a correct answer. The first is the choice of a local inference model. The second is the conversion of a claim from text or an image into English. With annotated answers supplied for 500 AVeriTeC development items, DeBERTa returned a verdict on 58 of 427 claims with binary labels and classified 49 correctly. Requiring agreement with MiniLM removed six errors along with 28 correct decisions. Both models accepted a report of an allegation as evidence for the allegation itself. In a separate paired experiment we held the English premise fixed for 90 XNLI items and varied the language and input medium of the hypothesis. Of 60 binary pairs, DeBERTa answered 21 in English, 16 in Spanish, 10 in typed Hindi and eight after Hindi OCR. It made three directional calls on the 30 neutral English pairs. The small number of decisions limits what can be inferred from accuracy alone. We release paired outcomes so readers can trace what changed for each claim.
 \end{abstract}
 \begin{IEEEkeywords}
-automated fact-checking, selective classification, natural language inference, misinformation, evidence retrieval
+fact verification, multilingual inference, optical character recognition, evidence retrieval, selective classification
 \end{IEEEkeywords}
 
 \section{Introduction}
-A search for a trade statistic can find the right document and still lead to the wrong verdict. In AVeriTeC development record 54 \cite{averitec}, a claim puts the growth in Indian imports of Chinese goods at 27\% for April--August 2020. The annotated answer gives a 27.63\% decline. The decisive difference is the direction of change. A reviewer needs to see both statements to spot it.
-
-Systems that compare claims with passages face two distinct failure modes. They may identify apparently relevant evidence and infer the wrong relationship. They may also withhold a conclusion when the available evidence would have allowed a correct answer. The second failure is easy to overlook if a system reports accuracy only on the claims it decides. In a review queue, every unresolved item still requires attention.
-
-We investigate this trade-off using ClaimTrace, a local research prototype that evaluates evidence in English. Its text classifier provides a separate linguistic signal. The verifier assigns a stance to each eligible passage and records which sources contributed to the outcome. A user can start with typed text, a headline URL or an image transcript.
-
-We address three questions. First, how many claims reach inference when a small offline library or curated evidence is available? Second, when a decision rule removes errors, how many correct decisions disappear with them? Third, does the relationship persist across collections with different evidence formats?
-
-Our contribution is a paired analysis of six policies applied to the same evidence within each collection. We record row-level decisions in the accompanying research package, distinguish claims with a clear reference verdict from ambiguous cases, and examine individual transitions between a decision and abstention. We also report independent input tests so readers can distinguish successful transcription or link discovery from verification.
+A reader receives a screenshot of a headline and wants to know whether imports rose by 27\%. In one of the cases we examined, the relevant trade figures show a fall of 27.63\%. Searching for the country names, the dates and the percentage is a useful first step. Reading the comparison in the right direction settles the question. A second article carrying the original headline might match the search terms equally well.
+The example comes from the development split of AVeriTeC \cite{averitec}. It illustrates a practical difficulty with asking a model to judge the truth of a message. Different parts of the system answer different questions. Can we read the words in the message? Can we locate a passage about the same transaction? Does the author of that passage endorse what the message says? A final label hides these distinctions.
+We examine ClaimTrace 4.0, a prototype designed for a reader who can inspect the source and revise a transcription. Our first question concerns the cost of asking a second inference model to confirm a verdict. We count the correct decisions lost for each error avoided and return to the passages behind a shared error. Our second question concerns a change in the input. When the same underlying hypothesis arrives in English, Spanish or Hindi, which decisions survive? A second Hindi comparison adds optical character recognition (OCR) while keeping the specified language constant.
+We separate these questions because the available data support different claims. The news experiment contains naturally occurring claims with human-selected answers. The language experiment supplies an English premise for each translated hypothesis. In both, the system has a substantial advantage over a reader starting with a forwarded message and no source. A separate library-only run shows what happens when the annotated answers are unavailable.
 
 \section{Related Work}
-\subsection{From classification to evidence}
-Zeng \emph{et al.} distinguish finding a claim, matching it to prior checks and assessing its validity \cite{survey}. The distinction matters when choosing a benchmark. LIAR assigns political statements one of six ratings \cite{liar}. A classifier can predict a rating from the wording alone. FEVER asks whether Wikipedia evidence supports or refutes a statement and allows a third outcome when the evidence falls short \cite{fever}. CLIMATE-FEVER applies this approach to claims about climate change \cite{cf}.
+Fact-checking systems typically separate the selection of claims, the search for evidence and the assessment of that evidence \cite{survey}. FEVER ties a label to sentences in Wikipedia \cite{fever}. AVeriTeC includes questions and answers collected for real-world claims, where resolving one assertion can require several pieces of information. Its shared task evaluates evidence as well as verdicts \cite{sharedtwo}. Our replay uses answers from the annotations, so a comparison with shared-task leaderboard scores would be misleading.
+X-Fact collects claims from multilingual fact-checking sites \cite{xfact}. It would be a useful test of differences between publishers and regions. Here we need repeated observations of the same proposition. XNLI provides parallel hypotheses with entailment, contradiction and neutral labels \cite{xnli}. Holding the premise in English lets us study the entire path from a translated hypothesis to a verdict, including any change in which words match the premise.
+An image introduces a further ambiguity. A photograph may be genuine and still appear with a false description of when or where it was taken. NewsCLIPpings examines this kind of mismatch \cite{newsclip}. We therefore distinguish reading a sentence from pixels, comparing a picture with a caption and checking the event described in that caption.
+Our evaluation follows the idea of selective classification \cite{selective}. A system may decline to answer. A higher success rate among the survivors has practical value only if we also know which cases were lost. We preserve a common item identifier across conditions to make those losses visible.
 
-AVeriTeC includes questions and answers that connect real claims to material on the web \cite{averitec}. The 2024 shared task evaluated the retrieval of evidence and prediction of verdicts \cite{shared}. The 2025 edition emphasized open weights, reproducibility and efficient inference under resource constraints \cite{sharedtwo}. Our experiments supply evidence to isolate the effect of the decision rule. They use custom metrics and cannot be ranked against official shared-task scores.
-
-\subsection{Selective prediction}
-Geifman and El-Yaniv \cite{selective} examine how often a classifier can answer while keeping its error rate below a chosen bound. ClaimTrace uses heuristic cutoffs with no such guarantee. Even when the final output is identical, the reason for abstaining matters. Lowering a cutoff may admit a previously rejected passage, but it cannot help a claim for which retrieval found nothing. We therefore count retrieval failures separately and track individual decisions as the policy changes.
-
+\section{From a Message to a Verdict}
+\subsection{Recovering the statement}
+Figure~\ref{fig:input} shows where the reader intervenes. For an article URL or a PDF with selectable text, the reader can isolate the sentence at issue. A screenshot takes a different route. The reader specifies the OCR language, inspects the text returned by Tesseract and can correct it before submitting the claim. This choice matters even when automatic language identification is enabled for typed text. The recognizer must decide how to read the pixels before a text detector has words to examine.
 \begin{figure}[t]
-\centering\includegraphics[width=.98\linewidth]{architecture.pdf}
-\caption{ClaimTrace processing paths. Users see a language score alongside the verdict. The verifier derives its verdict from the selected passages.}
-\label{fig:arch}
+\centering\includegraphics[width=\columnwidth]{input_paths.pdf}
+\caption{The reader checks the wording before verification. A photo can provide text through OCR and visual context through a separate comparison. Only the text enters the passage decision.}
+\label{fig:input}
 \end{figure}
-\section{System Design}
-\subsection{Inputs and provenance}
-Figure~\ref{fig:arch} shows the data flow. A FastAPI service accepts up to eight statements, reviewed optical character recognition (OCR) output from Tesseract, or headlines from supported public sites. Saved pages and English Wikipedia introductions have separate import paths. When provided, the application preserves input URLs and excludes matching reference URLs after host and path normalization. Syndicated copies may remain.
-
-The library contains 177 country-capital summaries \cite{geo} and 35 excerpts from 16 pages, primarily NASA science references, plus material from ISRO and the US National Archives \cite{mars,isro,archives}. Users can narrow retrieval to one saved page, paste independent excerpts or request a Wikipedia introduction. A passage can be unreliable even if it strongly supports a statement. The application makes this dependence visible by presenting the passage alongside its decision.
-
-\subsection{Independent screening model}
-We lowercase text and construct unigram and bigram features that occur in at least three training documents. Sublinear term frequency, smoothed inverse document frequency and unit length normalization produce a 14,898-dimensional representation $x$. Logistic regression with $L_2$ regularization and $C=1$ estimates an upper-label score
+For audio and video, Whisper Tiny \cite{whisper} supplies an editable transcript. A clip of up to one minute can also yield three frames for inspection. We use CLIP ViT-B/32 \cite{clip} to compare a picture with a caption. Similarity measures how closely their representations align. An image of a crowd, for example, could fit descriptions of several different rallies. Neither the similarity value, the credentials check nor the experimental portrait score contributes a vote.
+\subsection{Language identification and translation}
+As the reader types, the interface waits 320 ms after an edit before requesting a local language estimate. The primary detector uses fastText \cite{ft}, with a fallback to langdetect. The reader can override the result. One choice applies to the claim batch. A short line of Latin characters can be ambiguous, particularly when a writer spells Hindi words phonetically.
+ClaimTrace uses the quantized distilled 600M version of NLLB-200 \cite{nllb} to translate non-English inputs into English. It retains both versions of the claim. A pasted reference may have a different source language. A check on groups of digits can flag a changed number, but it cannot tell whether a translation preserves a unit, a comparison or a negation. For the trade example, a useful review would underline the verb, identify the two periods and confirm which period supplies the baseline.
+\subsection{Selecting passages}
+After splitting statements, we count shared content terms between the claim and a candidate passage. Let $m$ be the size of the intersection and $c$ and $p$ the respective set sizes. The lexical score gives more weight to how much of the claim the passage covers.
 \begin{equation}
-p_U(x)=(1+\exp[-(w^\top x+b)])^{-1}.
+r=0.85m/\max(1,c)+0.15m/\max(1,p).
 \end{equation}
-The interface shows $1-p_U$ and influential terms. It reports an unscored result when no vocabulary terms match. All 1,283 test predictions from the exported implementation agreed with those of the training library.
+The local library uses topic and overlap filters before reranking. Pasted passages bypass the initial library filter. Up to 14 candidates receive a second score $s$, the cosine similarity of their MiniLM sentence embeddings \cite{semantic}. We order candidates by $0.4r+0.6s$. A pair needs at least two shared terms and $r\geq0.19$, or a cosine score of at least 0.72. At most six passages proceed. Related headlines offer leads for the reader and cannot settle the claim.
+\subsection{Judging the relation}
+Each retained passage serves as the premise and the claim as the hypothesis. We compare a MiniLM cross-encoder \cite{model,minilm} with a DeBERTa-v3 model trained on several inference datasets \cite{deberta}. The MiniLM cutoff for a directional prediction is 0.80 when $r\geq0.65$, 0.92 when $0.40\leq r<0.65$ and 0.97 otherwise. DeBERTa uses 0.80. These are operating choices. A model score of 0.98 does not establish a 98\% chance that the news is true.
+The context checks address mismatched entities and dates, weak overlap and missing quantities. An exact copy of the supplied claim cannot support itself. A narrow rule can resolve certain disagreements about counts. A qualifying direction without opposition produces Supported or Refuted. Conflicting directions and lack of evidence both lead to Uncertain. The reader needs to see which of these occurred to decide whether to investigate a disagreement or look for another source.
+Dual review requires both models to select the same direction on the same passage and clear their respective cutoffs. A count rule alone cannot supply a second vote. Opposing stances across the two sets of passages also block a verdict. A separate option checks for corroboration across distinct domains after screening similar text. Two domains may still carry the same wire story. The annotated-answer experiment omits this option because the replay passes plain text to the models.
+Gemini, OpenAI or Anthropic can veto a local verdict. The reviewer must return a matching verdict, an evidence identifier and a quotation of 8 to 400 characters found in that passage. A quotation can be accurate yet irrelevant to the question. Simulated replies tested the interface only. Cloud accuracy remains unmeasured.
 
-\subsection{Retrieval and stance}
-A sentence splitter identifies candidate statements. A dictionary identifies known topics. For saved passages, the first matching topic narrows retrieval. We collapse passages with identical lowercase whitespace-normalized text. Let $C$ and $P$ denote normalized content-term sets for a claim and passage, with $m=|C\cap P|$. Local library candidates must satisfy $m\geq2$ and $m/|C|\geq0.42$. Their score is
-\begin{equation}
-r=0.85\,m/\max(1,|C|)+0.15\,m/\max(1,|P|).
-\end{equation}
-We rerank up to 14 candidates by $0.4r+0.6s$, where $s$ is cosine similarity between mean-pooled MiniLM sentence embeddings \cite{semantic}. User and online candidates bypass the initial local overlap filter. After reranking we require either two shared terms with $r\geq0.19$ or $s\geq0.72$. We keep at most six passages. For all sources except pasted references, we discard candidates scoring below 80\% of the highest remaining combined score. Context checks can downgrade a passage for mismatched names or dates, missing quantities, or weak agreement between the two retrieval signals.
-
-The quantized MiniLM cross-encoder \cite{model,minilm} takes the passage as premise and the claim as hypothesis. Its three outputs correspond to contradiction, entailment and neutrality. After softmax, the leading directional class must meet a threshold
-\begin{equation}
-\tau(r)=\begin{cases}0.80 & r\geq0.65,\\0.92 & 0.40\leq r<0.65,\\0.97 & r<0.40.\end{cases}
-\end{equation}
-These values are heuristic. We first defer pairs with mismatched years, months or named subjects. The exact-count exception described below follows this check. We suppress remaining pairs with $s<0.60$ and $r<0.55$. A support prediction also fails if the passage omits a claimed quantity or uses a selected hedge such as \emph{alleged}. For every other pair we keep a directional winner only if it reaches $\tau$. No probability calibration is claimed. Support alone yields Supported, contradiction alone yields Refuted, and either conflict or absence of a qualifying direction yields Uncertain. Questions are deferred. A limited rule for exact counts can override inference when the same subject and count noun have different values. A stricter option requires two agreeing cited domains. Domains are a rough proxy for independent sources. Pasted citations are supplied by the user.
-
-\subsection{Live discovery and image comparison}
-An optional mode queries English Wikipedia using claim keywords and retrieves page introductions. Recent items from Alt News, Full Fact and FactCheck.org appear as related reading. These titles do not vote on the claim. Separately, the image comparison tool reports byte equality and the Hamming distance between 256 horizontal grayscale comparisons on a $17\times16$ grid. This helps identify similar layouts without making an authenticity judgment.
-
-\subsection{Explanation graph}
-The graph records input, claim, topic, source, passage and verdict nodes. A passage may link to different claims with different stances. Figure~\ref{fig:trace} illustrates two paths through a common reference page. Repeated mentions do not increase a vote count. The JSON export preserves the directed edges and per-claim inference outputs.
-
-\begin{figure}[t]
-\centering\includegraphics[width=.86\linewidth]{trace.pdf}
-\caption{Two claims checked against NASA Mars facts \cite{mars}. The diagram paraphrases the passages and omits input and topic nodes.}
-\label{fig:trace}
-\end{figure}
 \section{Experimental Design}
-\subsection{Claim-level study}
-Our primary dataset is the public development split of AVeriTeC \cite{averitec}. Its 500 claims, dated 2020, include social posts and statements attributed to public figures. We ran the application once with its saved library and separately with annotated answers. In the latter condition, we took the first six distinct nonempty answers in dataset order, normalized whitespace, truncated each to 990 characters, discarded unanswerable entries and substituted the explanation for a bare Boolean answer. We omitted the corresponding questions, reviewer justifications, verdicts, speaker names and metadata fields from the inputs. An answer can itself contain a reviewer interpretation. Conversely, an answer can lose meaning when its question is removed. This experiment measures performance given a particular representation of human-curated evidence.
-
-We used one observation per original record. The app divided 40 records into multiple statements. We issued a record-level decision only when every statement produced the same directional label. A mixed result, including one uncertain statement, led to abstention. We repeated the analysis on records with a single statement as a sensitivity check.
-
-We scored 122 supported and 305 refuted claims as binary cases. We report separately how many of the 38 conflicting or selectively presented claims and the 35 insufficient-evidence cases attracted a directional verdict. A decision on an ambiguous claim may conceal an unresolved issue. An abstention on such a claim does not show that the system recognized the reason for the ambiguity.
-
-\subsection{Metrics and comparison policies}
-Let $N$ be the number of binary cases, $D$ the number receiving a directional verdict and $K$ the number answered correctly. We report
+\subsection{Real claims and supplied answers}
+We used all 500 AVeriTeC development records. The primary comparison includes 122 supported and 305 refuted claims. We count directional decisions separately on the 38 conflicting or selectively presented claims and the 35 with insufficient evidence. A rule that always guessed Refuted on the binary subset would get 305 of 427 right (71.43\%) while answering every case. This gives a sense of class imbalance. The model policies answer different subsets.
+For each record we took up to six distinct usable answers in annotation order. We substituted the explanation for a Boolean answer, omitted unanswerable entries and limited each passage to 990 characters. The input excluded the reference verdict and question text. All models saw the same retained passages for a given statement. If the splitter produced several statements, a record received a directional decision only when every statement returned that direction.
+We also examined two points earlier in the process. First we ran the local reference collection alone. Second we placed the first usable annotated answer from each record into a common pool, leaving 496 unique texts. We measured the rank of the designated answer for each of the 500 queries, using the mean position for ties. Another passage might also answer the question, so the rank measures recovery of a particular text.
+\subsection{Paired language and screenshot conditions}
+We sampled 30 rows per label without replacement from the 2,490 XNLI validation rows, using a fixed seed of 401. Each row supplied one English premise. The English, Spanish and Hindi hypotheses went through automatic language selection. A fourth run specified Hindi for the typed hypothesis. A fifth run rendered that same Hindi string in black on a white 1,500-pixel-wide image using 46-pixel Noto Sans Devanagari. Tesseract read the image in Hindi mode. We passed its output directly to the Hindi translation path without manual correction.
+Specifying Hindi in the last two runs isolates the extra OCR step. We kept Latin-script entries in the Hindi field and counted an input failure as a withheld decision. For transcription agreement we normalized Unicode to NFC and collapsed whitespace. Punctuation differences still counted as errors. One row contributes five observations, so the unit of comparison remains the row. A change from English to Hindi includes differences in the dataset translation, automatic identification, machine translation, retrieval and inference.
+\subsection{Denominators}
+Entailment corresponds to Supported and contradiction to Refuted. For each condition let $N$ be the number of binary references, $D$ the number receiving a directional answer and $K$ the number of correct answers. We report
 \begin{equation}
- C = D/N,\qquad A = K/D,\qquad Y = K/N.
+\mathrm{coverage}=D/N,\qquad \mathrm{accuracy}_{\mathrm{decided}}=K/D.
 \end{equation}
-Here $C$ measures coverage, $A$ measures accuracy among decisions and $Y$ gives the share of all binary claims answered correctly. When $D=0$, $A$ is undefined. For $D>0$, $Y=CA$. We report 95\% Wilson intervals \cite{wilson} for proportions. Related claims may be dependent, so the intervals describe sampling uncertainty under a simplifying independence assumption.
-
-After the initial application evaluation, we replayed six policies on the same retained pairs. The first uses the highest scoring natural language inference (NLI) label, including neutral. The second applies the contextual checks and exact-count rule without a score cutoff. Three alternatives retain these checks with a fixed cutoff of 0.80, 0.92 or 0.97. The last uses the application's relevance-dependent threshold. All policies share retrieval, the rejection of unattributed identical input, conflict resolution and record aggregation. We retained all policy outcomes, including unfavorable ones. These comparisons are exploratory. We did not train a new model, select a threshold for deployment or use the hidden test split.
-
-\subsection{Secondary evaluations}
-We examined an archived comparison on CLIMATE-FEVER \cite{cf}. A sample of 200 claims guided earlier development. We drew a disjoint sample of 300 from the remaining records using seed 301 after sorting by claim identifier. Each had five supplied evidence sentences. Both releases counted 12 split inputs and one rejected input as abstentions. For comparison with AVeriTeC, we separate 171 binary labels from 129 disputed or insufficient-evidence cases. The archived version 2.0 predictions are a release comparison. Multiple changes between releases prevent attribution to one feature.
-
-For the text screen, we grouped LIAR's pants-fire, false and barely-true as lower, and half-true, mostly-true and true as upper \cite{liar}. We fit on 10,269 statements using the original split. Four test statements also occur verbatim in training. For the NLI component, we used 9,824 labeled Stanford Natural Language Inference (SNLI) test pairs \cite{snli}, excluding 176 without a consensus label. Both component evaluations use accuracy and the unweighted mean of class F1 scores.
-
-\subsection{Input and discovery checks}
-We selected the first four items from each of three publisher feed snapshots. We compared URL imports to the corresponding titles. For OCR, Chromium rendered the first visible headline using publisher HTML and available same-host styles with scripts disabled. We also rendered each title at desktop width (1,000 pixels), mobile width (390 pixels) and compressed mobile width (260 pixels). We compared case-folded alphanumeric tokens. Word error rate equals total insertions, substitutions and deletions divided by the number of reference words.
-
-To test discovery, we took two stories from the start of each feed and submitted a paraphrase of each claim without its URL. We inspected the rank of the target URL and the final verdict. Because we sampled targets from the feeds the app queried, this is a favorable integration test.
-\subsection{Implementation and reproducibility}
-We used Python 3.12 on Linux x86-64 with quantized ONNX Runtime 1.23.2 CPU inference. We capped each sentence embedding input at 256 tokens. The cross-encoder accepted up to 384 tokens for the claim and passage together. Both use the published AVX2 quantizations. The replay reads the saved climate identifiers and the complete AVeriTeC development JSON after checksum validation. It computes the retained passages and model scores once per input and applies all six policies to that common representation. The adaptive policy reproduced all 800 archived record outcomes. This agreement checks implementation consistency. The source labels remain an external assumption.
-
-\subsection{Offline and cloud review in version 3.1}
-We ran a separate comparison on the same AVeriTeC passages. We kept the MiniLM sentence encoder and replaced the stance classifier with a quantized DeBERTa-v3 model trained on MNLI, FEVER and ANLI \cite{deberta}. It uses a 384-token pair limit and a fixed 0.80 cutoff with the same context and count checks. A third policy requires both models to clear their respective thresholds on the same passage. A conflicting direction from either model blocks a verdict. An exact count rule alone cannot establish agreement. We held the retrieval results fixed, so a change in outcome reflects the classifier and decision rule together.
-
-Separately, users can request a second reading from Gemini, OpenAI or Anthropic. Only locally decided claims are eligible. The response must agree with the local label, identify a matching passage and quote it verbatim. A missing, conflicting or invalid response leads to abstention. We checked the integration with simulated responses. All accuracy results in this paper use offline inference.
-
-\subsection{Multilingual and visual inputs}
-Version 3.2 translates short claims and user-supplied passages to English with a quantized, distilled NLLB-200 model \cite{nllb}. Version 4.0 also detects the language of typed claims locally with fastText \cite{ft}. Users can override the prediction. They can compare the original and translated text before interpreting a verdict. We checked two statements in each of 16 languages, including an English control. The local library supports the statement that New Delhi is the capital of India and contradicts the statement that Mars has rings. We recorded the English wording and final label for each input.
-
-For photographs we compared the CLIP ViT-B/32 image embedding with the text embedding of each candidate caption \cite{clip}. We used a centered square crop resized to 224 pixels per side. We ranked three fixed captions by cosine similarity for each of three scikit-image sample photographs. This comparison has no vote in the evidence decision.
-
-\subsection{Retrieval from a shared collection}
-In a separate experiment we used the first usable answer for each of the 500 AVeriTeC development records. For Boolean answers we used the accompanying explanation. Collapsing identical strings left 496 candidates. For each claim the target was its own selected answer. We compared keyword overlap, cosine similarity of MiniLM embeddings and a weighted sum with weights 0.4 and 0.6, respectively. Keyword overlap weights query coverage by 0.85 and passage coverage by 0.15. Equal scores received the average rank. This experiment tests whether an annotated answer can be located before inference. Other passages may also be relevant.
+We also report $K/N$ to show how often a reader obtains a correct answer on the full binary set. Neutral examples stay outside these ratios. A directional call on one of them is reported separately. We use 95\% Wilson intervals \cite{wilson} for individual proportions as a guide to sampling uncertainty. These intervals do not account for shared sources or establish a ranking between paired policies.
 
 \section{Results}
-\subsection{Evidence availability}
-With its local library, ClaimTrace returned Uncertain on all 500 AVeriTeC records. This result is consistent with the limited subject coverage of the library. With supplied answers, the 500 records produced 560 statements and 559 retained statement--passage pairs. There was no retained pair for 171 records. This includes 139 of 427 binary cases. Of the remaining 288 binary cases, the adaptive policy withheld 259 decisions and issued 29. Even perfect classification of the retained pairs could not have resolved the 139 cases that never reached inference without changing retrieval.
-
-\begin{figure*}[t]
-\centering\includegraphics[width=.93\textwidth]{policy_intervals.pdf}
-\caption{Coverage and accuracy among decisions on binary reference labels. Each point marks a sample proportion. The line through it spans the corresponding 95\% Wilson interval. Each row reuses the same retrieved pairs within a collection. The panels have different horizontal scales.}
-\label{fig:policies}
-\end{figure*}
+\subsection{Finding the evidence}
+With the local reference library alone, all 500 news claims remained unresolved. The collection includes country capitals and a small set of reference excerpts. It rarely addresses the events in the sample. A change in the inference model cannot recover evidence that the library lacks.
+In the common pool, lexical ranking placed the designated answer first 155 times. Semantic ranking did so 224 times and the weighted combination 227 times. The small net gain hides 37 changes. Both methods placed the answer first on 207 claims. The combination gained 20 first positions and lost 17. At rank five the order reversed slightly, with 340 hits for semantic ranking and 338 for the combination. The value of the extra lexical term therefore depends on how many passages a reader can inspect.
+\subsection{Changing the judge}
+Table~\ref{tab:news} gives the counts for the supplied answers. DeBERTa returned a correct decision on 49 of 427 eligible claims (11.48\%). Restricting attention to its 58 decisions gives 84.48\%. These figures describe the experiences of two different readers. One begins with an arbitrary claim from the sample. The other has already seen that the system is willing to answer.
 \begin{table}[t]
-\caption{Effect of the decision rule on each collection}
-\label{tab:policies}
+\caption{Outcomes on 427 binary AVeriTeC claims}
+\label{tab:news}
 \centering\small
-\begin{tabular}{@{}lrrrrrr@{}}
+\begin{tabular}{lrrrrr}
 \toprule
-Policy & Right & Wrong & $C$ (\%) & $A$ (\%) & $Y$ (\%) & $U$ \\\midrule
-\multicolumn{7}{l}{\emph{AVeriTeC, 427 binary and 73 ambiguous claims}}\\
-NLI winner&100&20&28.10&83.33&23.42&15\\
-Checks only&58&10&15.93&85.29&13.58&9\\
-Fixed 0.80&38&8&10.77&82.61&8.90&3\\
-Fixed 0.92&25&6&7.26&80.65&5.85&3\\
-Fixed 0.97&13&4&3.98&76.47&3.04&3\\
-Adaptive&24&5&6.79&82.76&5.62&2\\\midrule
-\multicolumn{7}{l}{\emph{CLIMATE-FEVER, 171 binary and 129 ambiguous claims}}\\
-NLI winner&35&21&32.75&62.50&20.47&31\\
-Checks only&21&12&19.30&63.64&12.28&9\\
-Fixed 0.80&20&7&15.79&74.07&11.70&6\\
-Fixed 0.92&16&5&12.28&76.19&9.36&5\\
-Fixed 0.97&13&0&7.60&100.00&7.60&4\\
-Adaptive&19&1&11.70&95.00&11.11&5\\\bottomrule
+Policy & Right & Wrong & Open & Coverage & Accuracy \\
+\midrule
+MiniLM & 24 & 5 & 398 & 6.79\% & 82.76\% \\
+DeBERTa & 49 & 9 & 369 & 13.58\% & 84.48\% \\
+Dual review & 21 & 3 & 403 & 5.62\% & 87.50\% \\
+\bottomrule
 \end{tabular}
-\par\smallskip
-\parbox{\columnwidth}{\footnotesize Right and wrong refer to binary cases. $U$ counts decisions on ambiguous cases and is excluded from $C$, $A$ and $Y$.}
 \end{table}
-
-\subsection{Paired policy comparisons}
-Table~\ref{tab:policies} and Fig.~\ref{fig:policies} show that stricter filtering reduced coverage in both datasets. On AVeriTeC, the NLI winner correctly answered 100 binary cases and incorrectly answered 20. The adaptive policy made no new decisions. It retained 24 correct and five incorrect decisions and abstained on the other 91 previously answered cases. It therefore removed about five correct answers per avoided error. Accuracy among decisions changed by $-0.57$ percentage points. The 95\% Wilson intervals span 65.45\%--92.40\% for accuracy on the 29 decisions and 4.77\%--9.58\% for coverage across all 427 cases.
-
-The closest fixed policy by observed coverage was 0.92. Relative to that policy, the adaptive rule withheld four correct and one incorrect decision and added three correct decisions. Differences of this size among small, overlapping groups cannot establish a reliable advantage. The 0.97 cutoff had the lowest accuracy among decisions on AVeriTeC despite being the strictest cutoff.
-
-On CLIMATE-FEVER the adaptive rule retained 13 correct decisions and one error from the NLI winner, withheld 22 correct decisions and 20 errors, and produced six new correct decisions. This is possible because removing a conflicting passage can turn an abstention into a decision. The adaptive rule answered 20 of 171 binary claims, with accuracy among decisions of 95.00\% (95\% interval 76.39\%--99.11\%). The fixed 0.97 rule made no errors on 13 binary decisions, yet still issued four decisions on ambiguous claims. The lower interval endpoint for 13 correct out of 13 is 77.19\%.
-
-\subsection{Ambiguity, segmentation and class balance}
-Figure~\ref{fig:matrix} shows the distribution of all 500 AVeriTeC records. Two conflicting cases received decisions. The adaptive policy withheld judgment on every insufficient-evidence case. It answered seven supported and 17 refuted cases correctly, and made three false refutations and two false confirmations. The binary subset is imbalanced. Always predicting Refuted would answer 305/427 correctly (71.43\%) at full coverage, and 19/29 on the specific subset the adaptive policy decided. The latter is a descriptive comparison on a selected subset.
-
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{field_verdicts.pdf}
-\caption{All AVeriTeC records under the adaptive rule. Rows are reference labels. Columns are predictions. Ambiguous cases are shown separately from the binary comparison.}
-\label{fig:matrix}
+\centering\includegraphics[width=\columnwidth]{judge_intervals.pdf}
+\caption{Coverage and accuracy among decisions on supplied news evidence. The horizontal bars show 95\% Wilson intervals. The two axes use different scales.}
+\label{fig:interval}
 \end{figure}
+Dual review increased the point estimate of conditional accuracy by 3.02 percentage points relative to DeBERTa. It withheld 34 of the 58 decisions. Six of those had been wrong and 28 had been right. The 95\% interval for dual review spans 69.00\% to 95.66\%, compared with 73.07\% to 91.62\% for DeBERTa (Fig.~\ref{fig:interval}). Three errors in a sample of 24 decisions give little reason to prefer one model on the strength of a few percentage points. On the other 73 records, MiniLM, DeBERTa and dual review returned two, eight and two directional answers, respectively.
+\subsection{Reading three decisions closely}
+In development record 54, two answers contradicted the claimed increase in imports from China during April to August 2020. MiniLM assigned contradiction scores of 0.892 and 0.995. Both cleared the applicable 0.80 cutoff. The third comparison fell short of its cutoff. All three policies correctly refuted the claim. A reader can verify the crucial point by checking whether imports rose or fell over the stated period.
+Record 182 turns on attribution. The claim concerned Donald Trump announcing his positive coronavirus test. The supplied material confirmed positive tests for him and the First Lady. That information alone does not identify who made the announcement. MiniLM nonetheless assigned contradiction a score of 0.981 and returned a wrong answer. DeBERTa and dual review withheld judgment. A useful next source would be the dated announcement itself.
+The most instructive mistake occurred in record 141. A headline repeated an allegation about a court ruling during the pandemic. MiniLM treated that wording as support with a score of 0.958. A passage reporting a diplomatic rebuttal received a neutral score of 0.915. All three policies marked the claim Supported. The reference verdict was Refuted. The headline paraphrased the allegation, so it passed the duplicate check. The models missed the attribution. Dual review also erred on records 37 and 352.
+\subsection{Changing the input}
+The detector selected the expected code for all 90 English and all 90 Spanish inputs. It identified Hindi for all 87 hypotheses containing Devanagari. The three Hindi entries in Latin script were assigned Swahili, Estonian and English. Specifying Hindi manually changed none of the final model decisions. An incorrect language code can go unnoticed if both routes end in abstention.
 
-Restricting AVeriTeC to the 391 binary records with a single statement retained all 29 decisions, increasing coverage to 7.42\%. Of the 59 records tagged India, 53 had binary labels. Four were decided correctly. Records 54 and 71 \cite{averitec} concern the same trade figure. Counting both as independent observations would give that event extra weight.
-
-For CLIMATE-FEVER, the earlier all-record protocol counted any directional decision on a disputed or insufficient record as an error. With that convention, version 3.0 produced 19 correct decisions out of 25, including five decisions on ambiguous records and one error on a binary record. Version 2.0 produced 20 correct decisions out of 26. The estimate of 19/20 uses a smaller denominator and exactly the same predictions as the archived run.
-
-\subsection{Component and workflow checks}
-The text classifier achieved 801/1,283 correct (62.43\%, macro-F1 0.5999) on LIAR test statements. The training-majority baseline achieved 56.66\%. Mapping the two text-screening classes directly to truth labels on the binary AVeriTeC subset yielded 210/427 (49.18\%). The upper class includes partially true statements, so this mapping is an exploratory test of transfer. The NLI model achieved 8,907/9,824 correct (90.67\%, macro-F1 0.9065) on SNLI. The model card lists SNLI as a training resource \cite{model}. This component result describes a familiar task distribution.
-
-All 12 imported headlines preserved the full title, with eight appending a publisher name. OCR reproduced 11 of the 12 normalized headlines from publisher pages. Joining two words caused both edits in the 148-word sample. The 36 controlled crops used the same headlines and all matched. In the discovery test, the intended review topped the results six times. Only two queries produced a passage match, and one Wikipedia lookup failed. The verifier abstained in all six cases.
-
-\subsection{Agreement between offline models}
-The DeBERTa policy decided 58 of the 427 binary records (13.58\%). It agreed with the reference on 49 (84.48\%, Wilson interval 73.07\%--91.62\%). Relative to MiniLM, it gained 28 correct and six incorrect decisions while dropping three correct and two incorrect ones. The models agreed on all 24 claims they both decided. Dual review kept 21 correct decisions and three errors (87.50\%, interval 69.00\%--95.66\%) at 5.62\% coverage. Of the 73 ambiguous cases, MiniLM, DeBERTa and dual review issued two, eight and two directional verdicts, respectively.
-
+Among the 60 binary pairs, DeBERTa resolved 21 in English, 16 in Spanish and 10 in Hindi (Fig.~\ref{fig:paired}). Moving from English to Spanish lost nine correct answers and gained four. Moving from English to Hindi lost 12 and gained one. Thus even two conditions with similar totals could leave different readers without an answer. On neutral pairs, DeBERTa made three unwarranted directional calls in English and one in Spanish.
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{offline_review.pdf}
-\caption{Offline replay on AVeriTeC. Each point shows the proportion for the displayed fraction. Lines mark descriptive 95\% Wilson intervals. The two panels use different scales.}
-\label{fig:offline}
+\centering\includegraphics[width=\columnwidth]{paired_verdicts.pdf}
+\caption{DeBERTa outcomes on the same 60 binary XNLI rows. The final two conditions specify Hindi. Only the last condition reads a rendered image.}
+\label{fig:paired}
 \end{figure}
+\begin{table}[t]
+\caption{Paired XNLI decisions by input condition}
+\label{tab:paired}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Input & MiniLM & DeBERTa & Dual & Neutral calls \\
+\midrule
+English auto & 15/15 & 21/21 & 15/15 & 0 / 3 / 0 \\
+Spanish auto & 10/10 & 16/16 & 9/9 & 0 / 1 / 0 \\
+Hindi auto & 6/6 & 10/10 & 6/6 & 0 / 0 / 0 \\
+Hindi fixed & 6/6 & 10/10 & 6/6 & 0 / 0 / 0 \\
+Hindi OCR & 6/6 & 8/8 & 6/6 & 0 / 0 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+In Table~\ref{tab:paired}, each fraction gives correct answers over decisions for the 60 binary rows. The last column counts directional calls on the 30 neutral rows in the same model order. A small denominator can make even a perfect fraction uninformative.
+OCR recovered 72 of the 90 Hindi strings exactly, including 72 of the 87 containing Devanagari. Eight of the ten correct DeBERTa decisions on typed Hindi survived OCR. None of the 50 unresolved binary pairs gained a decision. All eight answers agreed with the reference, yet the Wilson interval for eight successes in eight trials extends down to 67.56\%. The correct share of the binary sample was only 13.33\%.
 
-Figure~\ref{fig:offline} illustrates the selection effect. Dual review had the highest observed accuracy among decisions, but correctly resolved only 21 of 427 binary cases. The intervals overlap substantially. These data cannot establish that one model is more reliable on future news.
+We replayed both losses. In row 1029 the final digit of 2001 became a Hindi punctuation mark. Translation faithfully carried over the remaining 200. The digit check passed because its input was already wrong, and no passage survived retrieval. In row 1312 OCR reduced a 21-month estimate to 2 months. The subsequent translation triggered the digit check and processing stopped. These examples locate the same visible outcome at two different stages. A number check performed after OCR cannot compare the text with the original pixels.
+\subsection{What the media checks established}
+In a separate check, OCR recovered 11 of 12 rendered publisher headlines exactly after normalization. In one Full Fact headline it joined two short words. The small discrepancy mattered for transcription scoring even though a reader could reconstruct the phrase. For a recording of two synthetic spoken sentences, the transcript joined the statements in both the audio and video versions. These versions share the same sound and supply only one example of speech.
+For three sample photographs, CLIP ranked the matching broad caption first each time. A Spanish description of an astronaut also scored above a description of coffee on the astronaut image (0.255 versus 0.162). The application left the factual verdict unresolved. Recognizing a subject provides no date, location or chain of custody.
 
-\subsection{Translation and caption checks}
-The verifier returned the expected result for 15 of the 16 capital statements and 12 of the 16 Mars statements. It withheld the other five decisions. In one Marathi example, the translation described links to Mars, losing the reference to rings. Four of the five unresolved cases involved that same fact. Rephrasing two facts across languages supplies very little independent evidence about performance on news.
-
-For the astronaut, coffee and cat photographs, the corresponding caption ranked first with cosine values of 0.250, 0.292 and 0.257, respectively. These broad categories make an easy comparison. A caption that misstates a date or location could still score highly. These checks are separate from the English benchmark results.
-
-The language detector identified all 32 inputs in the small example set, including the five for which the subsequent verdict was uncertain. In a separate software check, Whisper Tiny \cite{whisper} transcribed two synthetic spoken statements as a single sentence. The interface lets the reader correct the transcript and inspect sampled video frames before submitting a claim.
-
-\subsection{Retrieval results}
-The target ranked first for 155 queries with keyword overlap, 224 with MiniLM and 227 with the weighted sum. The corresponding counts within the first five were 248, 340 and 338. Mean reciprocal rank was 0.395, 0.556 and 0.555. The combined score found three more targets at rank one than MiniLM alone, yet it retrieved two fewer within five. This small difference does not establish a general advantage. The candidates came from a closed collection of annotated answers, and the results cannot predict performance on the open web.
-
-\section{Discussion}
-\subsection{When does withholding an answer help?}
-Consider an illustrative utility that assigns one unit to a correct decision, zero to abstention and a loss of $\lambda$ units to an incorrect decision. On the binary AVeriTeC subset the adaptive rule changes total utility relative to the NLI winner by $-76+15\lambda$. Its utility exceeds the simpler policy only for $\lambda>76/15$, approximately 5.07. On the climate subset the difference is $-16+20\lambda$, with a break-even point of 0.80. These are sample-specific comparisons. They omit review costs and ambiguous cases. We have no evidence that a particular newsroom assigns these costs. A deployment decision would need a locally justified cost model and prospective validation.
-
-\subsection{What changes under a fixed threshold?}
-The adaptive rule ties the required inference score to lexical overlap. A fixed cutoff of 0.92 produced a similar number of decisions in both collections, answering 31 versus 29 news claims and 21 versus 20 climate claims. The eligible items differed. For CLIMATE-FEVER claim 2967 \cite{cf}, the NLI winner led to abstention, the fixed 0.92 rule produced a refutation and the adaptive rule correctly supported the claim. A cutoff can change which side of a disagreement survives. Comparing only the total number of accepted claims would miss such reversals.
-
-\subsection{An error a reader can inspect}
-AVeriTeC development record 182 \cite{averitec} concerns who announced Donald Trump's COVID-19 diagnosis. The evidence confirms positive tests for the president and first lady. It leaves open whether Trump announced his own result. The baseline incorrectly treated that gap as a contradiction and returned Refuted. The reference label is Supported. DeBERTa and dual review abstained on this record. The graph exposes the passage for inspection. Whether it helps readers catch this error remains untested.
-
-\subsection{Validity and responsible use}
-The comparisons are post hoc, and the same records contribute to several policies. We report descriptive intervals without treating them as paired significance tests. The datasets differ in topic, evidence construction, label balance and treatment of split statements. Neither study estimates future news accuracy. Claims may repeat, and possible overlap with pretraining material is unknown. A passage can support a claim even when both are factually wrong. Source dates, independence and authenticity require separate checks. Screenshots test text extraction only.
-
-The next evaluation should freeze a policy before collecting new claims, separate events across splits, and independently assess whether each retrieved citation supports the exact claim at the relevant date. A user study could measure review time and correction rates with and without the evidence display.
+\section{Discussion and Limitations}
+The import and court examples suggest different ways to spend a reader's time. In the first case one can check a sign and a period in a statistical release. In the second, another article carrying the same allegation may reinforce the error. The more useful search is for the court record or for an attributable response that addresses the precise ruling. The explanation should help a reader choose between those next steps.
+Our evidence has several limits. Development answers were selected with knowledge of the questions. Truncation can discard a qualification, while removing the question can leave an answer without a subject. The two inference policies differ in cutoff as well as model. Comparing their decisions at the present operating points cannot isolate the effect of the model architecture. The three shared errors also warn against treating agreement as independent corroboration.
+The paired sample covers three languages, one font and clean synthetic images. With the premise fixed in English we cannot estimate the cost of translating evidence as well as claims. We have no independent assessment of translation adequacy. A correct final label can survive an OCR error by chance. The menu of available scripts is a software inventory, and gives no measure of performance on those scripts.
+A prospective study should freeze the rules before collecting messages, group reposts of the same event and retain only sources that were available at the time. Bilingual reviewers could mark the first word or phrase at which meaning changed. For a photograph, reviewers would need the original publication and a documented event description. Tracking corrections and time spent would show whether the extra review step helps the reader.
 
 \section{Conclusion}
-The main cost of the adaptive rule on AVeriTeC was the loss of 76 correct decisions for 15 avoided errors. The climate comparison showed a different balance, with 16 fewer correct decisions overall and 20 fewer errors. These findings favor reporting paired transitions, coverage and errors together. DeBERTa yielded more correct answers and more errors than MiniLM. Requiring agreement preserved three shared errors. Model agreement on a passage cannot establish independent corroboration of the underlying event.
+With annotated news answers available, requiring a second model to agree cost more than four correct decisions for every error it prevented. The paired experiment makes it possible to trace a different kind of loss back to the way a claim was entered. For practical review, we recommend keeping the original wording, the translated statement and the decisive passage together. A reader should be able to check the direction of a change and identify who made an assertion before accepting the verdict.
 
-\section*{Reproducibility and Disclosure}
-The ClaimTrace technical guide shares Figs.~\ref{fig:arch}, \ref{fig:policies} and \ref{fig:matrix} with this paper. The project field report documents the same AVeriTeC and input tests. The research package provides model identifiers, data checksums, predictions, plot scripts and CPU replay instructions. AVeriTeC record numbers start at zero. Access to the source datasets is subject to their respective terms. OpenAI ChatGPT with Codex assisted with software implementation, evaluation scripts, numerical analysis, figure generation and drafting in all sections of this manuscript.
+\section*{Data and Disclosure}
+The \href{https://github.com/zaheeds017/AMEG-VF-v1.15}{ClaimTrace repository} provides row identifiers, predictions, figure scripts and replay instructions. Record numbers start at zero. The project report shares the experiments and figures in this paper. Dataset access is subject to the original terms. OpenAI ChatGPT with Codex assisted with implementation, evaluation, numerical analysis, illustrations and drafting throughout this manuscript.
 \balance
-\begin{thebibliography}{22}
+\begin{thebibliography}{99}
 \bibitem{averitec} M. Schlichtkrull, Z. Guo, and A. Vlachos, ``AVeriTeC: A dataset for real-world claim verification with evidence from the web,'' \emph{Proc. NeurIPS, Datasets and Benchmarks Track}, 2023. \href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/cd86a30526cd1aff61d6f89f107634e4-Abstract-Datasets_and_Benchmarks.html}{[Online]. Available: NeurIPS proceedings}.
 \bibitem{survey} X. Zeng, A. S. Abumansour, and A. Zubiaga, ``Automated fact-checking: A survey,'' \emph{arXiv:2109.11427}, 2021, doi: 10.48550/arXiv.2109.11427.
-\bibitem{liar} W. Y. Wang, ``Liar, Liar Pants on Fire: A new benchmark dataset for fake news detection,'' \emph{Proc. ACL}, 2017, pp. 422--426, doi: 10.18653/v1/P17-2067.
 \bibitem{fever} J. Thorne, A. Vlachos, C. Christodoulopoulos, and A. Mittal, ``FEVER: A large-scale dataset for fact extraction and verification,'' \emph{Proc. NAACL-HLT}, 2018, pp. 809--819, doi: 10.18653/v1/N18-1074.
-\bibitem{cf} T. Diggelmann, J. Boyd-Graber, J. Bulian, M. Ciaramita, and M. Leippold, ``CLIMATE-FEVER: A dataset for verification of real-world climate claims,'' \emph{arXiv:2012.00614}, 2020, doi: 10.48550/arXiv.2012.00614.
-\bibitem{shared} M. Schlichtkrull \emph{et al.}, ``The automated verification of textual claims (AVeriTeC) shared task,'' \emph{Proc. 7th Fact Extraction and VERification Workshop}, 2024, doi: 10.18653/v1/2024.fever-1.1.
 \bibitem{sharedtwo} M. Akhtar \emph{et al.}, ``The 2nd automated verification of textual claims (AVeriTeC) shared task: Open-weights, reproducible and efficient systems,'' \emph{Proc. 8th Fact Extraction and VERification Workshop}, 2025, doi: 10.18653/v1/2025.fever-1.15.
+\bibitem{xfact} A. Gupta and V. Srikumar, ``X-Fact: A new benchmark dataset for multilingual fact checking,'' \emph{Proc. ACL-IJCNLP}, 2021, pp. 675--682, doi: 10.18653/v1/2021.acl-short.86.
+\bibitem{xnli} A. Conneau \emph{et al.}, ``XNLI: Evaluating cross-lingual sentence representations,'' \emph{Proc. EMNLP}, 2018, pp. 2475--2485, doi: 10.18653/v1/D18-1269.
+\bibitem{newsclip} G. Luo, T. Darrell, and A. Rohrbach, ``NewsCLIPpings: Automatic generation of out-of-context multimodal media,'' \emph{Proc. EMNLP}, 2021, pp. 6801--6817, doi: 10.18653/v1/2021.emnlp-main.545.
 \bibitem{selective} Y. Geifman and R. El-Yaniv, ``Selective classification for deep neural networks,'' \emph{Advances in Neural Information Processing Systems}, vol. 30, 2017. \url{https://arxiv.org/abs/1705.08500}.
-\bibitem{geo} M. Ledoze and contributors, Countries database, ODbL 1.0. \url{https://github.com/mledoze/countries}.
-\bibitem{mars} NASA, Mars facts. \url{https://science.nasa.gov/mars/facts/}.
-\bibitem{isro} Indian Space Research Organisation, Chandrayaan-3 details. \url{https://www.isro.gov.in/Chandrayaan3_Details.html}.
-\bibitem{archives} U.S. National Archives, The Constitution of the United States: A transcription. \url{https://www.archives.gov/founding-docs/constitution-transcript}.
+\bibitem{whisper} A. Radford \emph{et al.}, ``Robust speech recognition via large-scale weak supervision,'' \emph{Proc. ICML}, 2023, pp. 28492--28518. \url{https://proceedings.mlr.press/v202/radford23a.html}.
+\bibitem{clip} A. Radford \emph{et al.}, ``Learning transferable visual models from natural language supervision,'' \emph{Proc. ICML}, 2021, pp. 8748--8763. \url{https://proceedings.mlr.press/v139/radford21a.html}.
+\bibitem{ft} A. Joulin, E. Grave, P. Bojanowski, and T. Mikolov, ``Bag of tricks for efficient text classification,'' \emph{Proc. EACL}, 2017, pp. 427--431. \url{https://fasttext.cc/docs/en/language-identification.html}.
+\bibitem{nllb} NLLB Team, ``No Language Left Behind: Scaling Human-Centered Machine Translation,'' 2022, arXiv:2207.04672. \url{https://huggingface.co/facebook/nllb-200-distilled-600M}.
 \bibitem{semantic} Sentence Transformers, all-MiniLM-L6-v2, model card and ONNX weights. \url{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}.
 \bibitem{model} Cross-Encoder, NLI MiniLM2 L6 H768, model card and ONNX weights. \url{https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768}.
 \bibitem{minilm} W. Wang, H. Bao, S. Huang, L. Dong, and F. Wei, ``MiniLMv2: Multi-head self-attention relation distillation for compressing pretrained transformers,'' \emph{Findings of ACL-IJCNLP}, 2021, pp. 2140--2151.
-\bibitem{wilson} E. B. Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{J. Amer. Stat. Assoc.}, vol. 22, no. 158, pp. 209--212, 1927, doi: 10.1080/01621459.1927.10502953.
-\bibitem{snli} S. R. Bowman, G. Angeli, C. Potts, and C. D. Manning, ``A large annotated corpus for learning natural language inference,'' \emph{Proc. EMNLP}, 2015, pp. 632--642, doi: 10.18653/v1/D15-1075.
 \bibitem{deberta} M. Laurer, DeBERTa-v3-base-mnli-fever-anli, model card and ONNX conversion by Xenova. \url{https://huggingface.co/Xenova/DeBERTa-v3-base-mnli-fever-anli}.
-\bibitem{nllb} NLLB Team, ``No Language Left Behind: Scaling Human-Centered Machine Translation,'' 2022, arXiv:2207.04672. \url{https://huggingface.co/facebook/nllb-200-distilled-600M}.
-\bibitem{clip} A. Radford \emph{et al.}, ``Learning transferable visual models from natural language supervision,'' \emph{Proc. ICML}, 2021, pp. 8748--8763. \url{https://proceedings.mlr.press/v139/radford21a.html}.
-\bibitem{ft} A. Joulin, E. Grave, P. Bojanowski, and T. Mikolov, ``Bag of tricks for efficient text classification,'' \emph{Proc. EACL}, 2017, pp. 427--431. \url{https://fasttext.cc/docs/en/language-identification.html}.
-\bibitem{whisper} A. Radford \emph{et al.}, ``Robust speech recognition via large-scale weak supervision,'' \emph{Proc. ICML}, 2023, pp. 28492--28518. \url{https://proceedings.mlr.press/v202/radford23a.html}.
+\bibitem{wilson} E. B. Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{J. Amer. Stat. Assoc.}, vol. 22, no. 158, pp. 209--212, 1927, doi: 10.1080/01621459.1927.10502953.
 \end{thebibliography}
 \end{document}
