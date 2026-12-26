@@ -3,10 +3,10 @@
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx,graphicx,booktabs,tabularx,array,xcolor,fancyhdr,enumitem,microtype,hyperref}
 \renewcommand{\ttdefault}{lmtt}
-\hypersetup{hidelinks,pdftitle={AI Explainable Fake News Detection and Verification System Using Multimodal Analysis},pdfsubject={ClaimTrace 3.2 technical documentation and evaluation}}
+\hypersetup{hidelinks,pdftitle={AI Explainable Fake News Detection and Verification System Using Multimodal Analysis},pdfsubject={ClaimTrace 4.0 technical documentation and evaluation}}
 \pdfstringdefDisableCommands{\def\quad{ }}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\bfseries ClaimTrace 3.2}
+\fancyhead[L]{\small\bfseries ClaimTrace 4.0}
 \fancyhead[R]{\small\itshape Project documentation}
 \fancyfoot[L]{\small Vemu Institute of Technology}
 \fancyfoot[R]{\small\bfseries\thepage}
@@ -38,7 +38,7 @@ AI Explainable Fake News Detection and\\
 Verification System Using Multimodal Analysis\par}
 \vspace{4pt}
 {\centering\large\bfseries S. Zaheed \quad T. S. Rakshitha \quad P. Harika\par}
-{\centering\itshape ClaimTrace 3.2 \enspace\textperiodcentered\enspace Technical documentation and evaluation\par}
+{\centering\itshape ClaimTrace 4.0 \enspace\textperiodcentered\enspace Technical documentation and evaluation\par}
 \vspace{9pt}\hrule height .45pt\vspace{6pt}
 \sub{Project overview}
 Did India's imports from China rise by 27\% between April and August 2020? One claim in our study said they did. The source reported a \emph{decline} of 27.63\%. A search for the countries, dates and numbers could easily bring up both accounts. The direction of the change settles the question.
@@ -64,10 +64,10 @@ We tested the system on 500 claims from the AVeriTeC development set. Of the 427
 \entry{9}{Troubleshooting and privacy}
 \entry{10}{Sources and image comparison}
 \entry{11}{Climate claims}
+\entry{12}{Research questions}
 \end{minipage}\hfill
 \begin{minipage}[t]{.475\linewidth}
 \small\setlength{\parskip}{1pt}
-\entry{12}{Research questions}
 \entry{13}{Model implementation}
 \entry{14}{Requests and responses}
 \entry{15}{The 500-claim evaluation}
@@ -80,6 +80,7 @@ We tested the system on 500 claims from the AVeriTeC development set. Of the 427
 \entry{22}{Offline comparison}
 \entry{23}{Languages and photos}
 \entry{24}{Input checks}
+\entry{25}{Studio and search results}
 \end{minipage}
 \vspace{10pt}\hrule height .7pt
 
@@ -233,7 +234,7 @@ python -m unittest discover -v
 python -m scripts.demo_eval
 \end{verbatim}
 \endgroup
-Version 3.2 passed 66 tests on Linux with Tesseract and all optional models. Tests requiring missing components are skipped. A deprecation warning in the HTTP test client is recorded. The browser smoke script is optional. It requires Playwright, Chromium and a running local server. See the README for installation and commands.
+Version 4.0 passed 81 tests on Linux with Tesseract and all optional models. Tests requiring missing components are skipped. A deprecation warning in the HTTP test client is recorded. The browser smoke script is optional. It requires Playwright, Chromium and a running local server. See the README for installation and commands.
 \sub{Repeat training and evaluation}
 The research setup needs extra disk space and internet access. In the small edition, launch the application once to download both models before running the evaluation scripts. Use the public datasets only under their licenses. LIAR is restricted to research use. No raw benchmark corpus is redistributed in this package.
 \begingroup\small\begin{verbatim}
@@ -569,7 +570,7 @@ The replay used the 500 AVeriTeC development records and the same annotated pass
 {\small Dots show the observed rates. Lines show descriptive 95\% Wilson intervals. The horizontal scales differ. Models used the same retrieved material in each comparison.}
 \sub{Choosing a policy}
 MiniLM got 24 of its 29 decisions right. DeBERTa got 49 of 58 right. Of 34 cases only DeBERTa decided, 28 were correct and six wrong. The model also withheld five MiniLM decisions, three of which were correct. Its higher number of answers reflects both a different model and a fixed 0.80 threshold.
- 
+
 Dual review returned 21 correct verdicts and three errors at 5.62\% coverage. The two models shared all three errors. The estimate of 87.50\% describes just 24 decisions. Among the 73 ambiguous records, the three policies issued two, eight and two verdicts, respectively.
 \sub{Check the sources}
 For stronger corroboration choose \textbf{Compare multiple sources} and require two cited domains. The app groups hostnames with a bundled Public Suffix List and screens for repeated wording. It excludes a second excerpt from the count if its token sequence is at least 90\% similar to an already counted one. Inspect the article dates and trace each excerpt to its original publisher. Two sites may repeat the same report.
@@ -586,14 +587,14 @@ Compare against \verb|evaluation/offline.csv| by record number. The correspondin
 Stop the local server. On Windows run \verb|INSTALL_MULTIMODAL.bat|. On Linux or macOS run \verb|sh install_multimodal.sh| from the project root. Restart the app as described on page 2. Allow about 830 MB of extra downloads for NLLB, CLIP and the text recognition data. Install the Tesseract executable separately to read screenshots. Use NLLB for noncommercial research under its model terms.
 \sub{Read a Telugu screenshot}
 \begin{enumerate}
-\item Choose \textbf{Telugu} under Claim language. Select \textbf{Read image} and open \verb|samples/tel_Telu.png|. Review the transcript against the original image.
+\item Click \textbf{Change} and choose \textbf{Telugu}. Select \textbf{Read image} and open \verb|samples/tel_Telu.png|. Review the transcript against the original image.
 \item Choose \textbf{Preview English translation}. The sample names New Delhi as the capital of India. Check the place names and any negatives. If a translation changes the meaning, supply a reviewed English version and select English.
 \item Select the offline library and verify the claim. The sample returned Supported. Read the cited passage before accepting the result.
 \end{enumerate}
 \sub{Compare sources in different languages}
-In \textbf{Compare multiple sources}, choose a common language for the excerpts. Override it in any individual source. A Hindi claim can be checked against a Spanish passage and an English passage in the same request. Dates and citation links come from the user. Inspect each original and its English rendering. Save JSON for a record of both.
+In \textbf{Compare multiple sources}, let the app detect each language or override it for a source. A Hindi claim can be checked against a Spanish passage and an English passage in the same request. Dates and citation links come from the user. Inspect each original and its English rendering. Save JSON for a record of both.
 
-The catalog lists 202 language and script combinations across 196 three-letter codes. Twenty have OCR packs. Language selection is manual. The interface, saved evidence, online discovery and final reasoning use English. Translations can change names, numbers and negation. The app checks for changed digit groups when the original contains digits. It cannot detect every change in meaning.
+The catalog lists 202 language and script combinations across 196 three-letter codes. Twenty have OCR packs. Typed text is identified automatically. The interface, saved evidence, online discovery and final reasoning use English. Translations can change names, numbers and negation. The app checks for changed digit groups when the original contains digits. It cannot detect every change in meaning.
 \sub{Compare a photograph with two captions}
 Type one short claim. Expand \textbf{Check a photo against its caption}, attach a still photo and optionally supply a competing caption in the same language. The larger CLIP cosine indicates a closer visual match. A familiar landmark may match equally well in photographs taken years apart. Verify the date and location independently.
 \tip{Images stay on the local server during inference. Optional cloud review can send English text, including translated excerpts. Online discovery sends query terms. Review the data settings before checking private material.}
@@ -611,4 +612,18 @@ Each photograph scored highest with the expected caption. In the browser a Spani
 \sub{Repeat the checks}
 Run \verb|python -m scripts.language_check| to repeat the language test. See the photo instructions in \verb|docs/Multimodal.md|. Both CSV files are in the evaluation folder.
 \tip{The API catalog is at \texttt{GET /api/languages}. Use \texttt{POST /api/translate} for preview, \texttt{POST /api/ocr} for a transcript and \texttt{POST /api/multimodal} for a photo with a claim. See the local interactive API page for field definitions.}
+\newpage
+\topic{25 \quad CLAIMTRACE 4.0}{From an input to a review}
+\sub{Install and check a claim}
+On Windows run \verb|INSTALL_4.bat|, then \verb|START_WINDOWS.bat|. On Linux or macOS run \verb|sh install_4.sh|, then \verb|sh start.sh|. Allow about 1.35 GB for model downloads plus Python packages. Install Tesseract separately. The standard launcher alone supports typed detection and PDF reading. The full installer adds translation, image and speech models.
+
+Type or paste a claim. The label above the text updates after a short pause. Processing takes place locally. Choose \textbf{Change} to correct a guess or select a screenshot language. Clear restores automatic mode. All 32 short examples were identified correctly. They cover just 16 languages. Names, mixed languages and transliterated messages can be ambiguous.
+\sub{Choose what to verify}
+Use \textbf{Studio} to open a text PDF or paste a document. Rank its passages against one claim and inspect the top six. Add an independent excerpt as evidence. The document limit is 20 pages and 8 MiB. A recording can be up to 60 seconds and 25 MiB. Edit the transcript and compare any of the three sampled frames with a caption.
+
+Image origin checks embedded C2PA credentials. A separate experimental model scores cropped faces. Neither can authenticate an event. Google Vision requires permission to upload a resized photo. In web search, inspect the page behind each lead. Provider outages and missing keys can limit results. Save a report locally with \textbf{Save}, revisit it under \textbf{History}, or use \textbf{Print / PDF}.
+\sub{Retrieval from a shared collection}
+\begin{center}\fig{.91}{retrieval}\end{center}
+We selected the first usable annotated answer per claim and merged duplicate texts. Combined ranking put the target first in 227 cases. Semantic ranking placed it within five in 340 cases. These counts measure retrieval in a closed collection. They give no estimate of verdict accuracy on new reports.
+\tip{Run \texttt{python -m scripts.retrieval\_audit datasets/dev.json} and compare the saved ranks in \texttt{evaluation/retrieval.csv}. See \texttt{docs/Studio.md} for provider settings and reproducible input checks.}
 \end{document}

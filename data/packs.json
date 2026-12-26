@@ -102,5 +102,33 @@
   "ocr/ori.traineddata": [
     "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/ori.traineddata",
     "36f3135e61d501a3acfad41f5fe60b8e791274fff4c5375c969fdcca980cdbac"
+  ],
+  "asr/config.json": [
+    "https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/config.json",
+    "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8"
+  ],
+  "asr/model.bin": [
+    "https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/model.bin",
+    "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1"
+  ],
+  "asr/tokenizer.json": [
+    "https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/tokenizer.json",
+    "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+  ],
+  "asr/vocabulary.txt": [
+    "https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/vocabulary.txt",
+    "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+  ],
+  "synthetic/config.json": [
+    "https://huggingface.co/onnx-community/deepfake_vs_real_image_detection-ONNX/resolve/27f622aab35163c439f6b93722e6bba0711fd6ad/config.json",
+    "52d90181bd26a2d8530354b6952526ccd34d8e7bf0e7adbce20e49a15d4b3eae"
+  ],
+  "synthetic/preprocessor_config.json": [
+    "https://huggingface.co/onnx-community/deepfake_vs_real_image_detection-ONNX/resolve/27f622aab35163c439f6b93722e6bba0711fd6ad/preprocessor_config.json",
+    "ae9bb157b9629887cc74913a4e7c12c9308f374f0930e8072320e8f2e1583c5e"
+  ],
+  "synthetic/model_quantized.onnx": [
+    "https://huggingface.co/onnx-community/deepfake_vs_real_image_detection-ONNX/resolve/27f622aab35163c439f6b93722e6bba0711fd6ad/onnx/model_quantized.onnx",
+    "5ff8e82ac798012af4fbb9072a2ce5322d98b7b81dd3861c4b04ad8f8d88f79b"
   ]
 }

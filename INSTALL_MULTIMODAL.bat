@@ -6,7 +6,7 @@ if not exist ".venv\Scripts\python.exe" (
 )
 .venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-multilingual.txt || goto fail
 .venv\Scripts\python.exe model_setup.py --multimodal || goto fail
-echo ok >.venv\installed-32.flag
+echo ok >.venv\installed-40.flag
 echo Installation complete. Run START_WINDOWS.bat or restart the server.
 pause
 exit /b 0

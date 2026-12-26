@@ -23,6 +23,21 @@ test_failure_and_disagreement (tests.test_review.Review.test_failure_and_disagre
 test_local_default_and_consent (tests.test_review.Review.test_local_default_and_consent) ... ok
 test_no_promotion (tests.test_review.Review.test_no_promotion) ... ok
 test_provider_protocols (tests.test_review.Review.test_provider_protocols) ... ok
+test_cross_language_auto (tests.test_studio.StudioTests.test_cross_language_auto) ... ok
+test_detect_fixtures (tests.test_studio.StudioTests.test_detect_fixtures) ... ok
+test_document_limits (tests.test_studio.StudioTests.test_document_limits) ... ok
+test_document_ranking (tests.test_studio.StudioTests.test_document_ranking) ... ok
+test_inspection (tests.test_studio.StudioTests.test_inspection) ... ok
+test_local_detection (tests.test_studio.StudioTests.test_local_detection) ... ok
+test_media_validation (tests.test_studio.StudioTests.test_media_validation) ... ok
+test_mock_search (tests.test_studio.StudioTests.test_mock_search) ... ok
+test_partial_input (tests.test_studio.StudioTests.test_partial_input) ... ok
+test_pdf (tests.test_studio.StudioTests.test_pdf) ... ok
+test_provider_failure (tests.test_studio.StudioTests.test_provider_failure) ... ok
+test_research_consent (tests.test_studio.StudioTests.test_research_consent) ... ok
+test_score_is_separate (tests.test_studio.StudioTests.test_score_is_separate) ... ok
+test_simulated_reverse (tests.test_studio.StudioTests.test_simulated_reverse) ... ok
+test_speech (tests.test_studio.StudioTests.test_speech) ... ok
 test_bad_image (tests.test_system.Verification.test_bad_image) ... ok
 test_conflict (tests.test_system.Verification.test_conflict) ... ok
 test_duplicate (tests.test_system.Verification.test_duplicate) ... ok
@@ -70,7 +85,7 @@ test_strict_source (tests.test_upgrade.Upgrade.test_strict_source) ... ok
 test_uncited_copy (tests.test_upgrade.Upgrade.test_uncited_copy) ... ok
 
 ----------------------------------------------------------------------
-Ran 66 tests in 27.600s
+Ran 81 tests in 58.448s
 
 OK
 sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

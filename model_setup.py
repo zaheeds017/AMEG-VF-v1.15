@@ -93,11 +93,14 @@ if __name__=='__main__':
     parser.add_argument("--languages",action="store_true",help="Install NLLB translation and 20 OCR packs")
     parser.add_argument("--vision",action="store_true",help="Install CLIP image-caption comparison")
     parser.add_argument("--multimodal",action="store_true",help="Install translation, OCR and CLIP")
+    parser.add_argument("--studio", action="store_true", help="Add local Whisper and experimental face image screening")
     args=parser.parse_args()
     ensure_models(args.extended)
-    if args.multimodal or args.languages or args.vision:
+    if args.multimodal or args.languages or args.vision or args.studio:
         from packs import install
         groups = ["nllb", "ocr"] if args.languages or args.multimodal else []
         if args.vision or args.multimodal:
             groups.append("clip")
+        if args.studio:
+            groups.extend(['asr','synthetic'])
         install(groups)

@@ -6,5 +6,5 @@ if [ ! -x .venv/bin/python ]; then
 fi
 .venv/bin/python -m pip install -r requirements.txt -r requirements-multilingual.txt
 .venv/bin/python model_setup.py --multimodal
-touch .venv/installed-32.flag
+touch .venv/installed-40.flag
 echo "Installation complete. Run sh start.sh or restart your existing server."

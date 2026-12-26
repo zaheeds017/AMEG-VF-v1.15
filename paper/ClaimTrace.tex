@@ -130,9 +130,12 @@ We ran a separate comparison on the same AVeriTeC passages. We kept the MiniLM s
 Separately, users can request a second reading from Gemini, OpenAI or Anthropic. Only locally decided claims are eligible. The response must agree with the local label, identify a matching passage and quote it verbatim. A missing, conflicting or invalid response leads to abstention. We checked the integration with simulated responses. All accuracy results in this paper use offline inference.
 
 \subsection{Multilingual and visual inputs}
-Version 3.2 translates short claims and user-supplied passages to English with a quantized, distilled NLLB-200 model \cite{nllb}. Users select the source language for each passage. They can compare the original and translated text before interpreting a verdict. We checked two statements in each of 16 languages, including an English control. The local library supports the statement that New Delhi is the capital of India and contradicts the statement that Mars has rings. We recorded the English wording and final label for each input.
+Version 3.2 translates short claims and user-supplied passages to English with a quantized, distilled NLLB-200 model \cite{nllb}. Version 4.0 also detects the language of typed claims locally with fastText \cite{ft}. Users can override the prediction. They can compare the original and translated text before interpreting a verdict. We checked two statements in each of 16 languages, including an English control. The local library supports the statement that New Delhi is the capital of India and contradicts the statement that Mars has rings. We recorded the English wording and final label for each input.
 
 For photographs we compared the CLIP ViT-B/32 image embedding with the text embedding of each candidate caption \cite{clip}. We used a centered square crop resized to 224 pixels per side. We ranked three fixed captions by cosine similarity for each of three scikit-image sample photographs. This comparison has no vote in the evidence decision.
+
+\subsection{Retrieval from a shared collection}
+In a separate experiment we used the first usable answer for each of the 500 AVeriTeC development records. For Boolean answers we used the accompanying explanation. Collapsing identical strings left 496 candidates. For each claim the target was its own selected answer. We compared keyword overlap, cosine similarity of MiniLM embeddings and a weighted sum with weights 0.4 and 0.6, respectively. Keyword overlap weights query coverage by 0.85 and passage coverage by 0.15. Equal scores received the average rank. This experiment tests whether an annotated answer can be located before inference. Other passages may also be relevant.
 
 \section{Results}
 \subsection{Evidence availability}
@@ -210,6 +213,11 @@ The verifier returned the expected result for 15 of the 16 capital statements an
 
 For the astronaut, coffee and cat photographs, the corresponding caption ranked first with cosine values of 0.250, 0.292 and 0.257, respectively. These broad categories make an easy comparison. A caption that misstates a date or location could still score highly. These checks are separate from the English benchmark results.
 
+The language detector identified all 32 inputs in the small example set, including the five for which the subsequent verdict was uncertain. In a separate software check, Whisper Tiny \cite{whisper} transcribed two synthetic spoken statements as a single sentence. The interface lets the reader correct the transcript and inspect sampled video frames before submitting a claim.
+
+\subsection{Retrieval results}
+The target ranked first for 155 queries with keyword overlap, 224 with MiniLM and 227 with the weighted sum. The corresponding counts within the first five were 248, 340 and 338. Mean reciprocal rank was 0.395, 0.556 and 0.555. The combined score found three more targets at rank one than MiniLM alone, yet it retrieved two fewer within five. This small difference does not establish a general advantage. The candidates came from a closed collection of annotated answers, and the results cannot predict performance on the open web.
+
 \section{Discussion}
 \subsection{When does withholding an answer help?}
 Consider an illustrative utility that assigns one unit to a correct decision, zero to abstention and a loss of $\lambda$ units to an incorrect decision. On the binary AVeriTeC subset the adaptive rule changes total utility relative to the NLI winner by $-76+15\lambda$. Its utility exceeds the simpler policy only for $\lambda>76/15$, approximately 5.07. On the climate subset the difference is $-16+20\lambda$, with a break-even point of 0.80. These are sample-specific comparisons. They omit review costs and ambiguous cases. We have no evidence that a particular newsroom assigns these costs. A deployment decision would need a locally justified cost model and prospective validation.
@@ -231,7 +239,7 @@ The main cost of the adaptive rule on AVeriTeC was the loss of 76 correct decisi
 \section*{Reproducibility and Disclosure}
 The ClaimTrace technical guide shares Figs.~\ref{fig:arch}, \ref{fig:policies} and \ref{fig:matrix} with this paper. The project field report documents the same AVeriTeC and input tests. The research package provides model identifiers, data checksums, predictions, plot scripts and CPU replay instructions. AVeriTeC record numbers start at zero. Access to the source datasets is subject to their respective terms. OpenAI ChatGPT with Codex assisted with software implementation, evaluation scripts, numerical analysis, figure generation and drafting in all sections of this manuscript.
 \balance
-\begin{thebibliography}{20}
+\begin{thebibliography}{22}
 \bibitem{averitec} M. Schlichtkrull, Z. Guo, and A. Vlachos, ``AVeriTeC: A dataset for real-world claim verification with evidence from the web,'' \emph{Proc. NeurIPS, Datasets and Benchmarks Track}, 2023. \href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/cd86a30526cd1aff61d6f89f107634e4-Abstract-Datasets_and_Benchmarks.html}{[Online]. Available: NeurIPS proceedings}.
 \bibitem{survey} X. Zeng, A. S. Abumansour, and A. Zubiaga, ``Automated fact-checking: A survey,'' \emph{arXiv:2109.11427}, 2021, doi: 10.48550/arXiv.2109.11427.
 \bibitem{liar} W. Y. Wang, ``Liar, Liar Pants on Fire: A new benchmark dataset for fake news detection,'' \emph{Proc. ACL}, 2017, pp. 422--426, doi: 10.18653/v1/P17-2067.
@@ -252,5 +260,7 @@ The ClaimTrace technical guide shares Figs.~\ref{fig:arch}, \ref{fig:policies} a
 \bibitem{deberta} M. Laurer, DeBERTa-v3-base-mnli-fever-anli, model card and ONNX conversion by Xenova. \url{https://huggingface.co/Xenova/DeBERTa-v3-base-mnli-fever-anli}.
 \bibitem{nllb} NLLB Team, ``No Language Left Behind: Scaling Human-Centered Machine Translation,'' 2022, arXiv:2207.04672. \url{https://huggingface.co/facebook/nllb-200-distilled-600M}.
 \bibitem{clip} A. Radford \emph{et al.}, ``Learning transferable visual models from natural language supervision,'' \emph{Proc. ICML}, 2021, pp. 8748--8763. \url{https://proceedings.mlr.press/v139/radford21a.html}.
+\bibitem{ft} A. Joulin, E. Grave, P. Bojanowski, and T. Mikolov, ``Bag of tricks for efficient text classification,'' \emph{Proc. EACL}, 2017, pp. 427--431. \url{https://fasttext.cc/docs/en/language-identification.html}.
+\bibitem{whisper} A. Radford \emph{et al.}, ``Robust speech recognition via large-scale weak supervision,'' \emph{Proc. ICML}, 2023, pp. 28492--28518. \url{https://proceedings.mlr.press/v202/radford23a.html}.
 \end{thebibliography}
 \end{document}

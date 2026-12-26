@@ -7,19 +7,23 @@
 </head><body>
 <header><div class="wrap bar">
 <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19 17 6l17 6-2 19-18 3Z M5 19l27 12M17 6l-3 28 20-22" stroke="#a3ecd7" fill="none" stroke-width="2"/><g fill="#a3ecd7"><circle cx="5" cy="19" r="4"/><circle cx="17" cy="6" r="4"/><circle cx="34" cy="12" r="4"/><circle cx="32" cy="31" r="4"/><circle cx="14" cy="34" r="4"/></g></svg> ClaimTrace</div>
-<nav><button id="workspace" class="active">Verify</button><button id="library">Sources</button><button id="compareTab">Images</button><a href="/docs" target="_blank" rel="noopener">API</a></nav>
+<nav><button id="workspace" class="active">Verify</button><button id="toolsTab">Studio</button><button id="library">Sources</button><button id="compareTab">Images</button><button id="historyTab">History</button><a href="/docs" target="_blank" rel="noopener">API</a></nav>
 <span id="health">Connecting…</span>
 </div></header>
 <main class="wrap">
 <section id="work">
-<div class="intro"><div><div class="eyebrow">CLAIM VERIFICATION &nbsp; / &nbsp; 03</div>
-<h1>Check the evidence.</h1><p>Check a claim against sources, review its translation or compare a photo with its caption.</p></div>
+<div class="intro"><div><div class="eyebrow">CLAIM VERIFICATION &nbsp; / &nbsp; 04</div>
+<h1>Check the evidence.</h1><p>Compare claims with sources and review the passages behind each verdict.</p></div>
 <button id="sample" class="secondary">Try three examples</button></div>
+<div class="actions" aria-label="Review tools"><b>Import &amp; research</b>
+<button data-open="document">PDF &amp; passages</button><button data-open="recording">Audio &amp; video</button><button data-open="photoReview">Image origin</button><button data-open="lookup">Search the web</button></div>
 <div class="layout">
 <form id="verify">
 <div class="line"><h2>News or claim</h2><button type="button" id="clear">Clear</button></div>
-<label class="field" for="language">Claim language</label>
+<div class="line autoRow"><span id="autoLabel" role="status">Auto-detect language</span><button id="changeLanguage" type="button">Change</button></div>
+<div id="manual" hidden><label for="language" class="field">Choose a language for text or OCR</label>
 <select id="language"><option value="eng_Latn">English</option></select>
+<button id="detect" type="button">Use automatic detection</button></div>
 <p class="hint" id="langNote"></p>
 <label class="field" for="text">Up to eight claims · one per line</label>
 <textarea id="text" dir="auto" rows="4" maxlength="4000" required placeholder="Paste a headline or article excerpt…"></textarea>
@@ -79,7 +83,7 @@
 <div class="key"><b class="Supported">Supported</b><b class="Refuted">Refuted</b><b class="Uncertain">Uncertain</b></div></div>
 </section>
 </div></section>
-<section id="compare" hidden><div class="intro"><div><div class="eyebrow">IMAGE REVIEW &nbsp; / &nbsp; 03</div><h1>Compare two images.</h1><p>Check for similar layouts or identical files. This tool cannot authenticate an image or establish its date.</p></div></div>
+<section id="compare" hidden><div class="intro"><div><div class="eyebrow">IMAGE REVIEW &nbsp; / &nbsp; 04</div><h1>Compare two images.</h1><p>Check for similar layouts or identical files. This tool cannot authenticate an image or establish its date.</p></div></div>
 <form id="imageForm"><div class="pair"><label>News image<input required id="first" type="file" accept=".jpg,.jpeg,.png,.webp"><img alt="News image preview" hidden id="leftPreview"></label>
 <label>Reference image<input required id="second" type="file" accept=".jpg,.jpeg,.png,.webp"><img alt="Reference preview" hidden id="rightPreview"></label></div>
 <p class="hint">Up to 5 MiB and 12 megapixels each. Both files stay on the local computer.</p>
@@ -87,5 +91,44 @@
 <div role="status" id="imageStats"></div></form></section>
 <section id="catalog" hidden><div class="intro"><div><div class="eyebrow">OFFLINE COLLECTION</div><h1>Reference library</h1><p>Saved passages for reproducible checks. Follow a link to inspect the publisher’s current page.</p></div></div>
 <input type="search" id="search" placeholder="Search topic, source or phrase" aria-label="Search sources"><div id="sources"></div></section>
-<footer>ClaimTrace 3.2 &nbsp; · &nbsp; Research prototype &nbsp; / &nbsp; Verdicts describe agreement with the selected material. Check the original source before sharing.</footer>
-</main><script src="/js/app.js"></script></body></html>
+<section id="studio" hidden>
+<div class="intro"><div><div class="eyebrow">RESEARCH STUDIO &nbsp; / &nbsp; 04</div><h1>Inspect the source.</h1>
+<p>Review the original material, then choose what to bring into verification.</p></div><button class="secondary" id="back">Return to claim</button></div>
+<div class="actions" id="tools"><button data-open="document">PDF &amp; passages</button><button data-open="recording">Audio &amp; video</button><button data-open="photoReview">Image origin</button><button data-open="lookup">Search the web</button></div>
+<div class="layout">
+<div class="panel" id="controls">
+<section id="document">
+<h2>Find passages</h2><label class="field" for="docFile">Text PDF · up to 8 MiB and 20 pages</label>
+<input type="file" accept=".pdf" id="docFile">
+<label for="docText" class="field">Or paste text · one excerpt per line</label>
+<textarea id="docText" rows="5" placeholder="Paste a news article or reference material…" dir="auto"></textarea>
+<label class="field" for="docLang">Document language</label><select id="docLang"></select>
+<label class="field" for="cite">Source link (optional)</label><input type="url" id="cite" placeholder="https://…">
+<button class="secondary" id="listDoc">Review excerpts</button>
+<hr><label class="field" for="query">Rank passages against a claim</label><textarea rows="2" id="query" dir="auto" maxlength="500" placeholder="What statement are you checking?"></textarea>
+<label class="field" for="queryLang">Claim language</label><select id="queryLang"></select>
+<p class="hint">Search up to 40 English excerpts or eight translated excerpts. Scores measure relevance.</p>
+<button id="rank" class="primary">Rank excerpts <span>›</span></button></section>
+<section id="recording" hidden><h2>Transcribe a recording</h2>
+<label class="field" for="clipFile">WAV, MP3, M4A, MP4 or WebM</label><input type="file" id="clipFile" accept=".mp4,.wav,.mp3,.webm,.m4a">
+<p>Choose a clip up to 60 seconds and 25 MiB. Whisper Tiny runs locally. Check dates, names and sentence breaks against the recording.</p><p class="hint" id="speechStatus"></p>
+<button id="transcribe" class="primary">Read clip <span>›</span></button></section>
+<section id="photoReview" hidden><h2>Inspect a photograph</h2>
+<label class="field" for="inspectFile">PNG, JPEG or WebP · 5 MiB maximum</label><input id="inspectFile" type="file" accept=".png,.jpg,.jpeg,.webp">
+<p>Read embedded C2PA Content Credentials locally. A missing credential says nothing about authenticity.</p>
+<label class="toggle"><input type="checkbox" id="face"><span>Experimental face screening<small>Use only with a cropped portrait. False alarms are possible.</small></span></label>
+<label class="toggle"><input type="checkbox" id="reverse"><span>Search for matching pages<small id="visionProvider"></small></span></label>
+<label class="toggle" id="reverseRow" hidden><input type="checkbox" id="sharePhoto"><span>I have permission to send this resized photo to Google Vision for this check. Charges may apply.</span></label>
+<button id="inspect" class="primary">Inspect photo <span>›</span></button></section>
+<section id="lookup" hidden><h2>Research a claim</h2><label class="field" for="searchClaim">Search text</label>
+<textarea id="searchClaim" dir="auto" maxlength="500" rows="3" placeholder="Enter a topic or claim…"></textarea><div id="providers"></div>
+<p>Search results are reading leads. Read the linked page and paste relevant excerpts in the document tool.</p>
+<label class="toggle"><input type="checkbox" id="shareSearch"><span>Send this text or its keywords to the selected services for this search. Charges may apply.</span></label>
+<button class="primary" id="research">Search sources <span>›</span></button></section>
+</div>
+<section id="outbox" class="panel" aria-live="polite"></section>
+</div></section>
+<section id="history" hidden><div class="intro"><div><div class="eyebrow">SAVED CHECKS &nbsp; / &nbsp; 04</div><h1>Review history.</h1><p>Only reports you save appear here. This browser stores up to 20 reports, including claim and passage text.</p></div><button id="erase" class="secondary">Clear history</button></div>
+<div id="historyRows"></div></section>
+<footer>ClaimTrace 4.0 &nbsp; · &nbsp; Research prototype &nbsp; / &nbsp; Verdicts describe agreement with the selected material. Check the original source before sharing.</footer>
+</main><script src="/js/app.js"></script><script src="/js/studio.js"></script></body></html>

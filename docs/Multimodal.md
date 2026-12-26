@@ -1,6 +1,6 @@
 # Multilingual claims and photograph review
 
-ClaimTrace 3.2 translates claims and supplied evidence into English locally. The interface, reasoning and discovery queries use English. A separate visual model compares one photograph with one or two captions. Only the evidence check can issue a factual verdict.
+ClaimTrace 4.0 translates claims and supplied evidence into English locally. The interface, reasoning and discovery queries use English. A separate visual model compares one photograph with one or two captions. Only the evidence check can issue a factual verdict.
 
 ## Set up once
 
@@ -20,14 +20,14 @@ Open http://127.0.0.1:8765 and check /api/languages for installation status. Aft
 
 ## Try the workflows
 
-1. Choose **Telugu** and upload [the test screenshot](../samples/tel_Telu.png) with **Read image**. Review the transcript. **Preview English translation** should produce “The capital of India is New Delhi.” Verify with the offline library and inspect the supporting passage. [View a completed check](../outputs/telugu.png).
-2. Choose **Hindi**, enter “मंगल ग्रह के दो चंद्रमा हैं।” and choose **Compare multiple sources**. Select Spanish for one excerpt and enter “Marte tiene dos lunas llamadas Fobos y Deimos.” Enter “Mars has two moons named Phobos and Deimos.” for another in English. Review the English and original versions. These teaching examples repeat a single fact. Real corroboration requires independently sourced reporting.
+1. Choose **Change**, select **Telugu** and upload [the test screenshot](../samples/tel_Telu.png) with **Read image**. Review the transcript. **Preview English translation** should produce “The capital of India is New Delhi.” Verify with the offline library and inspect the supporting passage. [View a completed check](../outputs/telugu.png).
+2. Enter “मंगल ग्रह के दो चंद्रमा हैं।” and choose **Compare multiple sources**. Select Spanish for one excerpt and enter “Marte tiene dos lunas llamadas Fobos y Deimos.” Enter “Mars has two moons named Phobos and Deimos.” for another in English. Review the English and original versions. These teaching examples repeat a single fact. Real corroboration requires independently sourced reporting.
 3. For a photo, enter a short caption, expand **Check a photo against its caption** and attach a PNG, JPEG or WebP. Optionally add another caption in the same language. CLIP compares the central crop with the English captions. A higher cosine indicates a closer visual match. A date, author, location, alteration or event cannot be established from this score. The **Images** tab still compares two files. Use **Read image** to extract text.
 4. Check the exact names, numerical values, dates, attribution and negative words against the original text. When a translation is wrong, switch to English and supply a corrected translation before verifying. Use **Save JSON** for the full trace.
 
 ## Language coverage
 
-The [catalog](../data/languages.json) lists **202 language and script combinations**, including English, across **196 distinct three-letter identifiers**. Some languages have several scripts and some identifiers are regional varieties. The input language is selected manually. An entry in the catalog does not establish translation quality.
+The [catalog](../data/languages.json) lists **202 language and script combinations**, including English, across **196 distinct three-letter identifiers**. Some languages have several scripts and some identifiers are regional varieties. The app detects typed claims locally. Use Change for a manual override. An entry in the catalog does not establish translation quality.
 
 The 20 OCR selections are Arabic (Standard), Bengali, Chinese (Simplified), English, French, German, Gujarati, Hindi, Japanese, Kannada, Malayalam, Marathi, Odia, Portuguese, Punjabi, Russian, Spanish, Tamil, Telugu and Urdu. Other options work with typed or pasted text. Mixed scripts, handwriting, slang, transliteration and low-resolution images may require manual correction. The existing URL allowlist and English online discovery coverage are unchanged.
 

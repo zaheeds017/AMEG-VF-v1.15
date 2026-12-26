@@ -18,7 +18,9 @@ from .verification.offline import installed
 from .collectors.sources import STORE, import_url
 from .verification.stance import ROOT
 
-api = FastAPI(title='ClaimTrace',version='3.2',description='Multilingual evidence and image-caption review for research.')
+api = FastAPI(title='ClaimTrace',version='4.0',description='Multilingual evidence and image-caption review for research.')
+from .extensions import router
+api.include_router(router)
 app = api
 
 
@@ -81,7 +83,7 @@ class Preview(BaseModel):
 def preview(request:Preview):
     try:
         _,trace=languages.prepare(dict(**request.model_dump(),mode='library'))
-        if request.language == languages.EN:
+        if trace['language'] == languages.EN:
             trace['claims']=[dict(original=s,english=s) for s in claims(request.text)]
         return trace
     except ValueError as exc:
@@ -90,7 +92,7 @@ def preview(request:Preview):
 
 @api.get('/api/health')
 def health():
-    return dict(extended=installed(),reviewers=available(),version='3.2',passages=len(STORE),pages=len({e['url'] for e in STORE}),
+    return dict(extended=installed(),reviewers=available(),version='4.0',passages=len(STORE),pages=len({e['url'] for e in STORE}),
                 ocr=bool(tesseract()),weights=(ROOT/'models/model_quint8_avx2.onnx').is_file())
 
 
@@ -131,7 +133,7 @@ def multimodal(file:UploadFile,payload:str=Form(...,max_length=30000),
             raise ValueError("Check one short caption at a time with a photo.")
         captions=[params['text'].strip()]
         if alternative.strip():
-            captions.extend(languages.translate([alternative.strip()],request.language))
+            captions.extend(languages.translate([alternative.strip()],trace['language']))
         visual=vision.compare_captions(pic,captions)
         for row,original in zip(visual['captions'],[request.text,alternative]):
             row['original']=original

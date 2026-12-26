@@ -1,10 +1,20 @@
 # AI Explainable Fake News Detection and Verification System Using Multimodal Analysis
 
-**ClaimTrace 3.2** is a local research application for reviewing news claims in multiple languages. Type a statement, import a headline from a supported URL or extract text from an image. You can also compare a photo with its caption. Each decision links to the passages that informed it. When the evidence is missing or conflicting, the verifier can return **Uncertain**.
+**ClaimTrace 4.0** is a local research application for reviewing news claims in multiple languages. Type a statement, import a headline from a supported URL or extract text from an image. You can also compare a photo with its caption. Each decision links to the passages that informed it. When the evidence is missing or conflicting, the verifier can return **Uncertain**.
 
 [Technical guide](docs/Guide.pdf) · [IEEE-style paper](paper/ClaimTrace.pdf) · [Editable Word paper](paper/ClaimTrace.docx) · [Evaluation](evaluation/field/Field-report.pdf) · [Reproduction instructions](publication/README.md)
 
-## Quick start
+## Start version 4.0
+
+Extract the project. Install 64-bit Python 3.12. On Windows run **INSTALL_4.bat** once and then **START_WINDOWS.bat**. On Linux or macOS run **sh install_4.sh** and then **sh start.sh**. The full installer downloads about 1.35 GB of model files. Tesseract is separate. Review the [model terms](THIRD_PARTY.md) before use.
+
+Type a claim in Telugu, Hindi, English or another supported language. Detection runs locally as you type. Use **Change** only to correct the guess or choose an OCR script. Studio adds PDF search, audio transcription, sampled video frames, image credentials, experimental face screening and optional web research. Choose Save to keep a report in local browser history.
+
+[4.0 guide and examples](docs/Studio.md) · [Auto-detected Telugu](outputs/automatic.png) · [Document search](outputs/ranking.png) · [Retrieval study](figures/retrieval.png)
+
+Combined ranking found the target answer first for 227 of 500 AVeriTeC queries. MiniLM alone found it within five for 340 queries. These counts refer to a closed set of 496 candidate passages. Automatic language identification matched all 32 short examples across 16 languages. Broader accuracy remains unmeasured.
+
+## Basic installation without the optional packs
 
 Download [the current source ZIP](https://github.com/zaheeds017/AMEG-VF-v1.15/archive/refs/heads/main.zip) and extract it, or clone the project with Git. The file `AMEGVF_v15.zip` at the repository root is the original archive and contains only the earlier folder structure.
 
@@ -24,8 +34,8 @@ The tested configuration is Linux x86-64 with Python 3.12 and an AVX2-capable CP
 
 Stop the server. On Windows run **INSTALL_MULTIMODAL.bat** and then **START_WINDOWS.bat**. On Linux or macOS run **sh install_multimodal.sh** and then **sh start.sh**. The optional packs download about 831 MB once. Install Tesseract separately for OCR. NLLB is for noncommercial use under CC BY-NC 4.0.
 
-- Select from 202 language and script options covering 196 language codes. Choose each source language separately and inspect the English translations. Verification, discovery and the interface use English.
-- Read screenshots in 20 languages, including Telugu, Hindi, Tamil and Kannada. Try **Telugu** with [the sample image](samples/tel_Telu.png).
+- The manual override lists 202 language and script options covering 196 codes. Detection supports a subset. Inspect the English translations. Verification, discovery and the interface use English.
+- Read screenshots in 20 languages, including Telugu, Hindi, Tamil and Kannada. Choose **Change**, then **Telugu** for [the sample image](samples/tel_Telu.png).
 - Compare a photograph with one or two captions using local CLIP. The score measures visual similarity. Source evidence determines the factual verdict.
 
 [Setup, examples and language coverage](docs/Multimodal.md) · [Telugu screenshot](outputs/telugu.png) · [Input checks](figures/multimodal.png)
@@ -60,7 +70,7 @@ The two classifiers agreed on three wrong answers. DeBERTa returned the most cor
 
 ## Publication companion
 
-The seven-page conference draft in paper/ClaimTrace.pdf compares six policies using the same retained passages for each input. The 24-page technical guide in docs/Guide.pdf covers operation, evaluation and replay. See publication/README.md for checks that use only the saved rows. The manuscript uses the IEEEtran conference template. Its preparation involved AI assistance. Read publication/AUTHOR-CHECKLIST.md before any submission.
+The seven-page conference draft in paper/ClaimTrace.pdf compares six policies using the same retained passages for each input. The 25-page technical guide in docs/Guide.pdf covers operation, evaluation and replay. See publication/README.md for checks that use only the saved rows. The manuscript uses the IEEEtran conference template. Its preparation involved AI assistance. Read publication/AUTHOR-CHECKLIST.md before any submission.
 
 The new analysis uses 427 binary AVeriTeC labels and 171 binary CLIMATE-FEVER labels. It separately counts decisions on the 73 and 129 ambiguous records. The earlier climate results below use all 300 records. The difference in denominator explains why both 19/20 and 19/25 describe the same 3.0 outputs.
 
@@ -112,7 +122,7 @@ Optional browser regression requires Tesseract and the running app. It rewrites 
     python -m playwright install chromium
     python scripts/browser_smoke.py
 
-Set CHROMIUM_PATH for an existing Chromium binary or CLAIMTRACE_TEST_URL for another local address. The software tests cover 66 behaviors, including optional checks for Tesseract, DeBERTa, NLLB and CLIP. A test client deprecation warning is recorded.
+Set CHROMIUM_PATH for an existing Chromium binary or CLAIMTRACE_TEST_URL for another local address. The software tests cover 81 behaviors, including optional checks for Tesseract, DeBERTa, NLLB and CLIP. A test client deprecation warning is recorded.
 
 ### How to describe performance
 

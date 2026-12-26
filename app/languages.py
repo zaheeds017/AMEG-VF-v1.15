@@ -15,6 +15,13 @@ def enabled():
     return ready('nllb') and all(find_spec(n) for n in ('ctranslate2','sentencepiece'))
 
 
+def resolve(code,text):
+    if code=='auto':
+        from .studio import detect
+        return detect(text)['language']
+    return validate(code)
+
+
 def validate(code):
     if code not in LANGUAGES:
         raise ValueError("Choose a language code from /api/languages.")
@@ -63,8 +70,12 @@ def translate(lines,code):
 
 def prepare(params):
     data=dict(params)
-    lang=validate(data.pop('language', EN))
-    source=validate(data.pop('evidence_language',EN))
+    lang=resolve(data.pop('language', EN),data['text'])
+    source=data.pop('evidence_language',EN)
+    if source!='auto':
+        validate(source)
+    elif data['mode']=='passage':
+        source=resolve(source,data['passage'])
     trace={'language':lang,'evidence_language':source,'claims':[], 'passages':[]}
     if lang!=EN:
         lines=[x.strip() for x in data['text'].splitlines() if x.strip()]
@@ -88,7 +99,7 @@ def prepare(params):
     elif data['mode']=='bundle':
         refs=[dict(r) for r in data['references']]
         for i,r in enumerate(refs,1):
-            code=validate(r.pop('language',None) or source)
+            code=resolve(r.pop('language',None) or source,r['text'])
             if code==EN:
                 continue
             original=r['text']

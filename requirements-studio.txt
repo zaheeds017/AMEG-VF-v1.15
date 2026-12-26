@@ -1,0 +1,5 @@
+-r requirements-multilingual.txt
+faster-whisper==1.2.1
+huggingface-hub==0.36.0
+av==19.1.0
+c2pa-python==0.39.2

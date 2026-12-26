@@ -56,3 +56,23 @@ details{border-top:1px solid var(--line);margin-top:13px;padding-top:11px;font-s
 #photo{font-size:13px}
 #language,#evidenceLanguage{max-width:100%}
 .layout>*{min-width:0}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.actions b{font-size:13px;color:var(--muted);margin-right:6px}
+.actions button{border:1px solid #bed2cc;padding:8px 14px;border-radius:24px;background:white;font-size:14px}
+.actions button.active{background:var(--nav);color:white;border-color:var(--nav)}
+#controls section>p,#outbox>p{margin:11px 0}#detect{font-size:13px;margin-top:14px}
+#outbox{min-height:275px;overflow-wrap:anywhere}#outbox .line{flex-wrap:wrap}
+#outbox article,#historyRows article{padding:16px 0;border-top:1px solid var(--line);margin-top:14px}
+#outbox article p{margin:6px 0 10px;color:var(--ink)}
+#outbox button+button,#historyRows button+button{margin-left:14px}
+#outbox img{max-width:100%;max-height:255px;display:block;border-radius:10px;margin:12px auto}
+#historyRows .card{margin:14px 0;overflow-wrap:anywhere}#historyRows .stats{margin-bottom:24px}
+#controls .toggle input{flex:none}#controls .toggle small{display:block}
+#controls .secondary{margin-top:9px}
+@media(max-width:930px){.bar nav{gap:5px}.bar button,.bar a{padding-inline:6px}}
+@media(max-width:650px){.bar{height:auto;flex-direction:column;align-items:start;padding-top:12px}nav{width:100%}.bar button{padding:10px 2px}.actions{display:grid;grid-template-columns:1fr 1fr}.actions b{display:none}.actions button{padding:8px 4px;font-size:13px}.intro{margin:18px 0}.line>div{flex-wrap:wrap}.layout{gap:15px}#controls input{font-size:13px}}
+@media print{.actions,#verify,#history,#studio{display:none!important}#results:before{display:block;content:"ClaimTrace 4.0   /   Evidence report";margin-bottom:16px;font:bold 18pt Georgia}}
+.panel{border:1px solid var(--line);background:white;padding:22px;border-radius:15px}
+.autoRow{margin:12px 0;font-size:13px}
+#autoLabel{font-weight:600;color:#17665b;background:#e7f4ef;border-radius:6px;padding:5px 9px}
+#manual{padding:0 0 12px}#detect{margin-top:0}

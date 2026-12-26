@@ -198,6 +198,6 @@ def verify(text,mode='library',url='',passage='',image_info=None,input_url='',re
     summary={k:counts[k] for k in ('Supported','Refuted','Uncertain')}
     summary['coverage']=round(1-counts['Uncertain']/len(rows),4)
     return dict(claims=rows,input_url=input_url,mode=mode,external_requests=len(telemetry['requests']),image=image_info,
-                version='3.2',engine=engine,reviewer=reviewer,summary=summary,strict=strict,telemetry=telemetry,
+                version='4.0',engine=engine,reviewer=reviewer,summary=summary,strict=strict,telemetry=telemetry,
                 graph=dict(nodes=list(nodes.values()),edges=edges),
                 elapsed_ms=round(1000*(time.perf_counter()-start),2))
