@@ -60,7 +60,9 @@ Select **DeBERTa** for its decisions or **Dual review** to require both models t
 
 **If ClaimTrace reports an invalid model name**, clear the value of the selected provider’s `GEMINI_MODEL`, `OPENAI_MODEL` or `ANTHROPIC_MODEL` in the file beside `run.py`. For example, `GEMINI_MODEL=` selects the default. Keep the separate API key unchanged. A variable set by your terminal or launcher overrides the same setting in `.env`. If the error identifies the process environment, change the variable there and restart ClaimTrace. Refresh the page after editing settings.
 
-For a custom model, enter the provider’s model ID. Gemini accepts both `gemini-2.5-flash` and `models/gemini-2.5-flash`. Keep URLs, display names and API keys out of model fields. The provider determines which models your account can use.
+**Gemini upgrade.** ClaimTrace uses [Gemini 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) by default for Google review. If you previously set `GEMINI_MODEL=gemini-2.5-flash`, ClaimTrace now uses `gemini-3.5-flash-lite` automatically. This also works with the `models/` prefix. You can update the line in `.env` to match. Your API key stays unchanged.
+
+For a custom model, enter the provider’s model ID. Gemini accepts both `gemini-3.5-flash-lite` and `models/gemini-3.5-flash-lite`. Keep URLs, display names and API keys out of model fields. The provider determines which models your account can use.
 
 ## Offline model comparison
 

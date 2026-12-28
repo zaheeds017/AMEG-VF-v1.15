@@ -64,14 +64,24 @@ class ModelSettings(unittest.TestCase):
     @patch("app.verification.review.httpx.post")
     def test_gemini_resource_name_from_file(self, post):
         (self.root / ".env").write_text(
-            'GEMINI_MODEL="models/gemini-2.5-flash"\nGEMINI_API_KEY=test-only\n')
+            'GEMINI_MODEL="models/gemini-3.5-flash-lite"\nGEMINI_API_KEY=test-only\n')
         post.return_value.json.return_value = {
             "candidates": [{"content": {"parts": [{"text": json.dumps(reply)}]}}]}
         r = client.post("/api/verify", json=dict(base, reviewer="gemini", cloud_consent=True))
         self.assertEqual(r.json()["claims"][0]["review"]["status"], "agreed")
         post.assert_called_once()
         self.assertEqual(post.call_args.args[0],
-                         "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent")
+                         "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent")
+
+    def test_gemini_default_and_upgrade(self):
+        expected = "gemini-3.5-flash-lite"
+        self.assertEqual(config("gemini")[0], expected)
+        (self.root / ".env").write_text("GEMINI_MODEL=gemini-2.5-flash\nGEMINI_API_KEY=test-only\n")
+        self.assertEqual(config("gemini"), (expected, "test-only"))
+        os.environ["GEMINI_MODEL"] = "models/gemini-2.5-flash"
+        self.assertEqual(client.get("/api/health").json()["reviewers"]["gemini"]["model"], expected)
+        os.environ["GEMINI_MODEL"] = "gemini-3.1-flash-lite"
+        self.assertEqual(config("gemini")[0], "gemini-3.1-flash-lite")
 
     def test_defaults_and_quoted_environment_overrides(self):
         for name, default in DEFAULTS.items():
