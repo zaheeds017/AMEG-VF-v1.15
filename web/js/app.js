@@ -121,6 +121,7 @@ function reviewMode(){
   $('consent').required=cloud;
   const info=reviewers[name];
   $('reviewNote').textContent=!cloud?'No claims are sent to an AI provider.':
+    info?.error?info.error:
     info?.configured?info.model+' · Up to 3 statements. Requires agreement and an exact supporting or refuting quote.':
     'Set '+name.toUpperCase()+'_API_KEY in your local .env file. Never paste keys into a claim.';
 }

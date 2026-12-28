@@ -58,6 +58,10 @@ Select **DeBERTa** for its decisions or **Dual review** to require both models t
 
 **Optional cloud second opinion.** Copy `.env.example` to `.env` beside `run.py` and fill in just one of `GEMINI_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`. The model names are configurable. Keep .env private and run the app on localhost. Select a provider and consent to each check. The app sends claim text and matching excerpts, including text extracted from an image, to that provider. Up to three claims can incur charges per run. A provider can withhold a decision but cannot reverse it or supply a new source. It must cite an existing passage ID and return an exact quote. Provider responses were tested with simulated API calls only.
 
+**If ClaimTrace reports an invalid model name**, clear the value of the selected provider’s `GEMINI_MODEL`, `OPENAI_MODEL` or `ANTHROPIC_MODEL` in the file beside `run.py`. For example, `GEMINI_MODEL=` selects the default. Keep the separate API key unchanged. A variable set by your terminal or launcher overrides the same setting in `.env`. If the error identifies the process environment, change the variable there and restart ClaimTrace. Refresh the page after editing settings.
+
+For a custom model, enter the provider’s model ID. Gemini accepts both `gemini-2.5-flash` and `models/gemini-2.5-flash`. Keep URLs, display names and API keys out of model fields. The provider determines which models your account can use.
+
 ## Offline model comparison
 
 We replayed [500 AVeriTeC development records](evaluation/offline.csv) with annotated passages. The table separates the 427 claims with clear labels from the 73 ambiguous cases. Accuracy counts only the decisions in the first group.

@@ -19,16 +19,38 @@ a relevant contiguous quote of 8 to 400 characters verbatim. For Uncertain
 use empty strings for both id and quote. Never invent a citation."""
 
 
+class ModelSettingError(ValueError):
+    """Safe to display to the local user. Never include the supplied value."""
+
+
 def config(name):
     # Read only explicitly named settings, without changing the process environment.
     file = dotenv_values(ROOT / ".env", interpolate=False)
     def get(suffix):
         key = name.upper() + "_" + suffix
         return (os.getenv(key, file.get(key)) or "").strip()
-    model = get("MODEL") or DEFAULTS[name]
-    if not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", model):
-        raise ValueError("Invalid model name in local settings.")
-    return model, get("API_KEY")
+    key = get("API_KEY")
+    model = get("MODEL")
+    # Some launchers preserve the quote characters in environment variables.
+    if len(model) >= 2 and model[0] in ("'", '"') and model[0] == model[-1]:
+        model = model[1:-1].strip()
+    if not model:
+        return DEFAULTS[name], key
+    if name == "gemini":
+        # Gemini's ListModels returns a resource name. We add this path in request_review.
+        model = model.removeprefix("models/")
+    valid = re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}", model)
+    if name == "openai" and model.startswith("ft:"):
+        # OpenAI fine-tuned IDs can have an empty suffix and go in the JSON body.
+        valid = len(model) <= 256 and re.fullmatch(
+            r"ft:[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]*:[A-Za-z0-9_-]+", model)
+    if not valid or model == key or model.startswith(("sk-", "AIza")):
+        setting = name.upper() + "_MODEL"
+        source = "the process environment" if setting in os.environ else ".env"
+        raise ModelSettingError(
+            f"Invalid {setting} in {source}. Enter a model ID such as {DEFAULTS[name]} "
+            f"or clear {setting} to use the default.")
+    return model, key
 
 
 def available():
@@ -37,8 +59,8 @@ def available():
         try:
             model, key = config(name)
             result[name] = dict(model=model, configured=bool(key))
-        except ValueError:
-            result[name] = dict(model="", configured=False)
+        except ModelSettingError as exc:
+            result[name] = dict(model="", configured=False, error=str(exc))
     return result
 
 
