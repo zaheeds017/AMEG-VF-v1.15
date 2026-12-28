@@ -38,8 +38,7 @@ def install(groups):
         try:
             with tempfile.TemporaryDirectory(dir=target.parent) as folder:
                 tmp = Path(folder)/target.name
-                with urlopen(url, timeout=120) as response, tmp.open('wb') as dst:
-                    shutil.copyfileobj(response, dst, 1024*1024)
+                download(url, tmp, large=target.suffix in {".bin", ".onnx"})
                 if checksum(tmp) != digest:
                     raise SystemExit(f"Checksum mismatch on {key}. Download discarded.")
                 os.replace(tmp,target)
